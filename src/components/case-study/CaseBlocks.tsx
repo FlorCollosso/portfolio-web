@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { useI18n } from '../../i18n/useI18n'
-import type { CaseBlock as CaseBlockData, GallerySpan } from '../../types/caseStudy'
+import type { CaseBlock as CaseBlockData, GallerySpan, Localized } from '../../types/caseStudy'
 import type { Project } from '../../types/portfolio'
 import { Handnote } from '../ui/Handnote'
 import { Reveal } from '../ui/Reveal'
@@ -34,7 +34,224 @@ export function CaseBlock({ block, media, project }: BlockProps) {
       return <Stack block={block} />
     case 'highlights':
       return <Highlights items={project.highlights} />
+    case 'facts':
+      return <Facts block={block} />
+    case 'spotlight':
+      return <Spotlight block={block} media={media} />
+    case 'palette':
+      return <Palette block={block} media={media} />
+    case 'sequence':
+      return <Sequence block={block} media={media} />
+    case 'outcome':
+      return <Outcome block={block} />
   }
+}
+
+const eyebrow = 'text-xs font-semibold tracking-[0.16em] uppercase'
+const blockTitle = 'mt-3 font-serif text-3xl leading-[1.05] font-normal tracking-[-0.015em] text-balance sm:text-4xl'
+
+function BlockText({ label, title, text, dark = false }: { label: Localized; title: Localized; text: Localized; dark?: boolean }) {
+  const { lang } = useI18n()
+  return (
+    <>
+      <p className={`${eyebrow} ${dark ? 'text-[#93d3d0]' : 'text-teal-deep'}`}>{label[lang]}</p>
+      <h3 className={blockTitle}>{title[lang]}</h3>
+      <p className={`mt-4 text-pretty ${dark ? 'text-[#d7e4e2]' : 'text-muted'}`}>{text[lang]}</p>
+    </>
+  )
+}
+
+function Points({ items, dark = false }: { items?: Localized[]; dark?: boolean }) {
+  const { lang } = useI18n()
+  if (!items?.length) return null
+  return (
+    <ul className="mt-5 space-y-2 text-sm">
+      {items.map((point) => (
+        <li key={point.es} className="flex items-baseline gap-2">
+          <span aria-hidden="true" className={dark ? 'text-[#f2abbc]' : 'text-rose'}>✦</span>
+          <span className="text-pretty">{point[lang]}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Ficha del proyecto: una línea fina de datos, sin tarjetas.
+function Facts({ block }: { block: Of<'facts'> }) {
+  const { lang } = useI18n()
+  return (
+    <Reveal className="relative">
+      <dl className="grid gap-6 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-[0.8fr_0.8fr_1.5fr_1.1fr] lg:gap-10">
+        {block.items.map((item) => (
+          <div key={item.label.es}>
+            <dt className="font-serif text-sm text-teal-deep italic">{item.label[lang]}</dt>
+            <dd className="mt-1 text-pretty">{item.value[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+      {block.note && (
+        <Handnote className="mt-6 lg:absolute lg:-top-10 lg:right-0 lg:mt-0" tilt={-3}>
+          {block.note[lang]}
+        </Handnote>
+      )}
+    </Reveal>
+  )
+}
+
+// Una pieza protagonista. En "split" comparte fila con el texto; en "wide" ocupa todo el ancho y el texto va debajo.
+function Spotlight({ block, media }: { block: Of<'spotlight'>; media: MediaMap }) {
+  const { lang } = useI18n()
+  const [item] = visibleMedia([block.media], media)
+  if (!item) return null
+  const wide = block.layout === 'wide'
+  const panel = block.panel ? 'rounded-[0.5rem] bg-[#0a2538] px-8 py-14 sm:px-14 sm:py-20' : ''
+
+  const note = block.note && (
+    <Handnote className="mt-4" tilt={-3}>
+      {block.note[lang]}
+    </Handnote>
+  )
+
+  if (wide) {
+    return (
+      <div>
+        <Reveal className={panel}>
+          <CaseMedia item={item} sizes="(min-width: 1024px) 80rem, 100vw" bare={block.panel} />
+        </Reveal>
+        <Reveal delay={100} className="mt-8 grid gap-4 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className={`${eyebrow} text-teal-deep`}>{block.label[lang]}</p>
+            <h3 className={blockTitle}>{block.title[lang]}</h3>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7 lg:self-end">
+            <p className="text-muted text-pretty">{block.text[lang]}</p>
+            {note}
+          </div>
+        </Reveal>
+      </div>
+    )
+  }
+
+  return (
+    <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <Reveal className={`lg:col-span-8 ${panel}`}>
+        <CaseMedia item={item} sizes="(min-width: 1024px) 50vw, 100vw" bare={block.panel} className={block.panel ? 'mx-auto max-w-xl' : ''} />
+      </Reveal>
+      <Reveal delay={100} className="lg:col-span-4">
+        <BlockText label={block.label} title={block.title} text={block.text} />
+        {note}
+      </Reveal>
+    </div>
+  )
+}
+
+// Paleta dibujada con sus valores reales y la tipografía mostrada en una captura del sitio.
+function Palette({ block, media }: { block: Of<'palette'>; media: MediaMap }) {
+  const { lang } = useI18n()
+  const [specimen] = block.typeface.media ? visibleMedia([block.typeface.media], media) : []
+
+  return (
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <Reveal className="lg:col-span-4">
+        <BlockText label={block.label} title={block.title} text={block.text} />
+        {block.note && (
+          <Handnote className="mt-4" tilt={-2}>
+            {block.note[lang]}
+          </Handnote>
+        )}
+      </Reveal>
+      <Reveal delay={100} className="lg:col-span-8">
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[0.4rem] border border-ink/15 bg-ink/15 sm:grid-cols-5">
+          {block.colors.map((color, i) => (
+            <li key={color.hex} className={`bg-card ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+              <span aria-hidden="true" className="block h-20 sm:h-36" style={{ backgroundColor: color.hex }} />
+              <div className="p-3">
+                <p className="text-sm font-medium">{color.name[lang]}</p>
+                <p className="font-mono text-xs text-muted uppercase">{color.hex}</p>
+                <p className="mt-1 text-xs text-muted text-pretty">{color.role[lang]}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6 grid items-end gap-5 sm:grid-cols-[1fr_auto] sm:gap-8">
+          {specimen && <CaseMedia item={specimen} sizes="(min-width: 1024px) 40vw, 100vw" />}
+          <p className="sm:max-w-44">
+            <span className="block font-serif text-3xl leading-none">{block.typeface.name}</span>
+            <span className="mt-2 block text-sm text-muted">{block.typeface.weights}</span>
+          </p>
+        </div>
+      </Reveal>
+    </div>
+  )
+}
+
+// Interacción destacada: la captura principal con su explicación y, debajo, los estados que recorre la persona.
+function Sequence({ block, media }: { block: Of<'sequence'>; media: MediaMap }) {
+  const { lang } = useI18n()
+  const [main] = visibleMedia([block.media], media)
+  const steps = visibleMedia(block.steps.map((s) => s.id), media)
+  if (!main && !steps.length) return null
+  const group = [...(main ? [main] : []), ...steps]
+  const caption = (id: string) => block.steps.find((s) => s.id === id)?.caption[lang]
+
+  return (
+    <div className="-mx-5 bg-[#0a2538] px-5 py-12 text-[#f7f6f5] sm:-mx-8 sm:px-8 sm:py-16 lg:mx-0 lg:rounded-[0.5rem] lg:p-14">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="lg:col-span-4">
+          <BlockText label={block.label} title={block.title} text={block.text} dark />
+          <Points items={block.points} dark />
+        </Reveal>
+        {main && (
+          <Reveal delay={100} className="lg:col-span-8">
+            <CaseMedia item={main} group={group} sizes="(min-width: 1024px) 58vw, 100vw" />
+          </Reveal>
+        )}
+      </div>
+      {steps.length > 0 && (
+        <div className="mt-12 lg:mt-16">
+          {block.note && (
+            <Handnote arrow="down" className="mb-5 !text-[#f2abbc]" tilt={-2}>
+              {block.note[lang]}
+            </Handnote>
+          )}
+          <ol className="grid grid-cols-2 items-start gap-4 sm:gap-6 md:grid-cols-4 md:items-end">
+            {steps.map((step, i) => (
+              <li key={step.id}>
+                <Reveal delay={i * 80}>
+                <CaseMedia item={step} group={group} sizes="(min-width: 768px) 20vw, 45vw" />
+                <p className="mt-3 text-sm text-[#d7e4e2] text-pretty">{caption(step.id)}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Cierre: una idea en grande, el párrafo que la explica y la tecnología en una sola línea.
+function Outcome({ block }: { block: Of<'outcome'> }) {
+  const { lang } = useI18n()
+  return (
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <Reveal className="lg:col-span-7">
+        <p className="font-serif text-3xl leading-[1.15] font-light text-balance sm:text-4xl">{block.lead[lang]}</p>
+        {block.note && (
+          <Handnote className="mt-4" tilt={-2}>
+            {block.note[lang]}
+          </Handnote>
+        )}
+      </Reveal>
+      <Reveal delay={100} className="lg:col-span-5 lg:pt-2">
+        <p className="text-muted text-pretty">{block.text[lang]}</p>
+        <div className="mt-8 border-t border-ink/20 pt-4">
+          <p className="font-serif text-sm text-teal-deep italic">{block.techLabel[lang]}</p>
+          <p className="mt-1 text-sm leading-relaxed">{block.tech.join(' · ')}</p>
+        </div>
+      </Reveal>
+    </div>
+  )
 }
 
 type Of<T extends CaseBlockData['type']> = Extract<CaseBlockData, { type: T }>
@@ -119,10 +336,13 @@ function Story({ block, media }: { block: Of<'story'>; media: MediaMap }) {
   const [companion] = block.companion ? visibleMedia([block.companion], media) : []
   if (!main) return null
   const group = companion ? [main, companion] : [main]
+  // En la versión compacta la imagen ocupa media fila y el texto respira más.
+  const mediaCols = block.compact ? `lg:col-span-6 lg:row-start-1 ${block.flip ? 'lg:col-start-7' : ''}` : `lg:col-span-8 ${block.flip ? 'lg:order-2' : ''}`
+  const textCols = block.compact ? `lg:col-span-5 lg:row-start-1 ${block.flip ? 'lg:col-start-1' : 'lg:col-start-8'}` : `lg:col-span-4 ${block.flip ? 'lg:order-1' : ''}`
 
   const content = (
     <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-      <Reveal className={`relative lg:col-span-8 ${block.flip ? 'lg:order-2' : ''} ${companion ? 'pb-0 lg:pb-12' : ''}`}>
+      <Reveal className={`relative ${mediaCols} ${companion ? 'pb-0 lg:pb-12' : ''}`}>
         <div className={companion ? 'lg:mr-[19%]' : ''}>
           <CaseMedia item={main} group={group} sizes="(min-width: 1024px) 58vw, 100vw" />
         </div>
@@ -135,7 +355,7 @@ function Story({ block, media }: { block: Of<'story'>; media: MediaMap }) {
           />
         )}
       </Reveal>
-      <Reveal delay={100} className={`lg:col-span-4 ${block.flip ? 'lg:order-1' : ''}`}>
+      <Reveal delay={100} className={textCols}>
         <p className={`text-xs font-semibold tracking-[0.16em] uppercase ${block.dark ? 'text-[#93d3d0]' : 'text-teal-deep'}`}>{block.label[lang]}</p>
         <h3 className="mt-3 font-serif text-3xl leading-[1.05] font-normal tracking-[-0.015em] text-balance sm:text-4xl">{block.title[lang]}</h3>
         <p className={`mt-4 text-pretty ${block.dark ? 'text-[#d7e4e2]' : 'text-muted'}`}>{block.text[lang]}</p>
@@ -148,6 +368,20 @@ function Story({ block, media }: { block: Of<'story'>; media: MediaMap }) {
               </li>
             ))}
           </ul>
+        )}
+        {block.chips && (
+          <ul className="mt-5 flex flex-wrap gap-1.5">
+            {block.chips.map((chip) => (
+              <li key={chip.es} className={`rounded-full border px-2.5 py-1 text-xs ${block.dark ? 'border-[#d7e4e2]/30' : 'border-ink/20'}`}>
+                {chip[lang]}
+              </li>
+            ))}
+          </ul>
+        )}
+        {block.note && (
+          <Handnote className={`mt-5 ${block.dark ? '!text-[#f2abbc]' : ''}`} tilt={-2}>
+            {block.note[lang]}
+          </Handnote>
         )}
       </Reveal>
     </div>
@@ -195,10 +429,19 @@ function Principle({ block }: { block: Of<'principle'> }) {
 
 // Carrusel con scroll nativo: funciona con el dedo, el trackpad y los botones.
 function Carousel({ block, media }: { block: Of<'carousel'>; media: MediaMap }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const trackRef = useRef<HTMLUListElement>(null)
   const items = visibleMedia(block.items, media)
   if (!items.length) return null
+  const heading = block.label && block.title && block.text && (
+    <div className="mb-8 grid gap-4 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-5">
+        <p className={`${eyebrow} text-teal-deep`}>{block.label[lang]}</p>
+        <h3 className={blockTitle}>{block.title[lang]}</h3>
+      </div>
+      <p className="text-muted text-pretty lg:col-span-6 lg:col-start-7 lg:self-end">{block.text[lang]}</p>
+    </div>
+  )
 
   const move = (direction: number) => {
     const track = trackRef.current
@@ -210,6 +453,7 @@ function Carousel({ block, media }: { block: Of<'carousel'>; media: MediaMap }) 
 
   return (
     <Reveal>
+      {heading}
       <section aria-roledescription="carousel" aria-label={t('case.carousel')}>
         <ul ref={trackRef} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:thin] sm:-mx-8 sm:gap-6 sm:px-8 lg:mx-0 lg:px-0">
           {items.map((item) => (

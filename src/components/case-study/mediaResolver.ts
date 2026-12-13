@@ -63,6 +63,10 @@ function blockIds(block: CaseBlock): string[] {
       return block.media
     case 'carousel':
       return block.items
+    case 'spotlight':
+      return [block.media]
+    case 'sequence':
+      return [block.media, ...block.steps.map((s) => s.id)]
     default:
       return []
   }

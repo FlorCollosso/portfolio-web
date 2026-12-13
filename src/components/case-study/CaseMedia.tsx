@@ -11,15 +11,17 @@ interface CaseMediaProps {
   sizes: string
   caption?: boolean
   className?: string
+  /** Sin marco ni fondo: para piezas con transparencia, como un logo */
+  bare?: boolean
 }
 
-export function CaseMedia({ item, group = [item], sizes, caption = false, className = '' }: CaseMediaProps) {
+export function CaseMedia({ item, group = [item], sizes, caption = false, className = '', bare = false }: CaseMediaProps) {
   if (!item.available && !SHOW_SLOTS) return null
 
   return (
     <figure className={className}>
-      <DeviceFrame device={item.device}>
-        {item.available ? <MediaContent item={item} group={group} sizes={sizes} /> : <MediaSlot item={item} />}
+      <DeviceFrame device={item.device} bare={bare}>
+        {item.available ? <MediaContent item={item} group={group} sizes={sizes} bare={bare} /> : <MediaSlot item={item} />}
       </DeviceFrame>
       {caption && (
         <figcaption className="mt-3 text-sm text-pretty">
@@ -31,7 +33,7 @@ export function CaseMedia({ item, group = [item], sizes, caption = false, classN
   )
 }
 
-function MediaContent({ item, group, sizes }: { item: ResolvedMedia; group: ResolvedMedia[]; sizes: string }) {
+function MediaContent({ item, group, sizes, bare }: { item: ResolvedMedia; group: ResolvedMedia[]; sizes: string; bare: boolean }) {
   const { t } = useI18n()
   const openLightbox = useLightbox()
   const playable = group.filter((m) => m.available)
@@ -58,7 +60,7 @@ function MediaContent({ item, group, sizes }: { item: ResolvedMedia; group: Reso
       type="button"
       onClick={() => openLightbox(playable, Math.max(0, playable.findIndex((m) => m.id === item.id)))}
       style={{ aspectRatio: item.ratio }}
-      className="group/media relative block w-full cursor-zoom-in overflow-hidden bg-wall"
+      className={`group/media relative block w-full cursor-zoom-in overflow-hidden ${bare ? '' : 'bg-wall'}`}
     >
       <ResponsiveImage
         image={{ base: item.base, alt: item.alt }}
@@ -88,7 +90,7 @@ function MediaSlot({ item }: { item: ResolvedMedia }) {
   )
 }
 
-function DeviceFrame({ device, children }: { device?: ResolvedMedia['device']; children: React.ReactNode }) {
+function DeviceFrame({ device, bare, children }: { device?: ResolvedMedia['device']; bare?: boolean; children: React.ReactNode }) {
   if (device === 'desktop') {
     return (
       <div className="overflow-hidden rounded-[0.5rem] border border-ink/15 bg-card shadow-[0_1.5rem_3rem_-1.8rem_rgb(20_20_20/0.55)]">
@@ -109,5 +111,6 @@ function DeviceFrame({ device, children }: { device?: ResolvedMedia['device']; c
       </div>
     )
   }
+  if (bare) return <div>{children}</div>
   return <div className="overflow-hidden rounded-[0.4rem] shadow-[0_1.2rem_2.4rem_-1.8rem_rgb(20_20_20/0.5)]">{children}</div>
 }

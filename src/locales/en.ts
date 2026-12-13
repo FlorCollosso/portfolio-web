@@ -169,7 +169,7 @@ export const en: Record<MessageKey, string> = {
   'contact.cv': 'Download CV',
 
   // Footer
-  'footer.credit': 'Handcrafted in {city} with React, Tailwind CSS, and a cat always supervising.',
+  'footer.credit': 'Designed and built in {city} with React, Tailwind CSS, and a cat always supervising.',
 
   // NAMI.EXE (the game’s name stays the same)
   'game.pause': 'Pause',

@@ -1,13 +1,16 @@
-import type { CaseMediaCategory, CaseMediaItem, CaseStudyData, Localized } from '../../types/caseStudy'
+import type { CaseMediaCategory, CaseMediaItem, CaseStudyData } from '../../types/caseStudy'
 
 // Caso de estudio de MR Obras: textos, orden e imágenes en un solo lugar.
+// Cinco secciones: proyecto, identidad, UX/UI, comunicación y resultado.
 // Para sumar una pieza: exportá el archivo a la carpeta indicada en `src` y completá sus textos.
 // Las piezas sin archivo se ven como espacios punteados en desarrollo y no aparecen en producción.
 
-const l = (es: string, en: string): Localized => ({ es, en })
+const l = (es: string, en: string) => ({ es, en })
 
 const DESKTOP = '16 / 10'
 const MOBILE = '390 / 844'
+// Recortes de la ilustración de capas, tomados del sitio publicado
+const LAYER = '900 / 1526'
 
 type Piece = Omit<CaseMediaItem, 'category' | 'order'>
 
@@ -16,95 +19,150 @@ const byCategory = (category: CaseMediaCategory, items: Piece[]): CaseMediaItem[
   items.map((item, i) => ({ ...item, category, order: i + 1 }))
 
 const media: CaseMediaItem[] = [
+  // Pendiente: una composición propia que junte marca y sitio. Mientras falte, se usa la portada del proyecto.
   ...byCategory('cover', [
     {
       id: 'cover',
       src: 'cover',
       ratio: '16 / 9',
-      alt: l('Composición de la identidad y el sitio de MR Obras', 'Composition of the MR Obras identity and website'),
+      alt: l('Composición de la marca y el sitio de MR Obras', 'Composition of the MR Obras brand and website'),
       title: l('Portada del proyecto', 'Project cover'),
     },
   ]),
 
   ...byCategory('branding', [
-    { id: 'logo-main', src: 'branding/logo-principal', ratio: '4 / 3', alt: l('Logo principal de MR Obras', 'MR Obras primary logo'), title: l('Logo principal', 'Primary logo') },
-    { id: 'logo-variants', src: 'branding/logo-variantes', ratio: '1 / 1', alt: l('Variantes del logo de MR Obras', 'MR Obras logo variations'), title: l('Variantes del logo', 'Logo variations') },
-    { id: 'palette', src: 'branding/paleta', ratio: '1 / 1', alt: l('Paleta cromática de MR Obras', 'MR Obras color palette'), title: l('Paleta cromática', 'Color palette') },
-    { id: 'typography', src: 'branding/tipografias', ratio: '4 / 3', alt: l('Sistema tipográfico de MR Obras', 'MR Obras type system'), title: l('Tipografías', 'Typography') },
-    { id: 'graphic-elements', src: 'branding/elementos-graficos', ratio: '4 / 3', alt: l('Elementos gráficos complementarios de MR Obras', 'MR Obras supporting graphic elements'), title: l('Elementos gráficos', 'Graphic elements') },
-    { id: 'applications', src: 'branding/aplicaciones', ratio: '16 / 9', alt: l('Aplicaciones de la identidad de MR Obras', 'MR Obras identity applications'), title: l('Aplicaciones de identidad', 'Identity applications') },
+    {
+      id: 'logo-main',
+      src: 'branding/logo-principal',
+      ratio: '1092 / 429',
+      alt: l('Logo de MR Obras: una casa en perspectiva hecha de barras verticales turquesa y el nombre en dos líneas', 'MR Obras logo: a house in perspective made of turquoise vertical bars, with the name set on two lines'),
+      title: l('Logo principal', 'Primary logo'),
+    },
+    {
+      id: 'type-in-use',
+      src: 'branding/tipografia-en-uso',
+      ratio: '760 / 316',
+      alt: l('Título “Steel Framing: construir mejor, en menos tiempo” en Montserrat negra, con la segunda parte en turquesa, y un párrafo en Montserrat regular', 'Headline “Steel Framing: construir mejor, en menos tiempo” in Montserrat Black, its second half in turquoise, above a paragraph in Montserrat Regular'),
+      title: l('Montserrat en el sitio', 'Montserrat on the website'),
+    },
+    {
+      id: 'logo-variants',
+      src: 'branding/logo-variantes',
+      ratio: '4 / 3',
+      alt: l('Variantes del logo de MR Obras', 'MR Obras logo variations'),
+      title: l('Variantes del logo', 'Logo variations'),
+      description: l('Versión horizontal, isotipo solo y versiones en un color.', 'Horizontal lockup, standalone symbol and one-color versions.'),
+    },
+    {
+      id: 'graphic-elements',
+      src: 'branding/elementos-graficos',
+      ratio: '4 / 3',
+      alt: l('Recursos gráficos de MR Obras', 'MR Obras graphic assets'),
+      title: l('Recursos gráficos', 'Graphic assets'),
+      description: l('Grilla de fondo, etiquetas y recursos que acompañan al logo.', 'Background grid, labels and assets that support the logo.'),
+    },
+    {
+      id: 'applications',
+      src: 'branding/aplicaciones',
+      ratio: '16 / 9',
+      alt: l('Aplicaciones de la marca MR Obras', 'MR Obras brand applications'),
+      title: l('Aplicaciones de la marca', 'Brand applications'),
+    },
   ]),
 
   ...byCategory('ux-ui', [
-    { id: 'architecture', src: 'ux-ui/arquitectura-contenidos', ratio: '16 / 10', alt: l('Arquitectura de contenidos del sitio', 'Website content architecture'), title: l('Arquitectura de contenidos', 'Content architecture') },
-    { id: 'wireframes', src: 'ux-ui/wireframes', ratio: '4 / 3', alt: l('Wireframes del sitio de MR Obras', 'MR Obras website wireframes'), title: l('Wireframes', 'Wireframes') },
-    { id: 'figma', src: 'ux-ui/prototipo-figma', ratio: '4 / 3', alt: l('Prototipo del sitio en Figma', 'Website prototype in Figma'), title: l('Prototipo en Figma', 'Figma prototype') },
     { id: 'home-desktop', src: 'ux-ui/home-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Portada del sitio con el título “Especialistas en construcción en seco en Córdoba” y el botón Solicitar presupuesto', 'Website homepage with the headline “Specialists in dry construction in Córdoba” and a Request a quote button'), title: l('Portada en desktop', 'Homepage on desktop') },
-    { id: 'services-desktop', src: 'ux-ui/servicios-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Sección de servicios con una tarjeta grande de casas llave en mano y dos tarjetas menores', 'Services section with a large turnkey homes card and two smaller cards'), title: l('Servicios en desktop', 'Services on desktop') },
-    { id: 'services-mobile', src: 'ux-ui/servicios-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de servicios en un celular', 'Services section on a phone'), title: l('Servicios en mobile', 'Services on mobile') },
-    { id: 'types-desktop', src: 'ux-ui/tipologias-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Ficha de la tipología compacta de 36 m² con ambientes, botón de consulta y acceso al tour 360°', 'Card for the compact 36 m² home model with rooms, an inquiry button and access to the 360° tour'), title: l('Tipologías en desktop', 'Home models on desktop') },
     { id: 'home-mobile', src: 'ux-ui/home-mobile', ratio: MOBILE, device: 'mobile', alt: l('Portada del sitio en un celular', 'Website homepage on a phone'), title: l('Portada en mobile', 'Homepage on mobile') },
-    { id: 'types-mobile', src: 'ux-ui/tipologias-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de tipologías en un celular', 'Home models section on a phone'), title: l('Tipologías en mobile', 'Home models on mobile') },
-    { id: 'contact-mobile', src: 'ux-ui/contacto-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de contacto en un celular, con mapa y botón de WhatsApp', 'Contact section on a phone, with a map and WhatsApp button'), title: l('Contacto en mobile', 'Contact on mobile') },
+    {
+      id: 'services-desktop',
+      src: 'ux-ui/servicios-desktop',
+      ratio: DESKTOP,
+      device: 'desktop',
+      alt: l('Sección de servicios con una tarjeta grande de casas llave en mano y dos tarjetas menores', 'Services section with a large turnkey homes card and two smaller cards'),
+      title: l('Servicios', 'Services'),
+      description: l('Casas llave en mano en la tarjeta grande; arquitectura y reformas, en formato menor.', 'Turnkey homes take the large card; architecture and renovations sit in smaller ones.'),
+    },
+    {
+      id: 'works-desktop',
+      src: 'results/proyectos-desktop',
+      ratio: DESKTOP,
+      device: 'desktop',
+      alt: l('Sección de obras realizadas con cinco proyectos en una grilla asimétrica', 'Completed works section with five projects in an asymmetric grid'),
+      title: l('Obras realizadas', 'Completed works'),
+      description: l('Cinco obras en una grilla asimétrica; cada una abre su propia página.', 'Five builds in an asymmetric grid, each linking to its own page.'),
+    },
     { id: 'contact-desktop', src: 'ux-ui/contacto-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Formulario “Armá tu consulta guiada” con datos de contacto, tipo de obra y etapa del proyecto', 'Guided inquiry form with contact details, type of work and project stage'), title: l('Consulta guiada', 'Guided inquiry') },
+    { id: 'contact-mobile', src: 'ux-ui/contacto-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de contacto en un celular, con mapa y botón de WhatsApp', 'Contact section on a phone, with a map and WhatsApp button'), title: l('Contacto en mobile', 'Contact on mobile') },
   ]),
 
   ...byCategory('frontend', [
     { id: 'tour-desktop', src: 'frontend/tour-360-desktop', video: 'frontend/tour-360-demo.mp4', ratio: DESKTOP, device: 'desktop', alt: l('Tour 360° de la tipología de 36 m² abierto en el living, con controles y selector de ambientes', '360° tour of the 36 m² home model open in the living room, with controls and a room selector'), title: l('Tour 360° en desktop', '360° tour on desktop') },
-    { id: 'tour-mobile', src: 'frontend/tour-360-mobile', ratio: MOBILE, device: 'mobile', alt: l('Tour 360° en un celular, con selector de ambientes', '360° tour on a phone, with a room selector'), title: l('Tour 360° en mobile', '360° tour on mobile') },
+    { id: 'tour-mobile', src: 'frontend/tour-360-mobile', ratio: MOBILE, device: 'mobile', alt: l('Tour 360° en un celular, con la indicación “Arrastrá para recorrer” y el selector de ambientes', '360° tour on a phone, with a “drag to explore” hint and the room selector'), title: l('Tour 360° en mobile', '360° tour on mobile') },
+    {
+      id: 'layers-desktop',
+      src: 'frontend/steel-framing-desktop',
+      ratio: DESKTOP,
+      device: 'desktop',
+      alt: l('Página del sistema constructivo: a la izquierda el título y los beneficios, a la derecha un muro en perspectiva con ocho capas numeradas y la tarjeta de la capa 3, aislación térmica y acústica', 'Building system page: headline and benefits on the left, and on the right a wall in perspective with eight numbered layers and the card for layer 3, thermal and acoustic insulation'),
+      title: l('Capas de steel framing en desktop', 'Steel framing layers on desktop'),
+    },
+    { id: 'layer-2', src: 'frontend/steel-framing-capa-2', ratio: LAYER, alt: l('Muro de steel framing con la capa 2 activa: estructura de acero galvanizado', 'Steel framing wall with layer 2 active: galvanized steel frame'), title: l('Capa 2 · Estructura', 'Layer 2 · Frame') },
+    { id: 'layer-5', src: 'frontend/steel-framing-capa-5', ratio: LAYER, alt: l('Muro de steel framing con la capa 5 activa: barrera hidrófuga', 'Steel framing wall with layer 5 active: water-resistant barrier'), title: l('Capa 5 · Barrera hidrófuga', 'Layer 5 · Water barrier') },
+    { id: 'layer-8', src: 'frontend/steel-framing-capa-8', ratio: LAYER, alt: l('Muro de steel framing con la capa 8 activa: revestimiento exterior', 'Steel framing wall with layer 8 active: exterior finish'), title: l('Capa 8 · Revestimiento', 'Layer 8 · Finish') },
+    { id: 'layers-mobile', src: 'frontend/steel-framing-mobile', ratio: MOBILE, device: 'mobile', alt: l('El muro de capas en un celular, con la tarjeta de la capa 4, placa rigidizadora', 'The layered wall on a phone, showing the card for layer 4, structural sheathing'), title: l('Capas en mobile', 'Layers on mobile') },
+    {
+      id: 'courses-desktop',
+      src: 'frontend/cursos-desktop',
+      ratio: DESKTOP,
+      device: 'desktop',
+      alt: l('Sección “También enseñamos construcción en seco”: una foto grande del curso en obra y, al lado, la propuesta y los contenidos en etiquetas', 'Section “We also teach dry construction”: a large photo of a hands-on class, next to the course description and its topics as tags'),
+      title: l('Sección de cursos', 'Courses section'),
+    },
   ]),
 
+  // Pendiente: piezas reales de redes. Sin archivos, el carrusel no aparece en producción.
   ...byCategory('marketing', [
-    { id: 'instagram-posts', src: 'marketing/publicaciones-instagram', ratio: '4 / 5', alt: l('Publicaciones de Instagram de MR Obras', 'MR Obras Instagram posts'), title: l('Publicaciones de Instagram', 'Instagram posts') },
-    { id: 'carousels', src: 'marketing/carrusel-informativo', ratio: '4 / 5', alt: l('Carrusel informativo de MR Obras', 'MR Obras educational carousel'), title: l('Carruseles informativos', 'Educational carousels') },
-    { id: 'campaigns', src: 'marketing/campana-promocional', ratio: '4 / 5', alt: l('Campaña promocional de MR Obras', 'MR Obras promotional campaign'), title: l('Campañas promocionales', 'Promotional campaigns') },
-    { id: 'ads', src: 'marketing/pieza-publicitaria', ratio: '4 / 5', alt: l('Pieza publicitaria de MR Obras', 'MR Obras advertising piece'), title: l('Piezas publicitarias', 'Advertising pieces') },
-    { id: 'social-adaptations', src: 'marketing/adaptaciones-redes', ratio: '4 / 5', alt: l('Adaptaciones de la identidad para redes', 'Identity adaptations for social media'), title: l('Adaptaciones para redes', 'Social media adaptations') },
-    { id: 'brand-applications', src: 'marketing/aplicaciones-marca', ratio: '4 / 5', alt: l('Otras aplicaciones de la marca MR Obras', 'Other MR Obras brand applications'), title: l('Otras aplicaciones', 'Other applications') },
-  ]),
-
-  ...byCategory('results', [
-    { id: 'works-desktop', src: 'results/proyectos-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Sección de obras realizadas con cinco proyectos en una grilla asimétrica', 'Completed works section with five projects in an asymmetric grid'), title: l('Obras realizadas', 'Completed works') },
-    { id: 'works-mobile', src: 'results/proyectos-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de obras realizadas en un celular', 'Completed works section on a phone'), title: l('Obras en mobile', 'Works on mobile') },
+    { id: 'instagram-posts', src: 'marketing/publicaciones-instagram', ratio: '4 / 5', alt: l('Publicaciones de Instagram de MR Obras', 'MR Obras Instagram posts'), title: l('Publicaciones', 'Posts') },
+    { id: 'carousels', src: 'marketing/carrusel-informativo', ratio: '4 / 5', alt: l('Carrusel informativo de MR Obras', 'MR Obras educational carousel'), title: l('Carrusel informativo', 'Educational carousel') },
+    { id: 'campaigns', src: 'marketing/campana-promocional', ratio: '4 / 5', alt: l('Campaña promocional de MR Obras', 'MR Obras promotional campaign'), title: l('Campaña', 'Campaign') },
+    { id: 'social-adaptations', src: 'marketing/adaptaciones-redes', ratio: '4 / 5', alt: l('Adaptaciones de la marca para redes', 'Brand adaptations for social media'), title: l('Adaptaciones para redes', 'Social adaptations') },
   ]),
 ]
 
 export const mrObrasCaseStudy: CaseStudyData = {
   projectId: 'mr-obras',
   basePath: '/images/projects/mr-obras',
-  subtitle: l(
-    'Identidad visual, diseño web y comunicación digital para una empresa de construcción.',
-    'Visual identity, web design and digital communication for a construction company.',
-  ),
-  disciplines: [l('Identidad de marca', 'Brand Identity'), l('Diseño UX/UI', 'UX/UI Design'), l('Desarrollo frontend', 'Frontend Development'), l('Marketing digital', 'Digital Marketing')],
-  role: l('Diseño gráfico, UX/UI y desarrollo frontend', 'Graphic design, UX/UI and frontend development'),
-  type: l('Sitio web corporativo e identidad de marca', 'Corporate website and brand identity'),
+  subtitle: l('Marca y sitio web para una constructora de Córdoba especializada en steel framing.', 'Brand and website for a steel framing builder in Córdoba, Argentina.'),
+  disciplines: [l('Identidad visual', 'Visual identity'), l('Diseño UX/UI', 'UX/UI design'), l('Desarrollo frontend', 'Frontend development'), l('Comunicación digital', 'Digital communication')],
+  role: l('Identidad visual, Diseño UX/UI, Desarrollo frontend, Comunicación digital', 'Visual identity, UX/UI design, Frontend development, Digital communication'),
+  type: l('Branding y sitio web corporativo', 'Branding and corporate website'),
+  heroMeta: false,
   cover: 'cover',
   media,
 
   sections: [
     {
-      id: 'contexto',
-      nav: l('Contexto', 'Context'),
-      eyebrow: l('Contexto y desafío', 'Context & challenge'),
-      titleA: l('Una constructora,', 'One builder,'),
-      titleB: l('una sola voz', 'one voice'),
+      id: 'proyecto',
+      nav: l('Proyecto', 'Project'),
+      eyebrow: l('El proyecto', 'The project'),
+      titleA: l('Construir también', 'Building is also'),
+      titleB: l('es comunicar', 'communicating'),
       intro: l(
-        'MR Obras es una empresa de Córdoba especializada en construcción en seco, steel framing y viviendas. El desafío fue construir una presencia digital coherente con su identidad, capaz de presentar sus servicios y acercar a quienes quieren construir.',
-        'MR Obras is a construction company in Córdoba, Argentina, specializing in dry construction, steel framing and homes. The challenge was to build a digital presence true to its identity: one that explains its services and makes it easy for future clients to get in touch.',
+        'MR Obras necesitaba mostrar sus sistemas constructivos, sus obras y sus servicios de forma clara y visual. Desarrollé su identidad gráfica y la llevé a un sitio pensado para explorar, entender y consultar.',
+        'MR Obras needed a clear, visual way to present its building systems, past projects and services. I designed its visual identity and carried it into a website built for exploring, understanding and getting in touch.',
       ),
-      note: l('marca, web y redes, contando lo mismo', 'brand, web and social, telling one story'),
       tone: 'paper',
       blocks: [
         {
-          type: 'needs',
+          type: 'facts',
           items: [
-            { title: l('Mostrar', 'Show'), text: l('Servicios, obras y tipologías de vivienda en un solo lugar.', 'Services, past builds and home models, all in one place.') },
-            { title: l('Explicar', 'Explain'), text: l('Una propuesta técnica, contada en un lenguaje claro.', 'A technical offering, told in plain language.') },
-            { title: l('Conectar', 'Connect'), text: l('Un camino directo para pedir presupuesto desde el celular.', 'A direct path to request a quote from a phone.') },
+            { label: l('Cliente', 'Client'), value: l('MR Obras', 'MR Obras') },
+            { label: l('Período', 'Timeline'), value: l('2024 – actualidad', '2024 – present') },
+            { label: l('Rol', 'Role'), value: l('Identidad visual, Diseño UX/UI, Desarrollo frontend, Comunicación digital', 'Visual identity, UX/UI design, Frontend development, Digital communication') },
+            { label: l('Tipo', 'Type'), value: l('Branding y sitio web corporativo', 'Branding and corporate website') },
           ],
+          note: l('del logo al código', 'from logo to code'),
         },
-        { type: 'process' },
       ],
     },
 
@@ -113,25 +171,57 @@ export const mrObrasCaseStudy: CaseStudyData = {
       nav: l('Identidad', 'Identity'),
       eyebrow: l('Identidad visual', 'Visual identity'),
       titleA: l('Una marca con', 'A brand with'),
-      titleB: l('estructura propia', 'its own structure'),
+      titleB: l('la estructura a la vista', 'its frame on show'),
       intro: l(
-        'El sistema gráfico reúne logo, color, tipografía y recursos visuales para que MR Obras se reconozca en cada punto de contacto.',
-        'The graphic system brings together logo, color, type and visual assets so MR Obras is recognizable at every touchpoint.',
+        'Técnica pero cercana: formas firmes, un turquesa que se reconoce de lejos y una sola familia tipográfica que funciona igual en la web y en redes.',
+        'Technical but approachable: solid shapes, a turquoise you can spot from a distance and a single typeface that works the same on the website and on social.',
       ),
-      note: l('del logo a cada aplicación', 'from the logo to every application'),
       tone: 'rose',
-      requiresMedia: true,
       blocks: [
+        {
+          type: 'spotlight',
+          media: 'logo-main',
+          panel: true,
+          label: l('Logo', 'Logo'),
+          title: l('Una casa hecha de perfiles', 'A house built from profiles'),
+          text: l(
+            'El isotipo dibuja una vivienda en perspectiva con barras verticales, como el esqueleto de un muro de steel framing antes de cerrarlo. El nombre va en dos líneas cortas y pesadas, un bloque compacto que equilibra el volumen del dibujo.',
+            'The symbol draws a house in perspective out of vertical bars, like a steel-framed wall before it gets closed up. The name sits on two short, heavy lines, a compact block that balances the drawing.',
+          ),
+          note: l('el sistema constructivo, hecho logo', 'the building system, turned into a logo'),
+        },
         {
           type: 'gallery',
           items: [
-            { id: 'logo-main', span: 'wide' },
-            { id: 'logo-variants', span: 'side', drop: true },
-            { id: 'palette', span: 'third' },
-            { id: 'typography', span: 'half', drop: true },
-            { id: 'graphic-elements', span: 'small' },
-            { id: 'applications', span: 'full' },
+            { id: 'logo-variants', span: 'half' },
+            { id: 'graphic-elements', span: 'half', drop: true },
           ],
+        },
+        {
+          type: 'palette',
+          label: l('Color y tipografía', 'Color & type'),
+          title: l('El turquesa marca lo importante', 'Turquoise marks what matters'),
+          text: l(
+            'Los fondos azul noche y petróleo dan la base técnica. El turquesa se reserva para botones, palabras clave de los títulos y lo que está activo en cada interacción. Montserrat, de 400 a 900, resuelve tanto los títulos con peso como los textos de lectura.',
+            'Night blue and petrol backgrounds set a technical base. Turquoise is kept for buttons, key words in headlines and whatever is active in an interaction. Montserrat, from 400 to 900, handles both heavy headlines and body copy.',
+          ),
+          note: l('una familia, muchos pesos', 'one family, many weights'),
+          colors: [
+            { name: l('Azul noche', 'Night blue'), hex: '#0a2538', role: l('Fondos principales', 'Main backgrounds') },
+            { name: l('Petróleo', 'Petrol'), hex: '#0d333c', role: l('Superficies y tarjetas', 'Surfaces and cards') },
+            { name: l('Turquesa', 'Turquoise'), hex: '#00c4be', role: l('Acento y estados activos', 'Accent and active states') },
+            { name: l('Verde agua', 'Teal'), hex: '#019692', role: l('Botones sobre fondo claro', 'Buttons on light backgrounds') },
+            { name: l('Agua clara', 'Mist'), hex: '#e6f9f7', role: l('Secciones claras', 'Light sections') },
+          ],
+          typeface: { name: 'Montserrat', weights: 'Regular 400 · Bold 700 · Black 900', media: 'type-in-use' },
+        },
+        {
+          type: 'spotlight',
+          media: 'applications',
+          layout: 'wide',
+          label: l('Aplicaciones', 'Applications'),
+          title: l('La marca fuera de la pantalla', 'The brand off screen'),
+          text: l('Piezas donde el sistema se aplica fuera del sitio.', 'Pieces where the system is applied beyond the website.'),
         },
       ],
     },
@@ -140,161 +230,150 @@ export const mrObrasCaseStudy: CaseStudyData = {
       id: 'ux-ui',
       nav: l('UX/UI', 'UX/UI'),
       eyebrow: l('Diseño UX/UI', 'UX/UI design'),
-      titleA: l('Decisiones para', 'Decisions that'),
-      titleB: l('construir confianza', 'build trust'),
+      titleA: l('Hacer comprensible', 'Making construction'),
+      titleB: l('la construcción', 'easy to grasp'),
       intro: l(
-        'Organicé el sitio alrededor de las preguntas de quien piensa construir: qué hacen, qué opciones tengo y cómo los contacto.',
-        'I organized the site around the questions of someone planning to build: what do they do, what are my options and how do I reach them?',
+        'Quien entra al sitio casi siempre está evaluando si construir y con qué sistema. La estructura responde en orden: qué hace MR Obras, qué construyó, qué opciones hay y cómo consultar.',
+        'Most visitors are still deciding whether to build, and how. The site answers in that order: what MR Obras does, what it has built, which options exist and how to get in touch.',
       ),
       tone: 'paper',
       blocks: [
         {
-          type: 'gallery',
-          items: [
-            { id: 'architecture', span: 'wide' },
-            { id: 'wireframes', span: 'side', drop: true },
-            { id: 'figma', span: 'half' },
-          ],
-        },
-        {
           type: 'story',
           media: 'home-desktop',
-          label: l('Jerarquía de información', 'Information hierarchy'),
-          title: l('Un mensaje, una acción', 'One message, one action'),
+          companion: 'home-mobile',
+          label: l('A · Arquitectura y navegación', 'A · Structure & navigation'),
+          title: l('Seis secciones, un recorrido', 'Six sections, one path'),
           text: l(
-            'La portada resume la propuesta en un título y una acción principal. Quien llega entiende qué hace la empresa y cuál es el siguiente paso.',
-            'The homepage distills the offer into one headline and one primary action, so visitors immediately see what the company does and what to do next.',
+            'La home recorre servicios, obras, tipologías y contacto, en ese orden. Las obras y el sistema constructivo tienen páginas propias, y el pedido de presupuesto y WhatsApp quedan siempre a un toque.',
+            'The homepage moves through services, projects, home models and contact, in that order. Projects and the building system get their own pages, and both the quote request and WhatsApp are always one tap away.',
           ),
+          chips: [l('Inicio', 'Home'), l('Nosotros', 'About'), l('Proyectos', 'Projects'), l('Servicios', 'Services'), l('Tipologías', 'Home models'), l('Contacto', 'Contact'), l('Sistema constructivo', 'Building system')],
         },
         {
-          type: 'story',
-          media: 'services-desktop',
-          companion: 'services-mobile',
-          flip: true,
-          label: l('Presentación de servicios', 'Service presentation'),
-          title: l('El tamaño ordena la lectura', 'Scale sets the reading order'),
-          text: l(
-            'Casas llave en mano ocupa la tarjeta principal, mientras arquitectura y reformas la acompañan en un formato menor. La prioridad se entiende antes de leer el detalle.',
-            'Turnkey homes take the lead card, with architecture and renovations in smaller formats. The priority is clear before anyone reads the details.',
-          ),
+          type: 'gallery',
+          items: [
+            { id: 'services-desktop', span: 'half' },
+            { id: 'works-desktop', span: 'half', drop: true },
+          ],
         },
-        {
-          type: 'story',
-          media: 'types-desktop',
-          label: l('Navegación por tipologías', 'Browsing home models'),
-          title: l('Fichas fáciles de comparar', 'Cards that are easy to compare'),
-          text: l(
-            'Las viviendas de 36 y 42 m² comparten la misma estructura: imagen, superficie, ambientes y dos caminos claros, consultar o recorrerla en 360°.',
-            'The 36 and 42 m² homes share one structure: image, floor area, rooms and two clear paths, either ask about it or walk through it in 360°.',
-          ),
-        },
-        {
-          type: 'phones',
-          media: ['home-mobile', 'types-mobile', 'contact-mobile'],
-          label: l('Diseño responsive', 'Responsive design'),
-          title: l('Pensado para la mano', 'Designed for the hand'),
-          text: l(
-            'En el celular, el contenido se reorganiza en una columna, con títulos legibles, acciones amplias y WhatsApp siempre a mano.',
-            'On mobile, content reflows into a single column with readable headlines, generous tap targets and WhatsApp always within reach.',
-          ),
-        },
-        {
-          type: 'story',
-          media: 'contact-desktop',
-          flip: true,
-          label: l('Facilidad de contacto', 'Easy contact'),
-          title: l('Una consulta guiada', 'A guided inquiry'),
-          text: l(
-            'El formulario pregunta por el tipo de obra y la etapa del proyecto, y envía la consulta por WhatsApp, el canal más directo para iniciar la conversación.',
-            'The form asks about the type of work and project stage, then sends the inquiry through WhatsApp, a direct way to start the conversation.',
-          ),
-        },
-        {
-          type: 'principle',
-          label: l('Claridad visual', 'Visual clarity'),
-          text: l(
-            'Secciones que alternan fondos oscuros y claros, un mismo patrón de títulos y el turquesa de la marca para guiar la mirada.',
-            'Alternating dark and light sections, one consistent heading pattern and the brand’s turquoise to guide the eye.',
-          ),
-          note: l('que la obra sea la protagonista', 'let the work take center stage'),
-        },
-      ],
-    },
-
-    {
-      id: 'frontend',
-      nav: l('Frontend', 'Frontend'),
-      eyebrow: l('Desarrollo frontend', 'Frontend development'),
-      titleA: l('Del prototipo', 'From prototype'),
-      titleB: l('a la experiencia real', 'to real experience'),
-      intro: l(
-        'Llevé el diseño a un sitio en producción, cuidando que cada interacción sumara información útil para decidir.',
-        'I turned the design into a live website, making sure every interaction gives people useful information to decide.',
-      ),
-      tone: 'teal',
-      blocks: [
         {
           type: 'story',
           media: 'tour-desktop',
           companion: 'tour-mobile',
           dark: true,
-          label: l('La función distintiva', 'The signature feature'),
+          label: l('B · Recorridos 360°', 'B · 360° tours'),
           title: l('Entrar a la casa antes de construirla', 'Step inside before it’s built'),
           text: l(
-            'Cada tipología incluye un recorrido 360° con Photo Sphere Viewer. Se puede arrastrar la vista y pasar de un ambiente a otro para entender mejor el espacio.',
-            'Each home model includes a 360° tour built with Photo Sphere Viewer. Visitors can drag the view and move between rooms to get a real feel for the space.',
+            'Cada tipología se puede recorrer por dentro: living, dos habitaciones y baño. Mover la vista y pasar de un ambiente a otro da una idea de escala y distribución que un plano no transmite a quien no sabe leerlo.',
+            'Every home model can be explored from the inside: living room, two bedrooms and bathroom. Looking around and moving between rooms gives a sense of scale and layout that a floor plan can’t give someone who doesn’t read plans.',
           ),
-          points: [l('Living, habitaciones y baño', 'Living room, bedrooms and bathroom'), l('Arrastre, zoom y pantalla completa', 'Drag, zoom and full screen'), l('Funciona en desktop y mobile', 'Works on desktop and mobile')],
+          points: [
+            l('El tour se abre dentro de la ficha, sin salir de la página', 'The tour opens inside the model card, without leaving the page'),
+            l('Selector de ambientes debajo del visor', 'Room selector right below the viewer'),
+            l('Arrastre, zoom y pantalla completa, también en el celular', 'Drag, zoom and full screen, on phones too'),
+          ],
+          note: l('un plano que se puede caminar', 'a floor plan you can walk through'),
         },
         {
-          type: 'stack',
-          items: [
-            { name: 'React', value: l('Componentes reutilizables', 'Reusable components') },
-            { name: 'TypeScript', value: l('Datos y contenido tipados', 'Typed data and content') },
-            { name: 'Tailwind CSS', value: l('Sistema visual responsive', 'Responsive visual system') },
-            { name: 'Vite', value: l('Entorno y build del sitio', 'Dev environment and build') },
-            { name: 'React Router', value: l('Páginas para cada obra', 'A page for each project') },
-            { name: 'Photo Sphere Viewer', value: l('Recorridos 360°', '360° tours') },
+          type: 'sequence',
+          media: 'layers-desktop',
+          label: l('C · Capas de steel framing', 'C · Steel framing layers'),
+          title: l('Un muro, desarmado en ocho capas', 'One wall, taken apart in eight layers'),
+          text: l(
+            'El steel framing es difícil de explicar con texto. En la página del sistema constructivo, un muro en perspectiva muestra sus ocho capas, de la placa interior al revestimiento. Cada capa tiene un número: al pasar el cursor se ilumina, y al tocarlo aparece una tarjeta breve con su nombre y su función.',
+            'Steel framing is hard to explain in words. On the building system page, a wall in perspective shows its eight layers, from the interior board to the exterior finish. Each layer has a number: hover it and the layer lights up, tap it and a short card shows its name and what it does.',
+          ),
+          points: [
+            l('Capas escalonadas en diagonal, para verlas todas a la vez', 'Layers staggered diagonally, so all of them are visible at once'),
+            l('Numeración de adentro hacia afuera, en el orden en que se arma', 'Numbered inside-out, in the order the wall is built'),
+            l('Turquesa solo en la capa activa: en la ilustración y en su número', 'Turquoise only on the active layer, both in the drawing and on its number'),
+            l('Tarjetas de una línea, que se cierran con Esc o tocando afuera', 'One-line cards that close with Esc or a tap outside'),
+          ],
+          note: l('tocá un número, se ilumina su capa', 'tap a number, its layer lights up'),
+          steps: [
+            { id: 'layer-2', caption: l('2 · Estructura de acero galvanizado', '2 · Galvanized steel frame') },
+            { id: 'layer-5', caption: l('5 · Barrera hidrófuga', '5 · Water-resistant barrier') },
+            { id: 'layer-8', caption: l('8 · Revestimiento exterior', '8 · Exterior finish') },
+            { id: 'layers-mobile', caption: l('En el celular, el muro ocupa todo el ancho', 'On phones, the wall takes the full width') },
           ],
         },
-        { type: 'highlights' },
+        {
+          type: 'story',
+          media: 'contact-desktop',
+          companion: 'contact-mobile',
+          flip: true,
+          label: l('D · Consulta guiada y responsive', 'D · Guided inquiry & responsive'),
+          title: l('Consultas que llegan ordenadas', 'Inquiries that arrive sorted'),
+          text: l(
+            'En lugar de un mensaje en blanco, el formulario pide el tipo de obra y la etapa del proyecto con botones de un toque. Al enviarlo arma un mensaje de WhatsApp con todos los datos, así la primera respuesta ya puede ser concreta. En el celular todo se apila en una columna, con botones cómodos para el pulgar.',
+            'Instead of a blank message box, the form asks for the type of work and the project stage with one-tap buttons. On submit it builds a WhatsApp message with every detail, so the first reply can already be specific. On phones everything stacks into one column, with thumb-friendly buttons.',
+          ),
+          points: [
+            l('Tipo de obra: vivienda, ampliación, reforma o consulta general', 'Type of work: new home, extension, renovation or general question'),
+            l('Etapa: evaluando, con terreno, con planos o buscando asesoramiento', 'Stage: exploring, has land, has plans or looking for advice'),
+          ],
+        },
       ],
     },
 
     {
-      id: 'marketing',
-      nav: l('Marketing', 'Marketing'),
-      eyebrow: l('Diseño gráfico y marketing digital', 'Graphic design & digital marketing'),
-      titleA: l('La marca,', 'The brand,'),
-      titleB: l('también en redes', 'on social too'),
+      id: 'comunicacion',
+      nav: l('Comunicación', 'Communication'),
+      eyebrow: l('Experiencias digitales y comunicación', 'Digital & communication'),
+      titleA: l('Cursos, redes', 'Courses, social'),
+      titleB: l('y campañas', 'and campaigns'),
       intro: l(
-        'Publicaciones, carruseles y campañas que llevan la identidad de MR Obras a su comunicación diaria.',
-        'Posts, carousels and campaigns that carry the MR Obras identity into its everyday communication.',
+        'Dos frentes más chicos que completan el trabajo: la sección de capacitaciones del sitio y las piezas para redes.',
+        'Two smaller fronts that round out the work: the training section of the website and the social media pieces.',
       ),
-      note: l('deslizá para ver más', 'swipe to see more'),
       tone: 'wall',
-      requiresMedia: true,
-      blocks: [{ type: 'carousel', items: ['instagram-posts', 'carousels', 'campaigns', 'ads', 'social-adaptations', 'brand-applications'] }],
+      blocks: [
+        {
+          type: 'story',
+          media: 'courses-desktop',
+          compact: true,
+          label: l('A · Sección de cursos', 'A · Courses section'),
+          title: l('Que las fotos cuenten el curso', 'Let the photos tell it'),
+          text: l(
+            'MR Obras dicta cursos de construcción en seco para municipios e instituciones de Córdoba. La sección es simple a propósito: una foto grande del curso en obra, una galería que se amplía y los contenidos como etiquetas cortas.',
+            'MR Obras runs dry construction courses for municipalities and institutions across Córdoba. The section is deliberately simple: one large photo of a hands-on class, a gallery that opens full size and the course topics as short tags.',
+          ),
+        },
+        {
+          type: 'carousel',
+          label: l('B · Diseño gráfico y marketing', 'B · Graphic design & marketing'),
+          title: l('Posts, carruseles y campañas', 'Posts, carousels and campaigns'),
+          text: l(
+            'Piezas para Instagram que reutilizan la paleta, la tipografía y la grilla de la marca.',
+            'Instagram pieces that reuse the brand’s palette, type and grid.',
+          ),
+          items: ['instagram-posts', 'carousels', 'campaigns', 'social-adaptations'],
+        },
+      ],
     },
 
     {
       id: 'resultado',
       nav: l('Resultado', 'Outcome'),
-      eyebrow: l('Resultado final', 'Final outcome'),
-      titleA: l('Una experiencia', 'One connected'),
-      titleB: l('de marca conectada', 'brand experience'),
-      intro: l(
-        'El proyecto integró branding, experiencia de usuario, comunicación digital y desarrollo frontend en un mismo lenguaje, desde la identidad gráfica hasta el sitio publicado y las redes.',
-        'The project brought branding, user experience, digital communication and frontend development into one language, from the visual identity to the live website and social media.',
-      ),
+      eyebrow: l('Resultado y aprendizajes', 'Outcome & takeaways'),
+      titleA: l('Del logo', 'From logo'),
+      titleB: l('al código', 'to code'),
       tone: 'paper',
       blocks: [
         {
-          type: 'gallery',
-          items: [
-            { id: 'works-desktop', span: 'wide' },
-            { id: 'works-mobile', span: 'side' },
-          ],
+          type: 'outcome',
+          lead: l(
+            'El turquesa del logo reaparece en el sitio para señalar el botón de consulta y la capa activa del muro.',
+            'The logo’s turquoise comes back on the website to mark the inquiry button and the active layer of the wall.',
+          ),
+          text: l(
+            'Diseñar la marca, la interfaz y el código en un mismo proyecto me dejó tomar decisiones de punta a punta: cada recurso gráfico tiene un uso concreto en pantalla, y cada interacción, del tour 360° a las capas y la consulta guiada, está para explicar algo de la construcción, no para decorar.',
+            'Designing the brand, the interface and the code on one project let me make decisions end to end: every graphic asset has a concrete job on screen, and every interaction, from the 360° tour to the layers and the guided inquiry, is there to explain something about building, not to decorate.',
+          ),
+          techLabel: l('Tecnología', 'Tech'),
+          tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router', 'Photo Sphere Viewer'],
+          note: l('y sigue en obra', 'and still under construction'),
         },
       ],
     },

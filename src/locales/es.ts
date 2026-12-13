@@ -169,7 +169,7 @@ export const es = {
   'contact.cv': 'Descargar CV',
 
   // Pie
-  'footer.credit': 'Diseñado y desarrollado a mano en {city}, con React, Tailwind CSS y un michi siempre supervisando.',
+  'footer.credit': 'Diseñado y desarrollado en {city}, con React, Tailwind CSS y un michi siempre supervisando.',
 
   // NAMI.EXE (el nombre del juego no se traduce)
   'game.pause': 'Pausar',

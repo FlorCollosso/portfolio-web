@@ -151,6 +151,7 @@ function CaseBar({ title, sections, scrollRootRef, onClose }: { title: string; s
 function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; project: Project; media: MediaMap; titleId: string }) {
   const { t, lang } = useI18n()
   const cover = media.get(study.cover)
+  const showMeta = study.heroMeta !== false
   const facts = [
     { label: t('case.period'), value: project.year },
     { label: t('case.role'), value: study.role[lang] },
@@ -158,7 +159,7 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
   ]
 
   return (
-    <header className={`pt-10 pb-14 sm:pt-14 lg:pb-20 ${gutter}`}>
+    <header className={`pt-10 sm:pt-14 ${showMeta ? 'pb-14 lg:pb-20' : 'pb-6 lg:pb-8'} ${gutter}`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="text-xs font-semibold tracking-[0.16em] text-teal-deep uppercase">{t('case.eyebrow')}</p>
@@ -167,13 +168,15 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
           </h2>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug font-light text-ink-soft text-pretty sm:text-2xl">{study.subtitle[lang]}</p>
         </div>
-        <ul className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
-          {study.disciplines.map((d) => (
-            <li key={d.es} className="rounded-full border border-ink/20 px-3 py-1.5 text-xs font-medium">
-              {d[lang]}
-            </li>
-          ))}
-        </ul>
+        {showMeta && (
+          <ul className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
+            {study.disciplines.map((d) => (
+              <li key={d.es} className="rounded-full border border-ink/20 px-3 py-1.5 text-xs font-medium">
+                {d[lang]}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="relative mt-10 lg:mt-12">
@@ -187,14 +190,16 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
         )}
       </div>
 
-      <dl className="mt-10 grid gap-6 border-t border-ink pt-6 sm:grid-cols-3">
-        {facts.map((fact) => (
-          <div key={fact.label}>
-            <dt className="font-serif text-sm text-teal-deep italic">{fact.label}</dt>
-            <dd className="mt-1 text-pretty">{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {showMeta && (
+        <dl className="mt-10 grid gap-6 border-t border-ink pt-6 sm:grid-cols-3">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="font-serif text-sm text-teal-deep italic">{fact.label}</dt>
+              <dd className="mt-1 text-pretty">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </header>
   )
 }

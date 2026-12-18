@@ -120,12 +120,48 @@ const media: CaseMediaItem[] = [
     },
   ]),
 
-  // Pendiente: piezas reales de redes. Sin archivos, el carrusel no aparece en producción.
+  // Piezas para Instagram, en el orden del carrusel
   ...byCategory('marketing', [
-    { id: 'instagram-posts', src: 'marketing/publicaciones-instagram', ratio: '4 / 5', alt: l('Publicaciones de Instagram de MR Obras', 'MR Obras Instagram posts'), title: l('Publicaciones', 'Posts') },
-    { id: 'carousels', src: 'marketing/carrusel-informativo', ratio: '4 / 5', alt: l('Carrusel informativo de MR Obras', 'MR Obras educational carousel'), title: l('Carrusel informativo', 'Educational carousel') },
-    { id: 'campaigns', src: 'marketing/campana-promocional', ratio: '4 / 5', alt: l('Campaña promocional de MR Obras', 'MR Obras promotional campaign'), title: l('Campaña', 'Campaign') },
-    { id: 'social-adaptations', src: 'marketing/adaptaciones-redes', ratio: '4 / 5', alt: l('Adaptaciones de la marca para redes', 'Brand adaptations for social media'), title: l('Adaptaciones para redes', 'Social adaptations') },
+    {
+      id: 'post-why-dry',
+      src: 'marketing/carrusel-por-que-construccion-seco',
+      ratio: '4 / 5',
+      alt: l('Portada de carrusel “Por qué hacer tu casa con la construcción en seco”, sobre fondo azul con una foto de obra de steel framing recortada en círculo', 'Carousel cover “Why build your home with dry construction”, on a blue background with a circular-cropped photo of a steel framing site'),
+      title: l('Carrusel informativo', 'Educational carousel'),
+      description: l('La foto de obra recortada en círculo deja aire para el título.', 'The site photo, cropped in a circle, leaves room for the headline.'),
+    },
+    {
+      id: 'post-hybrid',
+      src: 'marketing/post-sistema-tradicional',
+      ratio: '1601 / 2000',
+      alt: l('Post “Sistema tradicional con soluciones en steel framing”: frente de una vivienda terminada y tres fotos del interior', 'Post “Traditional build with steel framing solutions”: the front of a finished home and three interior photos'),
+      title: l('Obra terminada', 'Finished project'),
+      description: l('Fachada arriba y tres interiores debajo, para mostrar la obra completa en una pieza.', 'Façade on top and three interiors below, showing the whole project in one piece.'),
+    },
+    {
+      id: 'story-model-42',
+      src: 'marketing/historia-modelo-42',
+      ratio: '1125 / 2000',
+      alt: l('Historia “Tu vivienda soñada lista en 45 días”: render del modelo de 42 m² con precio y termotanque solar destacados', 'Story “Your dream home ready in 45 days”: render of the 42 m² model with price and solar water heater highlighted'),
+      title: l('Historia promocional', 'Promotional story'),
+      description: l('Render a pantalla completa; el precio y el extra quedan en dos etiquetas abajo.', 'Full-screen render, with the price and the add-on in two labels at the bottom.'),
+    },
+    {
+      id: 'post-trend',
+      src: 'marketing/carrusel-tendencia-construccion-seco',
+      ratio: '4 / 5',
+      alt: l('Portada de carrusel “Crece la construcción en seco como alternativa frente al aumento en el sector”, con una estructura de techo de acero contra el cielo', 'Carousel cover about dry construction growing as an alternative to rising costs, with a steel roof frame against the sky'),
+      title: l('Carrusel de actualidad', 'News carousel'),
+      description: l('Título en mayúsculas y la estructura de acero como imagen protagonista.', 'An all-caps headline with the steel frame as the hero image.'),
+    },
+    {
+      id: 'post-training',
+      src: 'marketing/post-formacion-steel-framing',
+      ratio: '4 / 5',
+      alt: l('Post “Formación en steel framing” con una foto de un curso práctico y la etiqueta “Formación práctica en sistemas de construcción en seco”', 'Post “Steel framing training” with a photo of a hands-on class and the label “Hands-on training in dry construction systems”'),
+      title: l('Difusión de cursos', 'Course promotion'),
+      description: l('La foto real del curso manda; el texto va abajo, sobre un degradé turquesa.', 'The real class photo leads; the text sits below on a turquoise gradient.'),
+    },
   ]),
 ]
 
@@ -343,12 +379,12 @@ export const mrObrasCaseStudy: CaseStudyData = {
         {
           type: 'carousel',
           label: l('B · Diseño gráfico y marketing', 'B · Graphic design & marketing'),
-          title: l('Posts, carruseles y campañas', 'Posts, carousels and campaigns'),
+          title: l('Posts, carruseles e historias', 'Posts, carousels and stories'),
           text: l(
-            'Piezas para Instagram que reutilizan la paleta, la tipografía y la grilla de la marca.',
-            'Instagram pieces that reuse the brand’s palette, type and grid.',
+            'Cambian la foto y el formato, pero se repite el sistema: Montserrat con mucho peso, la palabra clave en turquesa y etiquetas blancas redondeadas para los datos.',
+            'The photo and format change, but the system holds: heavy Montserrat, the key word in turquoise and rounded white labels for the details.',
           ),
-          items: ['instagram-posts', 'carousels', 'campaigns', 'social-adaptations'],
+          items: ['post-why-dry', 'post-hybrid', 'story-model-42', 'post-trend', 'post-training'],
         },
       ],
     },

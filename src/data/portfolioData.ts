@@ -78,8 +78,10 @@ export const portfolioData: PortfolioData = {
       ],
       tags: ['Design Thinking', 'Figma', 'Material Design', 'User research'],
       image: {
-        base: '/images/projects/rodanteros',
-        alt: 'Portada de Rodanteros: una casa rodante en una ruta entre bosques y un celular con el feed y el mapa de la app',
+        // Más apaisada que la tarjeta (16:11): se muestra entera para no cortar el logo ni el celular
+        base: '/images/projects/rodanteros/cover/tarjeta',
+        alt: 'Portada de Rodanteros: el logo Rodanterxs sobre una ruta entre bosques otoñales con una casa rodante, y un celular con el feed y el mapa de la app',
+        fit: 'contain',
       },
       accent: 'rose',
       links: {
@@ -100,9 +102,8 @@ export const portfolioData: PortfolioData = {
       process: ['Investigación', 'Definición del problema', 'Ideación', 'Prototipado', 'Testeo con usuarios'],
       tags: ['Figma', 'Prototipado', 'Testeo de usabilidad'],
       image: {
-        base: '/images/projects/spark',
-        alt: 'Portada de Spark: el logo en verde sobre fondo negro y tres celulares con la pantalla de inicio de sesión y retos creativos',
-        position: 'left center',
+        base: '/images/projects/spark/cover/tarjeta',
+        alt: 'Portada de Spark: tres celulares sobre un resplandor verde lima; el del centro muestra el logo y el inicio de sesión “¡Bienvenidos Creativos!”',
       },
       accent: 'ink',
       links: {

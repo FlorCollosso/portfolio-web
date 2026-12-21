@@ -33,14 +33,14 @@ const projects: Record<string, ProjectText> = {
       'Storyboard and user flows',
       'Wireframes and a clickable prototype based on Material Design',
     ],
-    alt: 'Rodanteros cover: an RV on a road through the woods and a phone showing the app’s feed and map',
+    alt: 'Rodanteros cover: the Rodanterxs logo over a road through autumn woods with an RV, and a phone showing the app’s feed and map',
   },
   spark: {
     summary: 'An app that helps creative people through creative blocks with short challenges, turning creativity into a daily habit.',
     role: 'UX/UI design and prototyping',
     process: ['Research', 'Problem definition', 'Ideation', 'Prototyping', 'User testing'],
     tags: ['Figma', 'Prototyping', 'Usability testing'],
-    alt: 'Spark cover: the green logo on a black background and three phones showing the sign-in screen and creative challenges',
+    alt: 'Spark cover: three phones over a lime glow; the center one shows the logo and the “¡Bienvenidos Creativos!” sign-in screen',
   },
   'los-andes': {
     summary: 'A twelve-page travel magazine about the destinations, cultures and wildlife of the Andes.',
@@ -66,7 +66,7 @@ const projects: Record<string, ProjectText> = {
   },
   crafting: {
     summary: 'Brand, Instagram posts and packaging for a small business selling 3D-printed objects.',
-    role: 'Graphic design',
+    role: 'Graphic design',
     tags: ['Branding', 'Social media', 'Packaging'],
     alt: 'Textured orange Crafting box, with the white logo on a yellow circle on the lid',
   },

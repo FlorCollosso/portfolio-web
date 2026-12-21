@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { EAR_LEFT, EAR_RIGHT, HEAD, MOUTH, PUPIL_LEFT, PUPIL_RIGHT, SOCKET_LEFT, SOCKET_RIGHT, WHISKERS_LEFT, WHISKERS_RIGHT } from './cat/catParts'
+import { EAR_LEFT, EAR_RIGHT, HEAD, PUPIL_LEFT, PUPIL_RIGHT, SOCKET_LEFT, SOCKET_RIGHT, WHISKERS_LEFT, WHISKERS_RIGHT } from './cat/catParts'
 
 interface CatFaceProps {
   className?: string
@@ -46,7 +46,6 @@ export function CatFace({ className = '', follow = false }: CatFaceProps) {
       <g data-pupil="">{PUPIL_LEFT}</g>
       {SOCKET_RIGHT}
       <g data-pupil="">{PUPIL_RIGHT}</g>
-      {MOUTH}
       {WHISKERS_LEFT}
       {WHISKERS_RIGHT}
     </svg>

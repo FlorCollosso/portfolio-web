@@ -1428,3 +1428,199 @@ dialog[data-closing]::backdrop {
     animation: none;
   }
 }
+
+/* Casos de estudio con universo visual propio. Solo redefinen los colores dentro del caso:
+   las utilidades de Tailwind leen estas variables, así los mismos componentes cambian de acento. */
+[data-case-theme='rodanteros'] {
+  /* Paleta real de Rodanteros: Primary #F70385 y sus superficies. Los tonos profundos se oscurecen para leerse sobre papel. */
+  --color-teal: #f1bed9;
+  --color-teal-soft: #ffe0f1;
+  --color-teal-deep: #a8005a;
+  --color-rose: #f70385;
+  --color-rose-soft: #ffeef7;
+  --color-rose-deep: #c8006a;
+}
+
+:root[data-theme='dark'] [data-case-theme='rodanteros'] {
+  --color-teal: #562f4b;
+  --color-teal-soft: #3a1530;
+  --color-teal-deep: #ff8cc6;
+  --color-rose-soft: #2c1320;
+  --color-rose-deep: #ff6fb5;
+}
+
+/* Tramo oscuro de un caso: misma tipografía y componentes, con las superficies del tema oscuro del proyecto. */
+.case-night {
+  --color-ink: #ffeef7;
+  --color-ink-soft: #f6dcea;
+  --color-muted: #dabfce;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-card: #1d0a17;
+  --color-wall: #2c1320;
+  --color-teal-soft: #3a1530;
+  --color-teal-deep: #ff8cc6;
+  --color-rose-soft: #3a1530;
+  --color-rose-deep: #ff6fb5;
+  color: var(--color-ink);
+  background: radial-gradient(120% 80% at 100% 0%, #4a0a33 0%, transparent 55%), linear-gradient(160deg, #13000b 0%, #2c1320 100%);
+}
+
+/* Spark: el caso entero vive sobre las superficies oscuras de la app (Negro #1A1A1A y Gris-p #211F24),
+   con el verde lima Primario #8EF519 como único acento fuerte. Sobre el lima, el texto va en negro.
+   Vale para el modo día y el modo noche: es la identidad del producto, no un tema del sitio. */
+[data-case-theme='spark'] {
+  --color-ink: #ffffff;
+  --color-ink-soft: #ececec;
+  --color-muted: #b9b9b9;
+  --color-line: rgb(255 255 255 / 0.13);
+  --color-paper: #1a1a1a;
+  --color-card: #1a1a1a;
+  --color-wall: #211f24;
+  --color-teal: #287852;
+  --color-teal-soft: rgb(142 245 25 / 0.08);
+  --color-teal-deep: #8ef519;
+  --color-rose: #8ef519;
+  --color-rose-soft: rgb(142 245 25 / 0.07);
+  --color-rose-deep: #8ef519;
+  --color-on-accent: #1a1a1a;
+  color: var(--color-ink);
+}
+
+/* El tramo oscuro de Spark retoma su "Gradiente-rosa&verde": violeta arriba, verde abajo */
+[data-case-theme='spark'] .case-night {
+  --color-ink: #ffffff;
+  --color-ink-soft: #ececec;
+  --color-muted: #bdbdbd;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-card: #211f24;
+  --color-wall: #2a2730;
+  --color-teal-soft: rgb(142 245 25 / 0.1);
+  --color-teal-deep: #8ef519;
+  --color-rose-soft: rgb(142 245 25 / 0.1);
+  --color-rose-deep: #8ef519;
+  background: radial-gradient(90% 60% at 0% 0%, rgb(158 13 218 / 0.22) 0%, transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgb(142 245 25 / 0.14) 0%, transparent 60%), #151417;
+}
+
+/* Spark: la nota editorial de la ficha respira más sobre la línea */
+@media (min-width: 1024px) {
+  [data-case-theme='spark'] :has(> .case-facts-note) {
+    margin-top: 3.5rem;
+  }
+  [data-case-theme='spark'] .case-facts-note {
+    top: -4.5rem;
+  }
+}
+
+/* Los Andes: el celeste de la revista (C=100 en el documento, #029CE2 impreso) como acento editorial sobre papel */
+[data-case-theme='andes'] {
+  --color-teal: #a9dcf4;
+  --color-teal-soft: #e6f5fc;
+  --color-teal-deep: #0272ab;
+  --color-rose: #029ce2;
+  --color-rose-soft: #e6f5fc;
+  --color-rose-deep: #0272ab;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='andes'] {
+  --color-teal: #1e4a62;
+  --color-teal-soft: #10293a;
+  --color-teal-deep: #5cc6f5;
+  --color-rose-soft: #10293a;
+  --color-rose-deep: #5cc6f5;
+}
+
+/* Casos compactos. O'Cha: blanco, negro y el verde del té; el color fuerte lo ponen las texturas de las piezas */
+[data-case-theme='ocha'] {
+  --color-teal: #d9dcc4;
+  --color-teal-soft: #f1f0e8;
+  --color-teal-deep: #556125;
+  --color-rose: #1d1d1b;
+  --color-rose-soft: #f1f0e8;
+  --color-rose-deep: #1d1d1b;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='ocha'] {
+  --color-teal: #3a3f2a;
+  --color-teal-soft: #23261b;
+  --color-teal-deep: #c3ce8a;
+  --color-rose: #f1ede4;
+  --color-rose-soft: #23261b;
+  --color-rose-deep: #f1ede4;
+  --color-on-accent: #1d1d1b;
+}
+
+/* FPfix: el degradé del logo (violeta a celeste) como acento; el negro de la marca en el modo noche */
+[data-case-theme='fpfix'] {
+  --color-teal: #bfeefd;
+  --color-teal-soft: #e8f8fe;
+  --color-teal-deep: #0a77a8;
+  --color-rose: #4a2fe0;
+  --color-rose-soft: #eeebfd;
+  --color-rose-deep: #4a2fe0;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='fpfix'] {
+  --color-teal: #1b3d4a;
+  --color-teal-soft: #13262e;
+  --color-teal-deep: #37cdfa;
+  --color-rose: #8d7bff;
+  --color-rose-soft: #1d1a33;
+  --color-rose-deep: #9d8cff;
+}
+
+/* Magic Bloom: magenta #E52CA7 y violeta #5C3AE7 de la paleta; el tramo oscuro, sobre su azul noche #000033 */
+[data-case-theme='bloom'] {
+  --color-teal: #d9d0fb;
+  --color-teal-soft: #efeafe;
+  --color-teal-deep: #5c3ae7;
+  --color-rose: #e52ca7;
+  --color-rose-soft: #fbe6f4;
+  --color-rose-deep: #c01686;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='bloom'] {
+  --color-teal: #2f2470;
+  --color-teal-soft: #1a1446;
+  --color-teal-deep: #a996ff;
+  --color-rose-soft: #2a0f33;
+  --color-rose-deep: #f46cc8;
+}
+
+[data-case-theme='bloom'] .case-night {
+  --color-ink: #f4f0ff;
+  --color-ink-soft: #e6e0fa;
+  --color-muted: #c4bce6;
+  --color-line: rgb(255 255 255 / 0.14);
+  --color-card: #0b0a3d;
+  --color-wall: #14114f;
+  --color-teal-soft: #1a1446;
+  --color-teal-deep: #c5fa8c;
+  --color-rose-soft: #2a0f33;
+  --color-rose-deep: #f46cc8;
+  background: radial-gradient(90% 70% at 100% 0%, rgb(92 58 231 / 0.45) 0%, transparent 60%),
+    radial-gradient(80% 60% at 0% 100%, rgb(229 44 167 / 0.25) 0%, transparent 60%), #000033;
+}
+
+/* Crafting: el naranja de la caja (#EC612A) y el amarillo del logo circular */
+[data-case-theme='crafting'] {
+  --color-teal: #f6d77e;
+  --color-teal-soft: #fdf3dc;
+  --color-teal-deep: #9a5b00;
+  --color-rose: #ec612a;
+  --color-rose-soft: #fde8de;
+  --color-rose-deep: #c2410c;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='crafting'] {
+  --color-teal: #5a4416;
+  --color-teal-soft: #2e2410;
+  --color-teal-deep: #f2c84b;
+  --color-rose-soft: #3a1b0e;
+  --color-rose-deep: #ff8a55;
+}

@@ -5,14 +5,16 @@ interface RevealProps {
   children: ReactNode
   className?: string
   delay?: number
+  /** Elemento a renderizar: li dentro de listas, para no romper la semántica */
+  as?: 'div' | 'li'
 }
 
 // Aparición al hacer scroll: sube, se enfoca y gana opacidad. Con "reducir movimiento", se ve sin animar.
-export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
-  const { ref, inView } = useInView<HTMLDivElement>()
+export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' }: RevealProps) {
+  const { ref, inView } = useInView<HTMLDivElement & HTMLLIElement>()
 
   return (
-    <div
+    <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`motion-safe:transition-[opacity,translate,filter] motion-safe:duration-[900ms] motion-safe:ease-[var(--ease-soft)] ${
@@ -20,6 +22,6 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       } ${className}`}
     >
       {children}
-    </div>
+    </Tag>
   )
 }

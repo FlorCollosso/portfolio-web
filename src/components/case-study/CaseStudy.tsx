@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { FiCode, FiExternalLink, FiX } from 'react-icons/fi'
+import { FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
 import { useI18n } from '../../i18n/useI18n'
 import type { CaseSection, CaseStudyData } from '../../types/caseStudy'
 import type { Project } from '../../types/portfolio'
@@ -24,11 +24,15 @@ const tones: Record<NonNullable<CaseSection['tone']>, string> = {
   wall: 'bg-wall/70',
   teal: 'bg-teal-soft/45',
   rose: 'bg-rose-soft/35',
+  night: 'case-night',
 }
 
 const gutter = 'px-5 sm:px-8 lg:px-14 xl:px-20'
 const sectionDomId = (id: string) => `caso-${id}`
 
+// Un mismo componente para los casos completos y los compactos (study.compact):
+// los proyectos secundarios usan la ventana, el lightbox y los bloques de siempre,
+// pero sin índice de secciones, con títulos más chicos y menos aire entre capítulos.
 export function CaseStudy({ study, project, titleId, onClose }: CaseStudyProps) {
   const { lang } = useI18n()
   const scrollRootRef = useRef<HTMLDivElement>(null)
@@ -40,8 +44,11 @@ export function CaseStudy({ study, project, titleId, onClose }: CaseStudyProps) 
   return (
     <LightboxContext.Provider value={openLightbox}>
       {/* La ventana no scrollea: el menú ocupa su borde superior y solo el área de abajo se desplaza. */}
-      <article className="mx-auto flex h-full w-full max-w-[92rem] flex-col overflow-clip bg-card text-ink shadow-2xl lg:rounded-[0.6rem]">
-        <CaseBar title={project.title} sections={sections} scrollRootRef={scrollRootRef} onClose={onClose} />
+      <article
+        data-case-theme={study.theme}
+        className="mx-auto flex h-full w-full max-w-[92rem] flex-col overflow-clip bg-card text-ink shadow-2xl lg:rounded-[0.6rem]"
+      >
+        <CaseBar title={project.title} sections={study.compact ? [] : sections} scrollRootRef={scrollRootRef} onClose={onClose} />
         <div
           ref={scrollRootRef}
           data-modal-scroll
@@ -53,7 +60,7 @@ export function CaseStudy({ study, project, titleId, onClose }: CaseStudyProps) 
           <CaseHero study={study} project={project} media={media} titleId={titleId} />
 
           {sections.map((section, i) => (
-            <CaseSectionView key={section.id} section={section} index={i + 1} media={media} project={project} />
+            <CaseSectionView key={section.id} section={section} index={i + 1} media={media} project={project} compact={study.compact} />
           ))}
 
           <CaseClosing study={study} project={project} />
@@ -103,47 +110,53 @@ function CaseBar({ title, sections, scrollRootRef, onClose }: { title: string; s
 
   return (
     <div className={`flex h-16 shrink-0 items-center gap-4 border-b border-line bg-card/92 backdrop-blur-md ${gutter}`}>
-      <button type="button" onClick={onClose} className="order-last ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-ink/15 bg-card transition-colors hover:border-ink lg:ml-0">
+      {/* Con índice, el menú empuja el cierre al borde; sin índice (casos compactos), el cierre se empuja solo */}
+      <button type="button" onClick={onClose} className={`order-last ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-ink/15 bg-card transition-colors hover:border-ink ${sections.length > 0 ? 'lg:ml-0' : ''}`}>
         <FiX aria-hidden="true" className="size-5" />
         <span className="sr-only">{t('modal.close')}</span>
       </button>
-      <p className="shrink-0 font-serif text-xl tracking-tight" aria-hidden="true">{title}</p>
+      <p className={`font-serif text-xl tracking-tight ${sections.length > 0 ? 'shrink-0' : 'min-w-0 truncate'}`} aria-hidden="true">{title}</p>
 
-      <nav aria-label={t('case.sections')} className="ml-auto hidden lg:block">
-        <ul className="flex items-center gap-1 xl:gap-2">
-          {sections.map((s) => {
-            const id = sectionDomId(s.id)
-            return (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  onClick={() => goTo(id)}
-                  aria-current={active === id ? 'true' : undefined}
-                  className={`min-h-11 px-2.5 text-sm underline-offset-[0.45em] transition-colors ${active === id ? 'font-medium text-ink underline decoration-rose decoration-2' : 'text-muted hover:text-ink'}`}
-                >
+      {/* Los casos compactos se leen de corrido: sin índice */}
+      {sections.length > 0 && (
+        <>
+          <nav aria-label={t('case.sections')} className="ml-auto hidden lg:block">
+            <ul className="flex items-center gap-1 xl:gap-2">
+              {sections.map((s) => {
+                const id = sectionDomId(s.id)
+                return (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      onClick={() => goTo(id)}
+                      aria-current={active === id ? 'true' : undefined}
+                      className={`min-h-11 px-2.5 text-sm underline-offset-[0.45em] transition-colors ${active === id ? 'font-medium text-ink underline decoration-rose decoration-2' : 'text-muted hover:text-ink'}`}
+                    >
+                      {s.nav[lang]}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+
+          <label className="ml-auto min-w-0 lg:hidden">
+            <span className="sr-only">{t('case.jump')}</span>
+            <select
+              value={active}
+              onChange={(e) => e.target.value && goTo(e.target.value)}
+              className="h-11 max-w-36 rounded-full border border-ink/15 bg-card px-3 text-sm sm:max-w-48"
+            >
+              <option value="">{t('case.index')}</option>
+              {sections.map((s) => (
+                <option key={s.id} value={sectionDomId(s.id)}>
                   {s.nav[lang]}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-
-      <label className="ml-auto min-w-0 lg:hidden">
-        <span className="sr-only">{t('case.jump')}</span>
-        <select
-          value={active}
-          onChange={(e) => e.target.value && goTo(e.target.value)}
-          className="h-11 max-w-36 rounded-full border border-ink/15 bg-card px-3 text-sm sm:max-w-48"
-        >
-          <option value="">{t('case.index')}</option>
-          {sections.map((s) => (
-            <option key={s.id} value={sectionDomId(s.id)}>
-              {s.nav[lang]}
-            </option>
-          ))}
-        </select>
-      </label>
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
     </div>
   )
 }
@@ -152,18 +165,20 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
   const { t, lang } = useI18n()
   const cover = media.get(study.cover)
   const showMeta = study.heroMeta !== false
+  const compact = study.compact
+  // Sin año documentado, el dato no se muestra
   const facts = [
     { label: t('case.period'), value: project.year },
     { label: t('case.role'), value: study.role[lang] },
     { label: t('case.type'), value: study.type[lang] },
-  ]
+  ].filter((fact) => fact.value)
 
   return (
-    <header className={`pt-10 sm:pt-14 ${showMeta ? 'pb-14 lg:pb-20' : 'pb-6 lg:pb-8'} ${gutter}`}>
+    <header className={`pt-10 sm:pt-14 ${showMeta ? (compact ? 'pb-10 lg:pb-14' : 'pb-14 lg:pb-20') : 'pb-6 lg:pb-8'} ${gutter}`}>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
           <p className="text-xs font-semibold tracking-[0.16em] text-teal-deep uppercase">{t('case.eyebrow')}</p>
-          <h2 id={titleId} className="mt-3 font-serif text-6xl leading-[0.92] font-normal tracking-[-0.03em] sm:text-7xl lg:text-8xl">
+          <h2 id={titleId} className={`mt-3 font-serif leading-[0.92] font-normal tracking-[-0.03em] ${compact ? 'text-5xl sm:text-6xl lg:text-7xl' : 'text-6xl sm:text-7xl lg:text-8xl'}`}>
             {project.title}
           </h2>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug font-light text-ink-soft text-pretty sm:text-2xl">{study.subtitle[lang]}</p>
@@ -179,7 +194,7 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
         )}
       </div>
 
-      <div className="relative mt-10 lg:mt-12">
+      <div className={`relative ${compact ? 'mt-8 lg:mt-10' : 'mt-10 lg:mt-12'}`}>
         <span aria-hidden="true" className="absolute inset-0 rotate-1 rounded-[0.4rem] bg-teal-soft" />
         {cover?.available ? (
           <CaseMedia item={cover} sizes="(min-width: 1472px) 84rem, 100vw" className="relative" />
@@ -191,7 +206,7 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
       </div>
 
       {showMeta && (
-        <dl className="mt-10 grid gap-6 border-t border-ink pt-6 sm:grid-cols-3">
+        <dl className={`mt-10 grid gap-6 border-t border-ink pt-6 ${facts.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="font-serif text-sm text-teal-deep italic">{fact.label}</dt>
@@ -204,24 +219,25 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
   )
 }
 
-function CaseSectionView({ section, index, media, project }: { section: CaseSection; index: number; media: MediaMap; project: Project }) {
+function CaseSectionView({ section, index, media, project, compact }: { section: CaseSection; index: number; media: MediaMap; project: Project; compact?: boolean }) {
   const { lang } = useI18n()
   const headingId = `${sectionDomId(section.id)}-title`
+  const tight = section.compact || compact
 
   return (
     <section
       id={sectionDomId(section.id)}
       aria-labelledby={headingId}
       tabIndex={-1}
-      className={`py-16 outline-none sm:py-20 lg:py-28 ${gutter} ${tones[section.tone ?? 'paper']}`}
+      className={`outline-none ${tight ? 'pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16' : 'py-16 sm:py-20 lg:py-28'} ${gutter} ${tones[section.tone ?? 'paper']}`}
     >
-      <Reveal className="mb-10 grid gap-5 lg:mb-16 lg:grid-cols-12 lg:gap-10">
+      <Reveal className={`grid gap-5 lg:grid-cols-12 lg:gap-10 ${tight ? 'mb-8 lg:mb-10' : 'mb-10 lg:mb-16'}`}>
         <div className="lg:col-span-6">
           <p className="flex items-baseline gap-3 text-xs font-semibold tracking-[0.16em] text-teal-deep uppercase">
             <span className="font-serif text-xl font-normal tracking-normal text-rose-deep normal-case italic">{String(index).padStart(2, '0')}</span>
             {section.eyebrow[lang]}
           </p>
-          <h2 id={headingId} className="mt-3 font-serif text-4xl leading-[1.02] font-normal tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl">
+          <h2 id={headingId} className={`mt-3 font-serif leading-[1.02] font-normal tracking-[-0.02em] text-balance ${compact ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-4xl sm:text-5xl lg:text-6xl'}`}>
             {section.titleA[lang]} <em className="text-rose-deep">{section.titleB[lang]}</em>
           </h2>
         </div>
@@ -237,7 +253,7 @@ function CaseSectionView({ section, index, media, project }: { section: CaseSect
         )}
       </Reveal>
 
-      <div className="space-y-16 lg:space-y-24">
+      <div className={compact ? 'space-y-12 lg:space-y-16' : 'space-y-16 lg:space-y-24'}>
         {section.blocks
           .filter((block) => isBlockVisible(block, media))
           .map((block, i) => (
@@ -250,8 +266,10 @@ function CaseSectionView({ section, index, media, project }: { section: CaseSect
 
 function CaseClosing({ study, project }: { study: CaseStudyData; project: Project }) {
   const { t, lang } = useI18n()
-  const { live, code } = project.links
-  if (!live && !code) return null
+  const { live, code, prototype, caseStudy } = project.links
+  // En los casos compactos, la presentación original publicada también cierra el caso
+  const original = study.compact && !prototype ? caseStudy : undefined
+  if (!live && !code && !prototype && !original) return null
 
   return (
     <footer className={`border-t border-line bg-rose-soft/40 py-14 lg:py-20 ${gutter}`}>
@@ -261,9 +279,11 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
             {study.closing.titleA[lang]} <em className="text-rose-deep">{study.closing.titleB[lang]}</em>
           </h2>
           <p className="mt-3 text-muted">{study.closing.text[lang]}</p>
-          <Handnote className="mt-2" tilt={-2}>
-            {study.closing.note[lang]}
-          </Handnote>
+          {study.closing.note && (
+            <Handnote className="mt-2" tilt={-2}>
+              {study.closing.note[lang]}
+            </Handnote>
+          )}
         </div>
         <div className="flex flex-wrap gap-3">
           {live && (
@@ -274,6 +294,22 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
           {code && (
             <ButtonLink href={code} external variant="secondary" icon={<FiCode aria-hidden="true" />}>
               {t('modal.code')}
+            </ButtonLink>
+          )}
+          {original && (
+            <ButtonLink href={original} external icon={<FiFileText aria-hidden="true" />}>
+              {t('case.presentation')}
+            </ButtonLink>
+          )}
+          {/* Proyectos de diseño: el prototipo real es la acción principal y la presentación original, la secundaria */}
+          {prototype && (
+            <ButtonLink href={prototype} external icon={<FiFigma aria-hidden="true" />}>
+              {t('case.prototype')}
+            </ButtonLink>
+          )}
+          {prototype && caseStudy && (
+            <ButtonLink href={caseStudy} external variant="secondary" icon={<FiFileText aria-hidden="true" />}>
+              {t('case.presentation')}
             </ButtonLink>
           )}
         </div>

@@ -245,21 +245,6 @@ export const EYE_SQUINT_RIGHT = (
   </g>
 )
 
-export const MOUTH = (
-  <g transform="translate(118.17 135.67)">
-      <path fill="none" stroke="#e2c1a3" strokeLinecap="round" strokeMiterlimit="10" strokeWidth="3" d="M1.5,1.5c.98,3.73,4.17,6.46,7.94,6.46,2.59,0,4.89-1.28,6.41-3.29.16-.21.45-.21.61,0,1.51,2.01,3.82,3.29,6.41,3.29,3.77,0,6.96-2.73,7.94-6.46" />
-  </g>
-)
-
-export const MOUTH_HAPPY = (
-  <g transform="translate(118.56 135.64)">
-      <g>
-        <path stroke="#e2c1a3" strokeMiterlimit="10" strokeWidth="3" fill="none" strokeLinecap="round" d="M1.5,1.5c.99,3.74,4.19,6.49,7.98,6.49,2.6,0,4.92-1.29,6.44-3.3.16-.21.46-.21.61,0,1.52,2.01,3.84,3.3,6.44,3.3,3.79,0,6.99-2.74,7.98-6.49" />
-        <path fill="#e49d87" stroke="#e2c1a3" strokeMiterlimit="10" strokeWidth="3" d="M26.54,11.42c0,6.74-4.45,12.2-9.95,12.2s-9.95-5.46-9.95-12.2c0-1.32.17-2.59.49-3.78.75.24,1.55.37,2.36.37,2.59,0,4.92-1.29,6.43-3.3.16-.21.46-.21.61,0,1.52,2.01,3.84,3.3,6.44,3.3,1.06,0,2.07-.21,3.01-.61.36,1.25.55,2.61.55,4.02Z" />
-      </g>
-  </g>
-)
-
 export const SPARKLE = (
   <g>
       <g>

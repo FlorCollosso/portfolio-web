@@ -32,7 +32,8 @@ export const books: BookSlot[] = [
 /** Libros acostados (la pila donde se sube el gato) */
 export const lyingBooks: BookSlot[] = [
   { x: 408, w: 156, h: 24, color: '#80bdbb', ink: '#18403f', band: '#d7ebea' },
-  { projectId: 'al-borde-llama', x: 418, w: 138, h: 28, color: '#b97d5a', ink: '#fff3e3', band: '#e9c99c' },
+  // Libro liso, sin texto: solo soporte del gato
+  { x: 418, w: 138, h: 28, color: '#b97d5a', ink: '#fff3e3', band: '#e9c99c' },
 ]
 
 export interface FrameSlot {
@@ -42,12 +43,15 @@ export interface FrameSlot {
   w: number
   h: number
   tilt: number
-  variant: 'wall' | 'stand' | 'postcard'
+  variant: 'wall' | 'stand' | 'postcard' | 'cover'
+  /** Imagen propia del cuadro (p. ej. la tapa de una revista); si no, usa la del proyecto */
+  image?: string
 }
 
 export const frames: FrameSlot[] = [
   { projectId: 'magic-bloom', x: 178, y: 58, w: 156, h: 124, tilt: -1.5, variant: 'wall' },
-  { projectId: 'ocha', x: 350, y: 80, w: 64, h: 82, tilt: 2, variant: 'wall' },
+  // Tapa de la revista enmarcada, en proporción A5
+  { projectId: 'los-andes', x: 345, y: 46, w: 82, h: 116, tilt: 2, variant: 'cover', image: '/images/projects/los-andes/paginas/p01' },
 ]
 
 /** Cuadritos de las gatitas en la repisa de abajo (el id coincide con `pets` en portfolioData) */

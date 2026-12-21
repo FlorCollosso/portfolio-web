@@ -34,6 +34,7 @@ export const es = {
   'category.web': 'Diseño y desarrollo web',
   'category.ux': 'UX/UI',
   'category.brand': 'Identidad gráfica',
+  'category.editorial': 'Diseño editorial',
 
   // Inicio
   'hero.status': 'Abierta a nuevas oportunidades',
@@ -42,11 +43,11 @@ export const es = {
   'hero.ctaCv': 'Descargar CV',
   'hero.note': 'pasá, este es mi estudio',
   'hero.caption':
-    'Cada libro con título y cada cuadro de la pared son proyectos: tocalos para abrirlos. Abajo están Micha y Nami, mis gatitas. La lámpara cambia la luz del sitio y la lana es para el gato.',
+    'Los libros con título y los cuadros de la pared son proyectos: tocalos para abrirlos. Abajo están Micha y Nami, mis gatitas. La lámpara cambia la luz del sitio y la lana es para el gato.',
   'hero.captionSecret': 'Y hay algo escondido.',
 
   // Biblioteca interactiva
-  'scene.label': 'Mi estudio: cada libro con título y cada cuadro de la pared es un proyecto',
+  'scene.label': 'Mi estudio: los libros con título y los cuadros de la pared son proyectos',
   'scene.open': 'abrir →',
   'scene.openProject': '{title}: {detail}. Abrir proyecto',
   'scene.cvAria': 'Descargar mi CV en PDF',
@@ -132,6 +133,11 @@ export const es = {
   'case.enlarge': 'Ampliar: {title}',
   'case.lightbox': 'Visor de imágenes',
   'case.counter': '{n} de {total}',
+  'case.newTab': '(se abre en una pestaña nueva)',
+  'case.prototype': 'Explorar prototipo',
+  'case.presentation': 'Ver presentación original',
+  'case.original': 'Ver diagrama original',
+  'case.steps': 'Pasos del recorrido',
   'case.prev': 'Imagen anterior',
   'case.next': 'Imagen siguiente',
   'case.closeImage': 'Cerrar imagen',

@@ -9,8 +9,6 @@ const l = (es: string, en: string) => ({ es, en })
 
 const DESKTOP = '16 / 10'
 const MOBILE = '390 / 844'
-// Recortes de la ilustración de capas, tomados del sitio publicado
-const LAYER = '900 / 1526'
 
 type Piece = Omit<CaseMediaItem, 'category' | 'order'>
 
@@ -31,11 +29,15 @@ const media: CaseMediaItem[] = [
   ]),
 
   ...byCategory('branding', [
+    // Versión institucional, desde Logos/1x/Recurso 31.png
     {
       id: 'logo-main',
-      src: 'branding/logo-principal',
-      ratio: '1092 / 429',
-      alt: l('Logo de MR Obras: una casa en perspectiva hecha de barras verticales turquesa y el nombre en dos líneas', 'MR Obras logo: a house in perspective made of turquoise vertical bars, with the name set on two lines'),
+      src: 'branding/logo-con-bajada',
+      ratio: '1368 / 752',
+      alt: l(
+        'Logo de MR Obras sobre fondo petróleo con cuadrícula: una casa en perspectiva hecha de barras verticales turquesa, el nombre en dos líneas y debajo la bajada “Construcciones en seco”',
+        'MR Obras logo on a dark teal grid background: a house in perspective made of turquoise vertical bars, the name on two lines and the tagline “Construcciones en seco” (dry construction) below',
+      ),
       title: l('Logo principal', 'Primary logo'),
     },
     {
@@ -45,28 +47,29 @@ const media: CaseMediaItem[] = [
       alt: l('Título “Steel Framing: construir mejor, en menos tiempo” en Montserrat negra, con la segunda parte en turquesa, y un párrafo en Montserrat regular', 'Headline “Steel Framing: construir mejor, en menos tiempo” in Montserrat Black, its second half in turquoise, above a paragraph in Montserrat Regular'),
       title: l('Montserrat en el sitio', 'Montserrat on the website'),
     },
+    // Desde Logos/1x/Recurso 29.png
     {
       id: 'logo-variants',
       src: 'branding/logo-variantes',
-      ratio: '4 / 3',
-      alt: l('Variantes del logo de MR Obras', 'MR Obras logo variations'),
+      ratio: '1787 / 1003',
+      alt: l(
+        'Variantes del logo de MR Obras: arriba, la versión apilada sin bajada sobre blanco y el isotipo solo dentro de un círculo blanco sobre agua clara; abajo, la versión horizontal en una línea sobre azul noche',
+        'MR Obras logo variations: on top, the stacked version without tagline on white and the standalone symbol inside a white circle on mist; below, the one-line horizontal version on night blue',
+      ),
       title: l('Variantes del logo', 'Logo variations'),
-      description: l('Versión horizontal, isotipo solo y versiones en un color.', 'Horizontal lockup, standalone symbol and one-color versions.'),
+      description: l('Apilada, isotipo solo y horizontal, para espacios donde la bajada no entra.', 'Stacked, standalone symbol and horizontal, for spaces where the tagline doesn’t fit.'),
     },
-    {
-      id: 'graphic-elements',
-      src: 'branding/elementos-graficos',
-      ratio: '4 / 3',
-      alt: l('Recursos gráficos de MR Obras', 'MR Obras graphic assets'),
-      title: l('Recursos gráficos', 'Graphic assets'),
-      description: l('Grilla de fondo, etiquetas y recursos que acompañan al logo.', 'Background grid, labels and assets that support the logo.'),
-    },
+    // Desde Logos/1x/Recurso 33.png
     {
       id: 'applications',
       src: 'branding/aplicaciones',
-      ratio: '16 / 9',
-      alt: l('Aplicaciones de la marca MR Obras', 'MR Obras brand applications'),
+      ratio: '1376 / 1004',
+      alt: l(
+        'Piezas de MR Obras: un folleto “Varios modelos de casas prefabricadas en seco”, un encabezado con el logo y los sistemas Steel framing, Drywall y Wood frame, una pieza “Tu vivienda soñada lista en 45 días” y un folleto doble con “Tu casa lista en menos tiempo” y “Ventajas del steel framing”',
+        'MR Obras pieces: a flyer “Varios modelos de casas prefabricadas en seco”, a header with the logo and the Steel framing, Drywall and Wood frame systems, a “Tu vivienda soñada lista en 45 días” piece and a two-panel flyer with “Tu casa lista en menos tiempo” and “Ventajas del steel framing”',
+      ),
       title: l('Aplicaciones de la marca', 'Brand applications'),
+      description: l('Folletos, encabezado y piezas promocionales con la identidad aplicada.', 'Flyers, a header and promotional pieces with the identity applied.'),
     },
   ]),
 
@@ -91,6 +94,25 @@ const media: CaseMediaItem[] = [
       title: l('Obras realizadas', 'Completed works'),
       description: l('Cinco obras en una grilla asimétrica; cada una abre su propia página.', 'Five builds in an asymmetric grid, each linking to its own page.'),
     },
+    {
+      id: 'models-desktop',
+      src: 'ux-ui/tipologias-desktop',
+      ratio: DESKTOP,
+      device: 'desktop',
+      alt: l(
+        'Sección “Casas diseñadas para cada etapa de vida”: la ficha de la tipología A compacta, de 36 m², con su lista de características y los botones Consultar tipología y Tour 360°',
+        'Section “Homes designed for every stage of life”: the card for model A, the 36 m² compact home, with its feature list and the Ask about this model and 360° tour buttons',
+      ),
+      title: l('Tipologías en desktop', 'Home models on desktop'),
+    },
+    {
+      id: 'models-mobile',
+      src: 'ux-ui/tipologias-mobile',
+      ratio: MOBILE,
+      device: 'mobile',
+      alt: l('La sección de tipologías en un celular, con la ficha de 36 m² y la etiqueta “Entrada ideal”', 'The home models section on a phone, showing the 36 m² card and its “Ideal first home” label'),
+      title: l('Tipologías en mobile', 'Home models on mobile'),
+    },
     { id: 'contact-desktop', src: 'ux-ui/contacto-desktop', ratio: DESKTOP, device: 'desktop', alt: l('Formulario “Armá tu consulta guiada” con datos de contacto, tipo de obra y etapa del proyecto', 'Guided inquiry form with contact details, type of work and project stage'), title: l('Consulta guiada', 'Guided inquiry') },
     { id: 'contact-mobile', src: 'ux-ui/contacto-mobile', ratio: MOBILE, device: 'mobile', alt: l('Sección de contacto en un celular, con mapa y botón de WhatsApp', 'Contact section on a phone, with a map and WhatsApp button'), title: l('Contacto en mobile', 'Contact on mobile') },
   ]),
@@ -106,10 +128,6 @@ const media: CaseMediaItem[] = [
       alt: l('Página del sistema constructivo: a la izquierda el título y los beneficios, a la derecha un muro en perspectiva con ocho capas numeradas y la tarjeta de la capa 3, aislación térmica y acústica', 'Building system page: headline and benefits on the left, and on the right a wall in perspective with eight numbered layers and the card for layer 3, thermal and acoustic insulation'),
       title: l('Capas de steel framing en desktop', 'Steel framing layers on desktop'),
     },
-    { id: 'layer-2', src: 'frontend/steel-framing-capa-2', ratio: LAYER, alt: l('Muro de steel framing con la capa 2 activa: estructura de acero galvanizado', 'Steel framing wall with layer 2 active: galvanized steel frame'), title: l('Capa 2 · Estructura', 'Layer 2 · Frame') },
-    { id: 'layer-5', src: 'frontend/steel-framing-capa-5', ratio: LAYER, alt: l('Muro de steel framing con la capa 5 activa: barrera hidrófuga', 'Steel framing wall with layer 5 active: water-resistant barrier'), title: l('Capa 5 · Barrera hidrófuga', 'Layer 5 · Water barrier') },
-    { id: 'layer-8', src: 'frontend/steel-framing-capa-8', ratio: LAYER, alt: l('Muro de steel framing con la capa 8 activa: revestimiento exterior', 'Steel framing wall with layer 8 active: exterior finish'), title: l('Capa 8 · Revestimiento', 'Layer 8 · Finish') },
-    { id: 'layers-mobile', src: 'frontend/steel-framing-mobile', ratio: MOBILE, device: 'mobile', alt: l('El muro de capas en un celular, con la tarjeta de la capa 4, placa rigidizadora', 'The layered wall on a phone, showing the card for layer 4, structural sheathing'), title: l('Capas en mobile', 'Layers on mobile') },
     {
       id: 'courses-desktop',
       src: 'frontend/cursos-desktop',
@@ -217,31 +235,23 @@ export const mrObrasCaseStudy: CaseStudyData = {
         {
           type: 'spotlight',
           media: 'logo-main',
-          panel: true,
           label: l('Logo', 'Logo'),
           title: l('Una casa hecha de perfiles', 'A house built from profiles'),
           text: l(
-            'El isotipo dibuja una vivienda en perspectiva con barras verticales, como el esqueleto de un muro de steel framing antes de cerrarlo. El nombre va en dos líneas cortas y pesadas, un bloque compacto que equilibra el volumen del dibujo.',
-            'The symbol draws a house in perspective out of vertical bars, like a steel-framed wall before it gets closed up. The name sits on two short, heavy lines, a compact block that balances the drawing.',
+            'El isotipo dibuja una vivienda en perspectiva con barras verticales, como el esqueleto de un muro de steel framing antes de cerrarlo. El nombre va en dos líneas cortas y pesadas, y la bajada “Construcciones en seco”, espaciada y en mayúsculas, dice en una línea qué hace la empresa.',
+            'The symbol draws a house in perspective out of vertical bars, like a steel-framed wall before it gets closed up. The name sits on two short, heavy lines, and the tagline “Construcciones en seco” (dry construction), in spaced capitals, says in one line what the company does.',
           ),
           note: l('el sistema constructivo, hecho logo', 'the building system, turned into a logo'),
         },
-        {
-          type: 'gallery',
-          items: [
-            { id: 'logo-variants', span: 'half' },
-            { id: 'graphic-elements', span: 'half', drop: true },
-          ],
-        },
+        { type: 'gallery', items: [{ id: 'logo-variants', span: 'full' }] },
         {
           type: 'palette',
-          label: l('Color y tipografía', 'Color & type'),
+          label: l('Paleta cromática', 'Color palette'),
           title: l('El turquesa marca lo importante', 'Turquoise marks what matters'),
           text: l(
-            'Los fondos azul noche y petróleo dan la base técnica. El turquesa se reserva para botones, palabras clave de los títulos y lo que está activo en cada interacción. Montserrat, de 400 a 900, resuelve tanto los títulos con peso como los textos de lectura.',
-            'Night blue and petrol backgrounds set a technical base. Turquoise is kept for buttons, key words in headlines and whatever is active in an interaction. Montserrat, from 400 to 900, handles both heavy headlines and body copy.',
+            'Los fondos azul noche y petróleo dan la base técnica. El turquesa se reserva para botones, palabras clave de los títulos y lo que está activo en cada interacción; el agua clara abre las secciones de lectura.',
+            'Night blue and petrol backgrounds set a technical base. Turquoise is kept for buttons, key words in headlines and whatever is active in an interaction; mist opens up the reading sections.',
           ),
-          note: l('una familia, muchos pesos', 'one family, many weights'),
           colors: [
             { name: l('Azul noche', 'Night blue'), hex: '#0a2538', role: l('Fondos principales', 'Main backgrounds') },
             { name: l('Petróleo', 'Petrol'), hex: '#0d333c', role: l('Superficies y tarjetas', 'Surfaces and cards') },
@@ -249,7 +259,31 @@ export const mrObrasCaseStudy: CaseStudyData = {
             { name: l('Verde agua', 'Teal'), hex: '#019692', role: l('Botones sobre fondo claro', 'Buttons on light backgrounds') },
             { name: l('Agua clara', 'Mist'), hex: '#e6f9f7', role: l('Secciones claras', 'Light sections') },
           ],
-          typeface: { name: 'Montserrat', weights: 'Regular 400 · Bold 700 · Black 900', media: 'type-in-use' },
+        },
+        {
+          type: 'typeface',
+          label: l('Tipografía', 'Typography'),
+          title: l('Una familia, todos los niveles', 'One family, every level'),
+          text: l(
+            'Una sola familia cubre toda la marca, del título de sección a la etiqueta de un botón. La jerarquía sale del peso y el tamaño: Black para títulos, SemiBold y Bold para subtítulos y tarjetas, Regular para leer.',
+            'A single family covers the whole brand, from section headlines to button labels. Hierarchy comes from weight and size: Black for headlines, SemiBold and Bold for subheads and cards, Regular for reading.',
+          ),
+          note: l('una familia, muchos pesos', 'one family, many weights'),
+          family: 'Montserrat',
+          meta: l('Sans serif geométrica · Google Fonts · 400–900', 'Geometric sans serif · Google Fonts · 400–900'),
+          weights: [
+            { weight: 400, name: 'Regular' },
+            { weight: 600, name: 'SemiBold' },
+            { weight: 700, name: 'Bold' },
+            { weight: 900, name: 'Black' },
+          ],
+          accentColor: { light: '#019692', dark: '#00c4be' },
+          // Tres niveles, con textos y estilos tomados del sitio publicado
+          levels: [
+            { level: l('Título', 'Display'), spec: l('Black 900', 'Black 900'), sample: 'Casas diseñadas para cada etapa de vida', accent: 'cada etapa de vida', weight: 900, size: 'display' },
+            { level: l('Subtítulo', 'Subheading'), spec: l('SemiBold 600', 'SemiBold 600'), sample: 'Construcción eficiente y moderna', weight: 600, size: 'subhead' },
+            { level: l('Texto', 'Body'), spec: l('Regular 400', 'Regular 400'), sample: 'Dos tipologías pensadas para optimizar cada metro cuadrado.', weight: 400, size: 'body' },
+          ],
         },
         {
           type: 'spotlight',
@@ -257,7 +291,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
           layout: 'wide',
           label: l('Aplicaciones', 'Applications'),
           title: l('La marca fuera de la pantalla', 'The brand off screen'),
-          text: l('Piezas donde el sistema se aplica fuera del sitio.', 'Pieces where the system is applied beyond the website.'),
+          text: l(
+            'El mismo sistema sale de la pantalla: los folletos y las piezas promocionales repiten el azul noche, el turquesa en las palabras clave, las fotos recortadas en curva y el código QR que lleva al sitio.',
+            'The same system leaves the screen: the flyers and promotional pieces repeat the night blue, turquoise on key words, photos cropped in curves and a QR code that leads to the website.',
+          ),
         },
       ],
     },
@@ -295,10 +332,22 @@ export const mrObrasCaseStudy: CaseStudyData = {
         },
         {
           type: 'story',
+          media: 'models-desktop',
+          companion: 'models-mobile',
+          flip: true,
+          label: l('B · Tipologías', 'B · Home models'),
+          title: l('Tipologías a la vista', 'The models on display'),
+          text: l(
+            'Las dos tipologías se comparan con la misma ficha: foto, metros cuadrados, lo que incluye y dos acciones claras, consultar o recorrerla en 360°. En el celular la ficha conserva el orden y los metros quedan sobre la foto.',
+            'Both home models share the same card, so they are easy to compare: photo, square meters, what is included and two clear actions, ask about it or explore it in 360°. On phones the card keeps the same order, with the square meters on the photo.',
+          ),
+        },
+        {
+          type: 'story',
           media: 'tour-desktop',
           companion: 'tour-mobile',
           dark: true,
-          label: l('B · Recorridos 360°', 'B · 360° tours'),
+          label: l('C · Recorridos 360°', 'C · 360° tours'),
           title: l('Entrar a la casa antes de construirla', 'Step inside before it’s built'),
           text: l(
             'Cada tipología se puede recorrer por dentro: living, dos habitaciones y baño. Mover la vista y pasar de un ambiente a otro da una idea de escala y distribución que un plano no transmite a quien no sabe leerlo.',
@@ -314,24 +363,29 @@ export const mrObrasCaseStudy: CaseStudyData = {
         {
           type: 'sequence',
           media: 'layers-desktop',
-          label: l('C · Capas de steel framing', 'C · Steel framing layers'),
-          title: l('Un muro, desarmado en ocho capas', 'One wall, taken apart in eight layers'),
+          label: l('D · Capas de steel framing', 'D · Steel framing layers'),
+          title: l('Las ocho capas de un muro de steel framing', 'Eight layers of a steel framing wall'),
           text: l(
-            'El steel framing es difícil de explicar con texto. En la página del sistema constructivo, un muro en perspectiva muestra sus ocho capas, de la placa interior al revestimiento. Cada capa tiene un número: al pasar el cursor se ilumina, y al tocarlo aparece una tarjeta breve con su nombre y su función.',
-            'Steel framing is hard to explain in words. On the building system page, a wall in perspective shows its eight layers, from the interior board to the exterior finish. Each layer has a number: hover it and the layer lights up, tap it and a short card shows its name and what it does.',
+            'Para explicar cómo se construye un muro de steel framing, diseñé una visualización interactiva de sus ocho capas.',
+            'To explain how a steel framing wall is built, I designed an interactive view of its eight layers. Each one can be explored on its own to learn its name and purpose, turning technical information into something more visual and easier to understand.',
           ),
-          points: [
-            l('Capas escalonadas en diagonal, para verlas todas a la vez', 'Layers staggered diagonally, so all of them are visible at once'),
-            l('Numeración de adentro hacia afuera, en el orden en que se arma', 'Numbered inside-out, in the order the wall is built'),
-            l('Turquesa solo en la capa activa: en la ilustración y en su número', 'Turquoise only on the active layer, both in the drawing and on its number'),
-            l('Tarjetas de una línea, que se cierran con Esc o tocando afuera', 'One-line cards that close with Esc or a tap outside'),
+          decisions: [
+            {
+              title: l('Visualización por capas', 'Layered view'),
+              text: l('Permite comprender los componentes del muro y su disposición.', 'Shows what the wall is made of and how the parts are arranged.'),
+            },
+            {
+              title: l('Interacción contextual', 'Contextual interaction'),
+              text: l('Al seleccionar una capa, se destaca y aparece su explicación.', 'Selecting a layer highlights it and brings up its explanation.'),
+            },
+            {
+              title: l('Diseño responsive', 'Responsive design'),
+              text: l('La experiencia se adapta a distintos dispositivos.', 'The experience adapts to different devices.'),
+            },
           ],
-          note: l('tocá un número, se ilumina su capa', 'tap a number, its layer lights up'),
-          steps: [
-            { id: 'layer-2', caption: l('2 · Estructura de acero galvanizado', '2 · Galvanized steel frame') },
-            { id: 'layer-5', caption: l('5 · Barrera hidrófuga', '5 · Water-resistant barrier') },
-            { id: 'layer-8', caption: l('8 · Revestimiento exterior', '8 · Exterior finish') },
-            { id: 'layers-mobile', caption: l('En el celular, el muro ocupa todo el ancho', 'On phones, the wall takes the full width') },
+          links: [
+            { url: 'https://mrobras.com.ar/sistema-constructivo', label: l('Explorar el muro interactivo', 'Explore the interactive wall') },
+            { url: 'https://mrobras.com.ar/', label: l('Visitar sitio web', 'Visit website') },
           ],
         },
         {
@@ -339,7 +393,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
           media: 'contact-desktop',
           companion: 'contact-mobile',
           flip: true,
-          label: l('D · Consulta guiada y responsive', 'D · Guided inquiry & responsive'),
+          label: l('E · Consulta guiada y responsive', 'E · Guided inquiry & responsive'),
           title: l('Consultas que llegan ordenadas', 'Inquiries that arrive sorted'),
           text: l(
             'En lugar de un mensaje en blanco, el formulario pide el tipo de obra y la etapa del proyecto con botones de un toque. Al enviarlo arma un mensaje de WhatsApp con todos los datos, así la primera respuesta ya puede ser concreta. En el celular todo se apila en una columna, con botones cómodos para el pulgar.',
@@ -396,20 +450,25 @@ export const mrObrasCaseStudy: CaseStudyData = {
       titleA: l('Del logo', 'From logo'),
       titleB: l('al código', 'to code'),
       tone: 'paper',
+      compact: true,
       blocks: [
         {
           type: 'outcome',
           lead: l(
-            'El turquesa del logo reaparece en el sitio para señalar el botón de consulta y la capa activa del muro.',
-            'The logo’s turquoise comes back on the website to mark the inquiry button and the active layer of the wall.',
+            'Un proyecto que me permitió trabajar el diseño como un sistema completo: desde la identidad visual hasta las experiencias interactivas del sitio.',
+            'A project that let me approach design as one complete system, from the visual identity to the interactive experiences on the website.',
           ),
           text: l(
-            'Diseñar la marca, la interfaz y el código en un mismo proyecto me dejó tomar decisiones de punta a punta: cada recurso gráfico tiene un uso concreto en pantalla, y cada interacción, del tour 360° a las capas y la consulta guiada, está para explicar algo de la construcción, no para decorar.',
-            'Designing the brand, the interface and the code on one project let me make decisions end to end: every graphic asset has a concrete job on screen, and every interaction, from the 360° tour to the layers and the guided inquiry, is there to explain something about building, not to decorate.',
+            'El mayor aprendizaje fue entender cómo cada decisión gráfica puede trasladarse a una interfaz funcional. Diseñar y desarrollar me permitió conectar ambas disciplinas, resolver desafíos técnicos y mantener una identidad consistente en cada punto de contacto.',
+            'My biggest takeaway was seeing how each graphic decision can carry over into a working interface. Designing and building it myself let me connect both disciplines, work through technical challenges and keep the identity consistent at every touchpoint.',
           ),
-          techLabel: l('Tecnología', 'Tech'),
-          tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Router', 'Photo Sphere Viewer'],
-          note: l('y sigue en obra', 'and still under construction'),
+          signoff: {
+            note: l('Y sigue en obra…', 'Still a work in progress…'),
+            text: l(
+              'MR Obras es un proyecto en evolución, que sigo acompañando desde el diseño y el desarrollo.',
+              'MR Obras keeps evolving, and I’m still on board for both design and development.',
+            ),
+          },
         },
       ],
     },
@@ -419,6 +478,5 @@ export const mrObrasCaseStudy: CaseStudyData = {
     titleA: l('Miralo', 'See it'),
     titleB: l('funcionando', 'live'),
     text: l('El sitio está publicado y el código se puede revisar.', 'The website is live and the code is open to review.'),
-    note: l('los 360° se disfrutan más ahí', 'the 360° tours are best in person'),
   },
 }

@@ -42,8 +42,14 @@ const projects: Record<string, ProjectText> = {
     tags: ['Figma', 'Prototyping', 'Usability testing'],
     alt: 'Spark cover: the green logo on a black background and three phones showing the sign-in screen and creative challenges',
   },
+  'los-andes': {
+    summary: 'A twelve-page travel magazine about the destinations, cultures and wildlife of the Andes.',
+    role: 'Editorial design and layout',
+    tags: ['InDesign', 'Photoshop', 'Grid', 'Typography'],
+    alt: 'Los Andes magazine: the Machu Picchu cover next to an open spread',
+  },
   'magic-bloom': {
-    summary: 'Brand identity.',
+    summary: 'Visual identity for a design studio: logo, palette, typefaces and printed pieces.',
     role: 'Identity design',
     alt: 'Magic Bloom logo in white over a purple night landscape with mountains and glowing flowers',
   },
@@ -51,22 +57,18 @@ const projects: Record<string, ProjectText> = {
     title: 'O’Cha, tea house',
     summary: 'Cards and an invitation for the opening of a tea house in Güemes, Córdoba.',
     role: 'Graphic design',
-    alt: 'Three O’Cha cards: one with a torii cut out over tea leaves, an invitation with photos, and one with a green tea texture',
-  },
-  'al-borde-llama': {
-    summary: 'Product catalog for llama-wool rugs and cushions, designed in Argentina.',
-    role: 'Editorial design',
-    alt: 'Open Al Borde Llama catalog with photos of rugs, a llama and price tables',
+    alt: 'The O’Cha invitation leaning on a white teapot, on a garden table next to the India card',
   },
   fpfix: {
     summary: 'Logo for a phone repair service.',
     role: 'Identity design',
-    alt: 'Embossed FPfix logo: the letters F and P in a blue gradient and a phone with a wrench',
+    alt: 'FPfix logo on a dark background: a grey F, a violet-to-cyan gradient P and a phone holding a wrench',
   },
   crafting: {
-    summary: 'Thank-you card for a small handmade goods business.',
-    role: 'Graphic design',
-    alt: 'Orange card with the Crafting logo, and its back with the message “Muchas gracias” (thank you very much)',
+    summary: 'Brand, Instagram posts and packaging for a small business selling 3D-printed objects.',
+    role: 'Graphic design',
+    tags: ['Branding', 'Social media', 'Packaging'],
+    alt: 'Textured orange Crafting box, with the white logo on a yellow circle on the lid',
   },
 }
 

@@ -173,7 +173,7 @@ export function LibraryScene({ projects, note, pets, onOpenProject }: LibrarySce
             ))}
             <Vase style={box(318, shelfTop - 110.3, 39.6, 111.5)} />
             <Book slot={lyingBooks[0]} lying baseY={shelfTop} order={8} />
-            <Book slot={lyingBooks[1]} project={byId(lyingBooks[1].projectId)} lying baseY={shelfTop - lyingBooks[0].h} order={9} onOpen={onOpenProject} {...attention} />
+            <Book slot={lyingBooks[1]} lying baseY={shelfTop - lyingBooks[0].h} order={9} />
             <Shelf y={shelfTop} />
 
             <Cat

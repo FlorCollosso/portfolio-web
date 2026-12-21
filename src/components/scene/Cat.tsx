@@ -14,8 +14,6 @@ import {
   LEG_LEFT,
   LEG_RIGHT,
   LOVE,
-  MOUTH,
-  MOUTH_HAPPY,
   PUPIL_HUNT_LEFT,
   PUPIL_HUNT_RIGHT,
   PUPIL_LEFT,
@@ -404,7 +402,6 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
             : resting
               ? 'sleepy'
               : 'open'
-  const mouthOpen = batting || cheer || happy === 'pet' || (playing && spotted)
   const eyesOpen = eyes === 'open' || eyes === 'soft' || eyes === 'slit'
   const blinkStyle: CSSProperties = {
     transformBox: 'fill-box',
@@ -535,9 +532,7 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
                   {EYE_SQUINT_RIGHT}
                 </g>
 
-                {/* Dormido no tiene boca: la cara queda más tranquila */}
-                <g style={fade(!mouthOpen && !sleeping, reduced)}>{MOUTH}</g>
-                <g style={fade(mouthOpen && !sleeping, reduced)}>{MOUTH_HAPPY}</g>
+                {/* Sin boca: el gato se expresa con los ojos, las orejas, la cola y los bigotes */}
                 <g style={{ transformOrigin: PIVOT.whiskersLeft, animation: whisk ? 'whisker-twitch 0.55s ease-in-out' : 'none' }}>{WHISKERS_LEFT}</g>
                 <g style={{ transformOrigin: PIVOT.whiskersRight, animation: whisk ? 'whisker-twitch-r 0.55s ease-in-out' : 'none' }}>{WHISKERS_RIGHT}</g>
               </g>

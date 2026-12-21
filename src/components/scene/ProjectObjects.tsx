@@ -115,14 +115,15 @@ interface FrameProps extends AttentionHandlers {
 export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps) {
   const { t } = useI18n()
   const style: CSSProperties = { ...box(slot.x, slot.y, slot.w, slot.h), animationDelay: `${120 + order * 90}ms` }
-  const img = project.image && (
+  const base = slot.image ?? project.image?.base
+  const img = base && (
     <img
-      src={asset(`${project.image.base}-640.webp`)}
+      src={asset(`${base}-640.webp`)}
       alt=""
       loading="eager"
       decoding="async"
       className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.06]"
-      style={project.image.position ? { objectPosition: project.image.position } : undefined}
+      style={!slot.image && project.image?.position ? { objectPosition: project.image.position } : undefined}
     />
   )
 
@@ -130,7 +131,10 @@ export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps)
     wall: 'bg-wood-deep p-[5%] shadow-[0_1.4cqw_2cqw_-0.8cqw_rgb(0_0_0/0.35)]',
     stand: 'bg-ink-soft p-[6%] shadow-[0_1cqw_1.6cqw_-0.6cqw_rgb(0_0_0/0.35)] dark:bg-[#2b2a30]',
     postcard: 'bg-[#fbf7f0] p-[5%] shadow-[0_1cqw_1.6cqw_-0.6cqw_rgb(0_0_0/0.3)]',
+    // Marco fino sin paspartú: la tapa de la revista ocupa todo el cuadro
+    cover: 'bg-wood-deep p-[4%] shadow-[0_1.4cqw_2cqw_-0.8cqw_rgb(0_0_0/0.35)]',
   }[slot.variant]
+  const hangs = slot.variant === 'wall' || slot.variant === 'cover'
 
   return (
     <button
@@ -141,7 +145,7 @@ export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps)
       {...handlers}
       className="group absolute pointer-events-auto cursor-pointer [animation:scene-in_0.9s_var(--ease-soft)_backwards] hover:z-20 focus-visible:z-20"
     >
-      {slot.variant === 'wall' && (
+      {hangs && (
         <svg aria-hidden="true" viewBox="0 0 100 30" preserveAspectRatio="none" className="absolute bottom-full left-[15%] h-[22%] w-[70%] overflow-visible">
           <path d="M0 30 L50 2 L100 30" fill="none" className="stroke-ink-soft/50" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           <circle cx="50" cy="2" r="2.4" fill="#b8893a" />
@@ -149,7 +153,7 @@ export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps)
       )}
       <span
         className={`block h-full w-full origin-top transition-[rotate,translate] duration-700 ease-[var(--ease-swing)] [rotate:var(--tilt)] group-hover:[rotate:calc(var(--tilt)*-0.8)] group-focus-visible:[rotate:0deg] ${
-          slot.variant === 'wall' ? '' : 'group-hover:-translate-y-[5%]'
+          hangs ? '' : 'group-hover:-translate-y-[5%]'
         } ${frameLook}`}
         style={{ '--tilt': `${slot.tilt}deg` } as CSSProperties}
       >

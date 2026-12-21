@@ -66,7 +66,17 @@ function blockIds(block: CaseBlock): string[] {
     case 'spotlight':
       return [block.media]
     case 'sequence':
-      return [block.media, ...block.steps.map((s) => s.id)]
+      return [block.media]
+    case 'personas':
+      return block.items.map((i) => i.photo)
+    case 'evolution':
+      return block.rows.flatMap((r) => r.media)
+    case 'flow':
+      return block.screens.map((s) => s.id)
+    case 'magazine':
+      return block.pages
+    case 'grid':
+      return [block.media]
     default:
       return []
   }

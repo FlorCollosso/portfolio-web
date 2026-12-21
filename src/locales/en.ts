@@ -34,6 +34,7 @@ export const en: Record<MessageKey, string> = {
   'category.web': 'Web design & development',
   'category.ux': 'UX/UI',
   'category.brand': 'Visual identity',
+  'category.editorial': 'Editorial design',
 
   // Hero
   'hero.status': 'Open to new opportunities',
@@ -42,11 +43,11 @@ export const en: Record<MessageKey, string> = {
   'hero.ctaCv': 'Download CV',
   'hero.note': 'come on in, this is my studio',
   'hero.caption':
-    'Every book with a title and every frame on the wall is a project: tap one to open it. Down below are Micha and Nami, my cats. The lamp changes the site’s lighting, and the yarn is for the cat.',
+    'The titled books and the frames on the wall are projects: tap one to open it. Down below are Micha and Nami, my cats. The lamp changes the site’s lighting, and the yarn is for the cat.',
   'hero.captionSecret': 'And there’s something hidden.',
 
   // Interactive library
-  'scene.label': 'My studio: every book with a title and every frame on the wall is a project',
+  'scene.label': 'My studio: the titled books and the frames on the wall are projects',
   'scene.open': 'open →',
   'scene.openProject': '{title}: {detail}. Open project',
   'scene.cvAria': 'Download my CV as a PDF',
@@ -132,6 +133,11 @@ export const en: Record<MessageKey, string> = {
   'case.enlarge': 'Enlarge: {title}',
   'case.lightbox': 'Image viewer',
   'case.counter': '{n} of {total}',
+  'case.newTab': '(opens in a new tab)',
+  'case.prototype': 'Explore prototype',
+  'case.presentation': 'See original presentation',
+  'case.original': 'View original diagram',
+  'case.steps': 'Journey steps',
   'case.prev': 'Previous image',
   'case.next': 'Next image',
   'case.closeImage': 'Close image',

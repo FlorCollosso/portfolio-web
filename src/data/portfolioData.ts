@@ -78,10 +78,11 @@ export const portfolioData: PortfolioData = {
       ],
       tags: ['Design Thinking', 'Figma', 'Material Design', 'User research'],
       image: {
-        // Más apaisada que la tarjeta (16:11): se muestra entera para no cortar el logo ni el celular
+        // Más apaisada que la tarjeta (16:11): se muestra entera, con margen, sobre la superficie secundaria de su paleta
         base: '/images/projects/rodanteros/cover/tarjeta',
         alt: 'Portada de Rodanteros: el logo Rodanterxs sobre una ruta entre bosques otoñales con una casa rodante, y un celular con el feed y el mapa de la app',
         fit: 'contain',
+        background: '#2C1320',
       },
       accent: 'rose',
       links: {

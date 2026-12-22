@@ -11,7 +11,7 @@ const PEEK_MS = 4000
 const PEEK_MOVE_MS = 500
 
 // El gato se asoma por el borde del footer. Con mouse sube al pasar por encima; con el dedo (o el teclado),
-// un toque lo hace salir entero y otro lo esconde. Si no, se esconde solo.
+// un toque lo hace asomarse hasta la misma altura y otro lo esconde. Si no, se esconde solo.
 function FooterCat() {
   const { t } = useI18n()
   const [out, setOut] = useState(false)
@@ -43,14 +43,15 @@ function FooterCat() {
       onClick={toggle}
       aria-pressed={out}
       aria-label={t('footer.cat')}
-      className="touch-area group absolute -top-[2.6rem] right-[12%] h-[2.6rem] w-20 touch-manipulation [--touch-area:-0.75rem_-0.75rem_0] [-webkit-tap-highlight-color:transparent]"
+      className="touch-area group absolute -top-[2.6rem] right-[12%] h-[2.6rem] w-20 touch-manipulation [--hidden:38%] [--peek:4%] [--touch-area:-0.75rem_-0.75rem_0] [-webkit-tap-highlight-color:transparent]"
     >
-      {/* La ventana por la que se asoma es más alta que la zona sensible: así sale entero, sin recortarse */}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 block h-[4.6rem] overflow-hidden">
+      {/* --peek es la única altura a la que se asoma: la comparten hover, toque y teclado. Es un porcentaje
+          del propio gato, y la ventana recorta el resto justo sobre la línea del footer */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 block overflow-hidden">
         <CatFace
           follow
           className={`w-20 transition-transform duration-500 ease-[var(--ease-swing)] ${
-            out ? 'translate-y-[0.3rem]' : 'translate-y-[calc(2rem+38%)] group-hover:translate-y-[calc(2rem+4%)]'
+            out ? 'translate-y-(--peek)' : 'translate-y-(--hidden) group-hover:translate-y-(--peek)'
           }`}
         />
       </span>

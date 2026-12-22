@@ -15,22 +15,6 @@ interface ProjectCoverProps {
 
 // Muestra la imagen del proyecto; si todavía no tiene, una portada tipográfica con la paleta de marca.
 export function ProjectCover({ project, sizes, className = '' }: ProjectCoverProps) {
-  if (project.image?.fit === 'contain') {
-    // La imagen entera, nítida y sin recortar, con un margen definido sobre un color sólido (image.background).
-    return (
-      <div
-        className={`grid h-full w-full place-items-center p-[4%] ${className}`}
-        style={{ backgroundColor: project.image.background }}
-      >
-        <ResponsiveImage
-          image={project.image}
-          sizes={sizes}
-          className="block h-auto max-h-full w-full rounded-[0.25rem] object-contain"
-        />
-      </div>
-    )
-  }
-
   if (project.image) {
     return <ResponsiveImage image={project.image} sizes={sizes} className={`h-full w-full object-cover ${className}`} />
   }

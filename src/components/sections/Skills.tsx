@@ -20,12 +20,18 @@ export function Skills({ skills, languages }: { skills: SkillGroup[]; languages:
     >
       {/* Anotación al margen, justo encima de las cards: la flecha nace al final de la frase y baja hasta ellas.
           Al estar en el flujo (no flotando en el encabezado), la distancia a las cards es siempre la misma. */}
-      <div className="-mt-6 flex sm:justify-end md:-mt-10">
+      <div className="hidden justify-end lg:-mt-10 lg:flex">
         <Handnote arrow="curl-down" className="text-xl" tilt={3}>
           {t('skills.note')}
         </Handnote>
       </div>
-      <div className="mt-11 grid gap-x-5 gap-y-10 sm:grid-cols-2">
+      {/* En pantallas chicas la flecha ocupa su propio lugar y termina antes de la etiqueta de la primera card */}
+      <div className="flex sm:justify-end lg:hidden">
+        <Handnote arrow="drop" className="text-xl" tilt={2}>
+          {t('skills.note')}
+        </Handnote>
+      </div>
+      <div className="mt-10 grid lg:mt-11 gap-x-5 gap-y-10 sm:grid-cols-2">
         {skills.map((group, i) => (
           <Reveal key={group.id} delay={i * 90}>
             <div className={`group relative h-full rounded-[0.4rem] p-7 pt-12 transition-transform duration-500 ease-[var(--ease-swing)] hover:-translate-y-1 sm:p-9 sm:pt-14 ${drawerTones[i % drawerTones.length]}`}>

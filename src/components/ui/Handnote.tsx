@@ -2,11 +2,11 @@
 import type { ReactNode } from 'react'
 
 type Arrow = 'left' | 'right' | 'down' | 'up' | 'none'
-type Trail = 'curl-down' | 'hook-up'
+type Trail = 'curl-down' | 'hook-up' | 'swoop-right'
 
 interface HandnoteProps {
   children: ReactNode
-  arrow?: Arrow | Trail
+  arrow?: Arrow | Trail | 'drop'
   className?: string
   tilt?: number
 
@@ -96,12 +96,59 @@ const TRAILS: Record<Trail, TrailConfig> = {
     headPivot: [12.6, 6.6],
     linePivot: [2, 48.5],
   },
+
+  // Sale de la última palabra, baja y se abre hacia la derecha: señala algo que está al costado y más abajo
+  'swoop-right': {
+    viewBox: '0 0 64 60',
+    w: 64,
+    h: 60,
+
+    line:
+      'M2.5 6 C 9.5 11, 11.5 27.5, 21 38.5 C 30 48.5, 44.5 51.5, 59.5 50.5',
+
+    head:
+      'M52.4 45.6 L60 50.6 L52.8 55.8',
+
+    place: 'top-[0.42em]',
+
+    rotate: 0,
+
+    lineRotate: 0,
+    headRotate: 0,
+
+    headPivot: [60, 50.6],
+    linePivot: [2.5, 6],
+  },
 }
 
 const isTrail = (
   arrow: HandnoteProps['arrow']
 ): arrow is Trail =>
-  arrow === 'curl-down' || arrow === 'hook-up'
+  arrow === 'curl-down' || arrow === 'hook-up' || arrow === 'swoop-right'
+
+// Variante para columnas apiladas: la flecha es parte del renglón (no flota encima), así la anotación
+// reserva su alto completo y lo que viene después nunca queda debajo de la punta.
+function DropNote({ children, className, tilt }: { children: ReactNode; className: string; tilt: number }) {
+  return (
+    <p className={`flex items-start gap-1.5 font-hand leading-tight text-rose-deep ${className}`} style={{ transform: `rotate(${tilt}deg)` }}>
+      <span className="min-w-0">{children}</span>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 56"
+        width={40}
+        height={56}
+        className="shrink-0 stroke-current"
+        fill="none"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M2 13.5 C 13 7, 32 8.5, 34.5 23 C 36 34.5, 29.5 44, 22 52" />
+        <path d="M23.4 42.8 L21.8 52.2 L30.8 49.2" />
+      </svg>
+    </p>
+  )
+}
 
 // Componente principal
 export function Handnote({
@@ -113,6 +160,14 @@ export function Handnote({
   headRotate,
   rotate,
 }: HandnoteProps) {
+
+  if (arrow === 'drop') {
+    return (
+      <DropNote className={className} tilt={tilt}>
+        {children}
+      </DropNote>
+    )
+  }
 
   // Flechas curvas
   if (isTrail(arrow)) {

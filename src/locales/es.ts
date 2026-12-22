@@ -41,7 +41,8 @@ export const es = {
   'hero.hello': 'Hola, soy',
   'hero.ctaProjects': 'Ver proyectos',
   'hero.ctaCv': 'Descargar CV',
-  'hero.note': 'pasá, este es mi estudio',
+  'hero.note': 'pasá, este es mi rincón creativo',
+  'hero.touchHint': 'Tocá los objetos para explorar',
   'hero.caption':
     'Los libros con título y los cuadros de la pared son proyectos: tocalos para abrirlos. Abajo están Micha y Nami, mis gatitas. La lámpara cambia la luz del sitio y la lana es para el gato.',
   'hero.captionSecret': 'Y hay algo escondido.',
@@ -175,6 +176,7 @@ export const es = {
   'contact.cv': 'Descargar CV',
 
   // Pie
+  'footer.cat': 'Un gato asomado detrás del footer: tocalo para que salga',
   'footer.credit': 'Diseñado y desarrollado en {city}, con React, Tailwind CSS y un michi siempre supervisando.',
 
   // NAMI.EXE (el nombre del juego no se traduce)

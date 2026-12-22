@@ -31,6 +31,7 @@ export function Lamp({ style, onUse }: LampProps) {
       aria-pressed={on}
       aria-label={on ? t('scene.lampOff') : t('scene.lampOn')}
       title={on ? t('scene.lampOffTitle') : t('scene.lampOnTitle')}
+      data-object="lamp"
       style={style}
       className="lamp-button group/lamp absolute cursor-pointer pointer-events-auto rounded-b-[40%] focus-visible:outline-offset-4"
     >

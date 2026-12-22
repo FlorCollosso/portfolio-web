@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { books, box, frames, lyingBooks, petFrames, SCENE } from '../../data/scene'
 import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery'
+import { useSceneCues, useSceneTouchPress } from '../../hooks/useSceneTouch'
 import type { PetPortrait, Project, SecretNote as SecretNoteData } from '../../types/portfolio'
 import { Cat } from './Cat'
 import { HangingPlant, LampHint, Plant, SceneWindow, Vase } from './Decor'
@@ -51,6 +52,8 @@ export function LibraryScene({ projects, note, pets, onOpenProject }: LibrarySce
   const [batKey, setBatKey] = useState(0)
   const fine = useFinePointer()
   const reduced = useReducedMotion()
+  useSceneCues(sceneRef, !fine && !reduced)
+  useSceneTouchPress(sceneRef)
 
   const byId = (id?: string) => projects.find((p) => p.id === id)
 
@@ -208,11 +211,12 @@ export function LibraryScene({ projects, note, pets, onOpenProject }: LibrarySce
               href={cv.href}
               download={cv.fileName}
               aria-label={t('scene.cvAria')}
+              data-object="cv"
               style={box(408, shelfBottom - 34, 140, 34)}
               {...attention}
-              className="group absolute pointer-events-auto [animation:scene-in_0.8s_var(--ease-soft)_0.8s_backwards] hover:z-20 focus-visible:z-20"
+              className="touch-area group absolute pointer-events-auto [--touch-area:-90%_0_-35%] [animation:scene-in_0.8s_var(--ease-soft)_0.8s_backwards] hover:z-20 focus-visible:z-20"
             >
-              <span className="relative flex h-full w-full items-center rounded-[3px] bg-[#c9a77c] shadow-[inset_0_-0.4cqw_0_rgb(0_0_0/0.15)] transition-transform duration-500 ease-[var(--ease-swing)] group-hover:-translate-y-[18%] group-hover:-rotate-2 dark:bg-[#8e7556]">
+              <span className="scene-piece relative flex h-full w-full items-center rounded-[3px] bg-[#c9a77c] shadow-[inset_0_-0.4cqw_0_rgb(0_0_0/0.15)] transition-transform duration-500 ease-[var(--ease-swing)] group-hover:-translate-y-[18%] group-hover:-rotate-2 dark:bg-[#8e7556]">
                 <span className="absolute inset-y-0 right-[16%] w-[3%] bg-ink/70" />
                 <span className="ml-[10%] rounded-[2px] bg-[#fbf6ea] px-[4%] font-hand text-[3cqw] leading-none text-ink-soft dark:text-[#2c2c2c]">CV · PDF</span>
               </span>

@@ -92,11 +92,12 @@ export function Book({ slot, project, lying = false, baseY, order, onOpen, ...ha
       type="button"
       onClick={() => onOpen?.(project)}
       aria-label={t('scene.openProject', { title: project.title, detail: detailOf(project, t) })}
+      data-object={project.id}
       style={style}
       {...handlers}
       className="group absolute pointer-events-auto cursor-pointer [animation:scene-in_0.8s_var(--ease-soft)_backwards] hover:z-20 focus-visible:z-20"
     >
-      <span className={`block h-full w-full transition-transform duration-500 ease-[var(--ease-swing)] ${lying ? 'group-hover:-translate-x-[6%] group-focus-visible:-translate-x-[6%]' : 'group-hover:-translate-y-[4.5%] group-focus-visible:-translate-y-[4.5%]'}`}>
+      <span className={`scene-piece block h-full w-full origin-bottom transition-transform duration-500 ease-[var(--ease-swing)] ${lying ? 'group-hover:-translate-x-[6%] group-focus-visible:-translate-x-[6%]' : 'group-hover:-translate-y-[4.5%] group-focus-visible:-translate-y-[4.5%]'}`}>
         {spine}
       </span>
       <SceneLabel title={project.title} detail={detailOf(project, t)} at={slot.x + slot.w / 2} />
@@ -141,6 +142,7 @@ export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps)
       type="button"
       onClick={() => onOpen(project)}
       aria-label={t('scene.openProject', { title: project.title, detail: detailOf(project, t) })}
+      data-object={project.id}
       style={style}
       {...handlers}
       className="group absolute pointer-events-auto cursor-pointer [animation:scene-in_0.9s_var(--ease-soft)_backwards] hover:z-20 focus-visible:z-20"
@@ -152,13 +154,17 @@ export function Frame({ slot, project, order, onOpen, ...handlers }: FrameProps)
         </svg>
       )}
       <span
-        className={`block h-full w-full origin-top transition-[rotate,translate] duration-700 ease-[var(--ease-swing)] [rotate:var(--tilt)] group-hover:[rotate:calc(var(--tilt)*-0.8)] group-focus-visible:[rotate:0deg] ${
+        className={`scene-piece block h-full w-full origin-top transition-[rotate,translate,scale] duration-700 ease-[var(--ease-swing)] [rotate:var(--tilt)] group-hover:[rotate:calc(var(--tilt)*-0.8)] group-focus-visible:[rotate:0deg] ${
           hangs ? '' : 'group-hover:-translate-y-[5%]'
         } ${frameLook}`}
         style={{ '--tilt': `${slot.tilt}deg` } as CSSProperties}
       >
         <span className={`block h-full w-full overflow-hidden ${slot.variant === 'wall' ? 'bg-card p-[7%]' : ''}`}>
-          <span className="block h-full w-full overflow-hidden">{img}</span>
+          <span className="relative block h-full w-full overflow-hidden">
+            {img}
+            {/* Brillo que cruza el vidrio: solo como señal en pantallas táctiles */}
+            <span className="scene-shine" />
+          </span>
         </span>
       </span>
       {slot.variant === 'stand' && (

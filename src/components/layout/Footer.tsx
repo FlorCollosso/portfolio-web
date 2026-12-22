@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { useI18n } from '../../i18n/useI18n'
 import type { Profile } from '../../types/portfolio'
 import { CatFace } from '../scene/CatFace'
@@ -5,14 +6,63 @@ import { SocialIcon } from '../ui/SocialIcon'
 
 const year = new Date().getFullYear()
 
+const PEEK_MS = 4000
+// Lo que tarda en subir o bajar: los toques que llegan mientras se mueve no cuentan
+const PEEK_MOVE_MS = 500
+
+// El gato se asoma por el borde del footer. Con mouse sube al pasar por encima; con el dedo (o el teclado),
+// un toque lo hace salir entero y otro lo esconde. Si no, se esconde solo.
+function FooterCat() {
+  const { t } = useI18n()
+  const [out, setOut] = useState(false)
+  const pointer = useRef('')
+  const movedAt = useRef(-PEEK_MOVE_MS)
+
+  useEffect(() => {
+    if (!out) return
+    const timer = window.setTimeout(() => {
+      movedAt.current = performance.now()
+      setOut(false)
+    }, PEEK_MS)
+    return () => window.clearTimeout(timer)
+  }, [out])
+
+  const toggle = (e: MouseEvent) => {
+    // Con mouse alcanza el hover, como siempre (detail 0 = teclado)
+    if (e.detail !== 0 && pointer.current === 'mouse' && window.matchMedia('(hover: hover)').matches) return
+    const now = performance.now()
+    if (now - movedAt.current < PEEK_MOVE_MS) return
+    movedAt.current = now
+    setOut((v) => !v)
+  }
+
+  return (
+    <button
+      type="button"
+      onPointerDown={(e: PointerEvent) => (pointer.current = e.pointerType)}
+      onClick={toggle}
+      aria-pressed={out}
+      aria-label={t('footer.cat')}
+      className="touch-area group absolute -top-[2.6rem] right-[12%] h-[2.6rem] w-20 touch-manipulation [--touch-area:-0.75rem_-0.75rem_0] [-webkit-tap-highlight-color:transparent]"
+    >
+      {/* La ventana por la que se asoma es más alta que la zona sensible: así sale entero, sin recortarse */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 block h-[4.6rem] overflow-hidden">
+        <CatFace
+          follow
+          className={`w-20 transition-transform duration-500 ease-[var(--ease-swing)] ${
+            out ? 'translate-y-[0.3rem]' : 'translate-y-[calc(2rem+38%)] group-hover:translate-y-[calc(2rem+4%)]'
+          }`}
+        />
+      </span>
+    </button>
+  )
+}
+
 export function Footer({ profile }: { profile: Profile }) {
   const { t } = useI18n()
   return (
     <footer className="relative mt-10 border-t border-line px-4 pt-14 pb-[max(3rem,calc(env(safe-area-inset-bottom)+1.5rem))] sm:px-6">
-      {/* El gato se asoma por el borde del footer */}
-      <div className="group absolute -top-[2.6rem] right-[12%] h-[2.6rem] w-20 overflow-hidden" aria-hidden="true">
-        <CatFace follow className="w-20 translate-y-[38%] transition-transform duration-500 ease-[var(--ease-swing)] group-hover:translate-y-[4%]" />
-      </div>
+      <FooterCat />
 
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-sm text-muted sm:flex-row">
         <div className="text-center sm:text-left">

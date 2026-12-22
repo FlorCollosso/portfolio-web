@@ -90,10 +90,11 @@ export function GameConsole({ style, reduced, ...handlers }: GameConsoleProps) {
       }}
       aria-label={t('scene.console')}
       aria-haspopup="dialog"
+      data-object="console"
       style={style}
-      className="group/console absolute pointer-events-auto cursor-pointer [animation:scene-in_0.9s_var(--ease-soft)_0.6s_backwards] hover:z-20 focus-visible:z-20"
+      className="touch-area group/console [--touch-area:-35%_-20%_-12%_-8%] absolute pointer-events-auto cursor-pointer [animation:scene-in_0.9s_var(--ease-soft)_0.6s_backwards] hover:z-20 focus-visible:z-20"
     >
-      <span className="block h-full w-full origin-bottom -rotate-[4deg] transition-transform duration-500 ease-[var(--ease-swing)] group-hover/console:-translate-y-[7%] group-hover/console:-rotate-[1deg] group-focus-visible/console:-translate-y-[7%]">
+      <span className="scene-piece block h-full w-full origin-bottom -rotate-[4deg] transition-transform duration-500 ease-[var(--ease-swing)] group-hover/console:-translate-y-[7%] group-hover/console:-rotate-[1deg] group-focus-visible/console:-translate-y-[7%]">
         <svg viewBox="0 0 46 70" className="h-full w-full overflow-visible drop-shadow-[0_0.6cqw_0.6cqw_rgb(0_0_0/0.18)] dark:brightness-[0.9]" aria-hidden="true">
           {/* Cuerpo */}
           <rect width="46" height="70" rx="6" fill="#ecc5cb" />
@@ -144,6 +145,9 @@ export function GameConsole({ style, reduced, ...handlers }: GameConsoleProps) {
               </g>
             </g>
           )}
+
+          {/* Destello de la pantalla: señal en pantallas táctiles */}
+          <rect className="scene-glow" x={SCREEN.x} y={SCREEN.y} width="28" height="21" fill="#ffffff" />
 
           {/* Reflejo del vidrio */}
           <path d={`M${SCREEN.x} ${SCREEN.y} h9 l-9 9 Z`} fill="#ffffff" opacity="0.22" />

@@ -27,13 +27,6 @@ export interface ResponsiveImage {
   alt: string
   /** Punto de encuadre al recortar (object-position), p. ej. "left" o "70% center". Por defecto, centrado. */
   position?: string
-  /**
-   * Cómo se acomoda en la portada del proyecto. 'contain' la muestra entera, sin recortar, con un margen
-   * sobre el color de `background`. Por defecto, 'cover' (llena el cuadro y recorta).
-   */
-  fit?: 'cover' | 'contain'
-  /** Color sólido detrás de la imagen cuando fit es 'contain', p. ej. un tono de la paleta del proyecto. */
-  background?: string
 }
 
 export type ProjectCategory = 'web' | 'ux' | 'brand' | 'editorial'

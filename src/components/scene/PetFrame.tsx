@@ -91,6 +91,7 @@ export function PetFrame({ slot, pet, order, ...handlers }: PetFrameProps) {
         onClick={() => setPhase('open')}
         aria-haspopup="dialog"
         aria-label={t('scene.petOpen', { name: pet.name })}
+        data-object={pet.id}
         {...handlers}
         className={`group relative block h-full w-full cursor-pointer transition-opacity duration-150 ${phase === 'closed' ? '' : 'opacity-0'}`}
       >
@@ -98,7 +99,7 @@ export function PetFrame({ slot, pet, order, ...handlers }: PetFrameProps) {
         <span aria-hidden="true" className="absolute -bottom-[2%] left-[58%] h-[28%] w-[5%] origin-bottom skew-x-[-18deg] bg-ink/25" />
         <span
           ref={frameRef}
-          className={`block h-full w-full origin-bottom rounded-[2px] p-[9%] [rotate:var(--tilt)] shadow-[0_1cqw_1.6cqw_-0.6cqw_rgb(0_0_0/0.35)] transition-[rotate,translate] duration-700 ease-[var(--ease-swing)] group-hover:-translate-y-[5%] group-hover:[rotate:calc(var(--tilt)*0.4)] group-focus-visible:-translate-y-[5%] ${FRAME_COLOR[slot.frame]}`}
+          className={`scene-piece block h-full w-full origin-bottom rounded-[2px] p-[9%] [rotate:var(--tilt)] shadow-[0_1cqw_1.6cqw_-0.6cqw_rgb(0_0_0/0.35)] transition-[rotate,translate,scale] duration-700 ease-[var(--ease-swing)] group-hover:-translate-y-[5%] group-hover:[rotate:calc(var(--tilt)*0.4)] group-focus-visible:-translate-y-[5%] ${FRAME_COLOR[slot.frame]}`}
           style={{ '--tilt': `${slot.tilt}deg` } as CSSProperties}
         >
           <span className="block h-full w-full bg-card p-[5%] shadow-[inset_0_0.15em_0.3em_rgb(0_0_0/0.18)] dark:bg-[#e9e1d0]">

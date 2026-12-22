@@ -31,9 +31,11 @@ export function CatFace({ className = '', follow = false }: CatFaceProps) {
       })
     }
     window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onMove, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onMove)
     }
   }, [follow])
 

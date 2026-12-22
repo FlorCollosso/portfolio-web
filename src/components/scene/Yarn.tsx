@@ -16,6 +16,8 @@ interface YarnProps {
 type Mode = 'rest' | 'drag' | 'fly' | 'return'
 
 const S = yarnHome.size
+// Cuánto hay que mover antes de que un toque pase a ser arrastre: el dedo tiembla más que el mouse
+const DRAG_PX = { mouse: 5, touch: 10 }
 // La bola del asset tiene centro (28.15, 27.78) y radio ~27: el viewBox la deja centrada (así gira sobre sí misma)
 // y con un poco de margen, para que ocupe lo mismo que la anterior
 const YARN_VIEWBOX = '-3 -3.37 62.3 62.3'
@@ -98,7 +100,7 @@ export const Yarn = forwardRef<HTMLButtonElement, YarnProps>(function Yarn({ sce
     if (!d || d.id !== e.pointerId) return
     const mx = e.clientX - d.sx
     const my = e.clientY - d.sy
-    if (!d.moved && Math.hypot(mx, my) < 5) return
+    if (!d.moved && Math.hypot(mx, my) < (e.pointerType === 'mouse' ? DRAG_PX.mouse : DRAG_PX.touch)) return
     if (!d.moved) {
       d.moved = true
       setMode('drag')
@@ -158,6 +160,7 @@ export const Yarn = forwardRef<HTMLButtonElement, YarnProps>(function Yarn({ sce
       onClick={onClick}
       onKeyDown={onKeyDown}
       aria-label={t('scene.yarn')}
+      data-object="yarn"
       style={{
         ...box(yarnHome.x, yarnHome.y, S, S),
         transform: `translate(${(pos.dx / S) * 100}%, ${(pos.dy / S) * 100}%)`,
@@ -168,7 +171,7 @@ export const Yarn = forwardRef<HTMLButtonElement, YarnProps>(function Yarn({ sce
       }`}
     >
       <span
-        className={`relative block h-full w-full transition-transform duration-500 ease-[var(--ease-swing)] ${mode === 'drag' ? 'scale-[1.12] drop-shadow-[0_0.8cqw_0.8cqw_rgb(0_0_0/0.3)]' : 'group-hover/yarn:-translate-y-[10%]'}`}
+        className={`scene-piece relative block h-full w-full transition-transform duration-500 ease-[var(--ease-swing)] ${mode === 'drag' ? 'scale-[1.12] drop-shadow-[0_0.8cqw_0.8cqw_rgb(0_0_0/0.3)]' : 'group-hover/yarn:-translate-y-[10%]'}`}
       >
         {/* Hilo suelto (pieza original de la bolita, solo cuando descansa): va con la bola, así al pasar el mouse se levanta todo junto */}
         <svg

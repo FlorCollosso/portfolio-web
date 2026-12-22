@@ -149,13 +149,110 @@
   transition: rotate 0.7s var(--ease-swing);
 }
 
-.library-scene:has(.lamp-button:hover) .lamp-rig {
-  rotate: 2.5deg;
+/* Solo con mouse: en táctil el :hover queda pegado después del toque y la lámpara no volvía a su lugar */
+@media (hover: hover) {
+  .library-scene:has(.lamp-button:hover) .lamp-rig {
+    rotate: 2.5deg;
+  }
 }
 
-.library-scene:has(.lamp-button:active) .lamp-rig {
+.library-scene:has(.lamp-button:active) .lamp-rig,
+.library-scene:has(.lamp-button[data-pressed]) .lamp-rig {
   rotate: -1deg;
   transition-duration: 0.25s;
+}
+
+/* ——— Biblioteca en pantallas táctiles ———
+   Señales ([data-cue], una por vez) y respuesta al dedo ([data-pressed]): las pone useSceneTouch.
+   Todo es transform, scale y opacity. */
+.library-scene [data-object] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* La lana se arrastra: el dedo no tiene que desplazar la página */
+.library-scene [data-object='yarn'] {
+  touch-action: none;
+}
+
+.library-scene [data-pressed] .scene-piece {
+  scale: 0.93;
+  filter: brightness(1.12);
+  transition-duration: 0.09s;
+}
+
+[data-cue='lift'] .scene-piece,
+[data-cue='screen'] .scene-piece {
+  animation: cue-lift 1.2s var(--ease-soft);
+}
+
+.scene-shine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 55%;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.6), transparent);
+}
+
+[data-cue='shine'] .scene-shine {
+  animation: cue-shine 1.2s ease-in-out;
+}
+
+.scene-glow {
+  opacity: 0;
+}
+
+[data-cue='screen'] .scene-glow {
+  animation: cue-glow 1.2s ease-in-out;
+}
+
+@keyframes cue-lift {
+  30% {
+    transform: translateY(-6%) rotate(-2.5deg);
+  }
+  60% {
+    transform: translateY(-3%) rotate(1.2deg);
+  }
+}
+
+@keyframes cue-shine {
+  0% {
+    opacity: 1;
+    transform: translateX(-110%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(200%);
+  }
+}
+
+@keyframes cue-glow {
+  20%,
+  60% {
+    opacity: 0.75;
+  }
+  40% {
+    opacity: 0.15;
+  }
+}
+
+.scene-touch-hint {
+  display: none;
+}
+
+@media (max-width: 1023.98px), (hover: none) and (pointer: coarse) {
+  .scene-touch-hint {
+    display: flex;
+  }
+}
+
+/* Agranda la zona sensible de los objetos chicos sin cambiar cómo se ven */
+@media (pointer: coarse) {
+  .touch-area::before {
+    content: '';
+    position: absolute;
+    inset: var(--touch-area, 0);
+  }
 }
 
 /* ——— Animaciones ——— */

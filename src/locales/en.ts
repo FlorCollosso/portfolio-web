@@ -42,6 +42,7 @@ export const en: Record<MessageKey, string> = {
   'hero.ctaProjects': 'See projects',
   'hero.ctaCv': 'Download CV',
   'hero.note': 'come on in, this is my studio',
+  'hero.touchHint': 'Tap the objects to explore',
   'hero.caption':
     'The titled books and the frames on the wall are projects: tap one to open it. Down below are Micha and Nami, my cats. The lamp changes the site’s lighting, and the yarn is for the cat.',
   'hero.captionSecret': 'And there’s something hidden.',
@@ -175,6 +176,7 @@ export const en: Record<MessageKey, string> = {
   'contact.cv': 'Download CV',
 
   // Footer
+  'footer.cat': 'A cat peeking from behind the footer: tap it to bring it out',
   'footer.credit': 'Designed and built in {city} with React, Tailwind CSS, and a cat always supervising.',
 
   // NAMI.EXE (the game’s name stays the same)

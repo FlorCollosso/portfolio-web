@@ -34,13 +34,23 @@ export function Hero({ profile, projects, note, pets, onOpenProject }: HeroProps
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
         <div className="relative">
-          <p style={enter("0ms")} className="inline-flex -rotate-1 items-center gap-2 rounded-[0.3rem] border border-ink/10 bg-card px-3 py-1.5 text-sm text-ink-soft shadow-[0.15rem_0.15rem_0_var(--color-teal)]">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-60 motion-reduce:hidden" />
-              <span className="relative size-2 rounded-full bg-teal-deep" />
-            </span>
-            {t('hero.status')}
-          </p>
+          {/* La etiqueta y, en desktop, la invitación a la escena: va al final de la columna y su flecha
+              cruza el hueco entre columnas hacia la biblioteca */}
+          <div className="flex items-start justify-between gap-x-4">
+            <p style={enter("0ms")} className="inline-flex shrink-0 -rotate-1 items-center gap-2 rounded-[0.3rem] border border-ink/10 bg-card px-3 py-1.5 text-sm text-ink-soft shadow-[0.15rem_0.15rem_0_var(--color-teal)]">
+              <span className="relative flex size-2" aria-hidden="true">
+                <span className="absolute inset-0 animate-ping rounded-full bg-teal opacity-60 motion-reduce:hidden" />
+                <span className="relative size-2 rounded-full bg-teal-deep" />
+              </span>
+              {t('hero.status')}
+            </p>
+
+            <div className="-mt-3 hidden min-w-0 lg:-mr-8 lg:block" style={enter("1.4s")}>
+              <Handnote arrow="swoop-right" className="max-w-[13.5rem] text-xl xl:max-w-none" tilt={-4}>
+                {t('hero.note')}
+              </Handnote>
+            </div>
+          </div>
 
           <h1 id="hero-title" className="mt-8 font-serif text-6xl leading-[0.92] font-light tracking-[-0.03em] sm:text-7xl lg:text-[5.4rem]" style={enter("80ms")}>
             {t('hero.hello')} <em className="font-normal text-rose-deep">{firstName}</em>.
@@ -66,16 +76,25 @@ export function Hero({ profile, projects, note, pets, onOpenProject }: HeroProps
               {t('hero.ctaCv')}
             </ButtonLink>
           </div>
-
-          <div className="mt-10 hidden lg:block" style={enter("1.4s")}>
-          <Handnote arrow="right" tilt={-4}>
-            {t('hero.note')}
-          </Handnote>
-          </div>
         </div>
 
         <figure className="mx-auto w-full max-w-xl lg:mr-0 lg:max-w-[min(100%,calc((100svh-9rem)*0.942))]">
+          {/* Con las columnas apiladas, la invitación va justo antes de la escena y su flecha baja hacia ella */}
+          <div className="mb-4 px-2 lg:hidden" style={enter("600ms")}>
+            <Handnote arrow="drop" className="text-xl" tilt={-3}>
+              {t('hero.note')}
+            </Handnote>
+          </div>
           <LibraryScene projects={projects} note={note} pets={pets} onOpenProject={onOpenProject} />
+          {/* Sin mouse no hay hover que lo cuente: una línea manuscrita al pie de la escena */}
+          <p className="scene-touch-hint mt-4 items-center gap-2 px-2 font-hand text-xl leading-tight text-rose-deep">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 shrink-0 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round">
+              <circle cx="12" cy="13" r="2.6" className="fill-current" stroke="none" />
+              <path d="M6.6 15.4 C 5.2 10.6, 8.4 7.2, 12.2 7.3 C 16.4 7.4, 18.8 11, 17.4 15.2" />
+              <path d="M3 17 C 0.8 9.6, 5.8 3.4, 12.3 3.4 C 18.8 3.5, 23 9.8, 21 16.6" className="opacity-50" />
+            </svg>
+            {t('hero.touchHint')}
+          </p>
           <figcaption className="mt-4 flex items-start gap-2 px-2 text-sm text-muted">
             <span aria-hidden="true" className="mt-1.5 inline-block size-2 shrink-0 rotate-45 bg-rose" />
             <span>

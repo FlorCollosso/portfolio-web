@@ -67,15 +67,16 @@ export const SecretNote = forwardRef<HTMLButtonElement, SecretNoteProps>(functio
         }}
         aria-label={found ? t('scene.noteAgain') : t('scene.noteHidden')}
         aria-haspopup="dialog"
+        data-object="note"
         style={style}
         {...handlers}
-        className="group absolute pointer-events-auto cursor-pointer [animation:scene-in_0.8s_var(--ease-soft)_0.9s_backwards]"
+        className="touch-area group absolute [--touch-area:-20%_-150%_52%_-130%] pointer-events-auto cursor-pointer [animation:scene-in_0.8s_var(--ease-soft)_0.9s_backwards]"
       >
         <span
           key={landed}
           className={`block h-full w-full ${landed ? '[animation:note-home_0.6s_var(--ease-swing)]' : ''} ${phase === 'hidden' ? '' : 'opacity-0'}`}
         >
-          <span className="block h-full w-full origin-bottom rotate-[7deg] transition-transform duration-500 ease-[var(--ease-swing)] group-hover:-translate-y-[22%] group-hover:rotate-[2deg] group-hover:[animation:wiggle_0.6s_ease-in-out] group-focus-visible:-translate-y-[22%]">
+          <span className="scene-piece block h-full w-full origin-bottom rotate-[7deg] transition-transform duration-500 ease-[var(--ease-swing)] group-hover:-translate-y-[22%] group-hover:rotate-[2deg] group-hover:[animation:wiggle_0.6s_ease-in-out] group-focus-visible:-translate-y-[22%]">
             <span className="relative block h-full w-full rounded-[1px] bg-[#fbf6ea] shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0.4cqw_0.4cqw_0.8cqw_rgb(0_0_0/0.15)] dark:bg-[#e9e1d0]">
               <span className="absolute inset-x-[18%] top-[14%] h-px bg-rose/70" />
               <span className="absolute inset-x-[18%] top-[24%] h-px bg-ink/15" />

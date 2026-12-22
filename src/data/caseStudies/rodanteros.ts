@@ -15,12 +15,12 @@ const byCategory = (category: CaseMediaCategory, items: Piece[]): CaseMediaItem[
   items.map((item, i) => ({ ...item, category, order: i + 1 }))
 
 const media: CaseMediaItem[] = [
-  // Img/Portada-Rodanteros.png
+  // La misma pieza que la portada de la tarjeta
   ...byCategory('cover', [
     {
       id: 'cover',
-      src: 'cover/portada',
-      ratio: '1717 / 1343',
+      src: 'cover/rodanterxs-16x11',
+      ratio: '1924 / 1325',
       alt: l(
         'Portada de Rodanteros: el logo Rodanterxs y la bajada “Explora el mundo a tu manera” sobre una ruta entre bosques otoñales con una casa rodante, junto a un celular con el feed y el mapa de la app',
         'Rodanteros cover: the Rodanterxs logo and the tagline “Explora el mundo a tu manera” over a road through autumn woods with an RV, next to a phone showing the app’s feed and map',

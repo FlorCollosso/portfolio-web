@@ -232,7 +232,7 @@ export interface CaseSection {
 export interface CaseStudyData {
   projectId: string
   /** Universo visual propio: recolorea acentos y fondos solo dentro del caso (ver index.css) */
-  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting'
+  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting' | 'unc'
   /** Proyecto secundario: mini caso de pocas secciones, sin índice y con menos aire (ver CaseStudy) */
   compact?: boolean
   /** Carpeta en /public que contiene las imágenes del caso */

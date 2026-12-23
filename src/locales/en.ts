@@ -35,6 +35,7 @@ export const en: Record<MessageKey, string> = {
   'category.ux': 'UX/UI',
   'category.brand': 'Visual identity',
   'category.editorial': 'Editorial design',
+  'category.spatial': 'Spatial design',
 
   // Hero
   'hero.status': 'Open to new opportunities',

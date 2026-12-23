@@ -29,7 +29,7 @@ export interface ResponsiveImage {
   position?: string
 }
 
-export type ProjectCategory = 'web' | 'ux' | 'brand' | 'editorial'
+export type ProjectCategory = 'web' | 'ux' | 'brand' | 'editorial' | 'spatial'
 
 export interface ProjectLinks {
   live?: string

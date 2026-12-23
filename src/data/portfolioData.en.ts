@@ -70,6 +70,12 @@ const projects: Record<string, ProjectText> = {
     tags: ['Branding', 'Social media', 'Packaging'],
     alt: 'Textured orange Crafting box, with the white logo on a yellow circle on the lid',
   },
+  'stand-unc': {
+    summary: 'Academic proposal for the graphics and signage of a stand for UNC’s Faculty of Chemical Sciences.',
+    role: 'Spatial design / Graphic design',
+    tags: ['Signage', '3D render', 'Illustrator'],
+    alt: 'Render of the stand from the front, with three blue graphic walls and the periodic table at the back',
+  },
 }
 
 const experience: Record<string, TimelineText> = {

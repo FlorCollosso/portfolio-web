@@ -1721,3 +1721,22 @@ dialog[data-closing]::backdrop {
   --color-rose-soft: #3a1b0e;
   --color-rose-deep: #ff8a55;
 }
+
+/* Stand UNC: los colores del manual del stand, institucional #00547B, turquesa #309CAE y azul oscuro #232856 */
+[data-case-theme='unc'] {
+  --color-teal: #a9d9e1;
+  --color-teal-soft: #e4f3f6;
+  --color-teal-deep: #00547b;
+  --color-rose: #294697;
+  --color-rose-soft: #e6eaf6;
+  --color-rose-deep: #294697;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='unc'] {
+  --color-teal: #14495a;
+  --color-teal-soft: #10303c;
+  --color-teal-deep: #6fcbd9;
+  --color-rose-soft: #1b2148;
+  --color-rose-deep: #9db2f2;
+}

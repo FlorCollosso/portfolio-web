@@ -35,6 +35,7 @@ export const es = {
   'category.ux': 'UX/UI',
   'category.brand': 'Identidad gráfica',
   'category.editorial': 'Diseño editorial',
+  'category.spatial': 'Diseño espacial',
 
   // Inicio
   'hero.status': 'Abierta a nuevas oportunidades',

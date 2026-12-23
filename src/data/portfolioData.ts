@@ -125,7 +125,6 @@ export const portfolioData: PortfolioData = {
       },
       accent: 'teal',
       links: {},
-      featured: true,
     },
     {
       id: 'magic-bloom',
@@ -179,6 +178,20 @@ export const portfolioData: PortfolioData = {
       image: {
         base: '/images/projects/crafting/portada/caja',
         alt: 'Caja de Crafting naranja con textura, el logo blanco sobre un círculo amarillo en la tapa',
+      },
+      links: {},
+    },
+    {
+      id: 'stand-unc',
+      title: 'Stand UNC',
+      category: 'spatial',
+      year: '2025',
+      summary: 'Propuesta académica de gráfica y señalética para un stand de la Facultad de Ciencias Químicas de la UNC.',
+      role: 'Diseño espacial / Diseño gráfico',
+      tags: ['Señalética', 'Render 3D', 'Illustrator'],
+      image: {
+        base: '/images/projects/stand-unc/portada/render-frente',
+        alt: 'Render del stand visto de frente, con tres paredes gráficas en azul y la tabla periódica al fondo',
       },
       links: {},
     },

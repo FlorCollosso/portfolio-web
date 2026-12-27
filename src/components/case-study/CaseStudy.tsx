@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
+import { track } from '../../analytics/track'
 import { useI18n } from '../../i18n/useI18n'
 import type { CaseSection, CaseStudyData } from '../../types/caseStudy'
 import type { Project } from '../../types/portfolio'
@@ -270,6 +271,8 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
   // En los casos compactos, la presentación original publicada también cierra el caso
   const original = study.compact && !prototype ? caseStudy : undefined
   if (!live && !code && !prototype && !original) return null
+  const trackLink = (link_type: 'live' | 'code' | 'prototype' | 'case_study') => () =>
+    track('project_external_click', { project_id: project.id, link_type })
 
   return (
     <footer className={`border-t border-line bg-rose-soft/40 py-14 lg:py-20 ${gutter}`}>
@@ -287,28 +290,28 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
         </div>
         <div className="flex flex-wrap gap-3">
           {live && (
-            <ButtonLink href={live} external icon={<FiExternalLink aria-hidden="true" />}>
+            <ButtonLink href={live} external onClick={trackLink('live')} icon={<FiExternalLink aria-hidden="true" />}>
               {t('modal.live')}
             </ButtonLink>
           )}
           {code && (
-            <ButtonLink href={code} external variant="secondary" icon={<FiCode aria-hidden="true" />}>
+            <ButtonLink href={code} external onClick={trackLink('code')} variant="secondary" icon={<FiCode aria-hidden="true" />}>
               {t('modal.code')}
             </ButtonLink>
           )}
           {original && (
-            <ButtonLink href={original} external icon={<FiFileText aria-hidden="true" />}>
+            <ButtonLink href={original} external onClick={trackLink('case_study')} icon={<FiFileText aria-hidden="true" />}>
               {t('case.presentation')}
             </ButtonLink>
           )}
           {/* Proyectos de diseño: el prototipo real es la acción principal y la presentación original, la secundaria */}
           {prototype && (
-            <ButtonLink href={prototype} external icon={<FiFigma aria-hidden="true" />}>
+            <ButtonLink href={prototype} external onClick={trackLink('prototype')} icon={<FiFigma aria-hidden="true" />}>
               {t('case.prototype')}
             </ButtonLink>
           )}
           {prototype && caseStudy && (
-            <ButtonLink href={caseStudy} external variant="secondary" icon={<FiFileText aria-hidden="true" />}>
+            <ButtonLink href={caseStudy} external onClick={trackLink('case_study')} variant="secondary" icon={<FiFileText aria-hidden="true" />}>
               {t('case.presentation')}
             </ButtonLink>
           )}

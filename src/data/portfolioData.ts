@@ -195,6 +195,21 @@ export const portfolioData: PortfolioData = {
       },
       links: {},
     },
+    {
+      id: 'pokedex',
+      title: 'Pokédex',
+      category: 'web',
+      year: '2023–2026',
+      summary: 'Aplicación web para buscar Pokémon, comparar sus estadísticas y recorrer sus regiones en un mapa interactivo.',
+      role: 'Diseño de interfaz y desarrollo frontend',
+      tags: ['React', 'TypeScript', 'PokéAPI'],
+      image: {
+        base: '/images/projects/pokedex/portada/tarjeta',
+        alt: 'Pantalla principal de la Pokédex: una grilla de tarjetas con sprites, tipos y estadísticas sobre un fondo azul noche',
+        position: 'left top',
+      },
+      links: { code: 'https://github.com/FlorCollosso/pokedex' },
+    },
   ],
 
   experience: [

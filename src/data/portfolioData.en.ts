@@ -76,6 +76,11 @@ const projects: Record<string, ProjectText> = {
     tags: ['Signage', '3D render', 'Illustrator'],
     alt: 'Render of the stand from the front, with three blue graphic walls and the periodic table at the back',
   },
+  pokedex: {
+    summary: 'A web app to search for Pokémon, compare their stats and explore their regions on an interactive map.',
+    role: 'Interface design and frontend development',
+    alt: 'Pokédex main screen: a grid of cards with sprites, types and stats on a midnight-blue background',
+  },
 }
 
 const experience: Record<string, TimelineText> = {

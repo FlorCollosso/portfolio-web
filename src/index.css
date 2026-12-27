@@ -1740,3 +1740,22 @@ dialog[data-closing]::backdrop {
   --color-rose-soft: #1b2148;
   --color-rose-deep: #9db2f2;
 }
+
+/* Pokédex: el rojo Pokéball (#D42F26) y el azul noche (#1B2140) de la aplicación */
+[data-case-theme='pokedex'] {
+  --color-teal: #aeb6d3;
+  --color-teal-soft: #e6e9f3;
+  --color-teal-deep: #3a4474;
+  --color-rose: #d42f26;
+  --color-rose-soft: #fbe6e3;
+  --color-rose-deep: #a9211a;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='pokedex'] {
+  --color-teal: #3a4474;
+  --color-teal-soft: #1b2140;
+  --color-teal-deep: #aeb6d3;
+  --color-rose-soft: #3a1715;
+  --color-rose-deep: #ff8f85;
+}

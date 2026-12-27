@@ -1,3 +1,4 @@
+import { track } from '../../analytics/track'
 import { LANGS, useI18n } from '../../i18n/useI18n'
 
 // Selector ES | EN: dos botones con estado presionado. El activo va en tinta con un trazo rosa
@@ -17,7 +18,10 @@ export function LangSwitch({ className = '' }: { className?: string }) {
             <button
               type="button"
               lang={code}
-              onClick={() => setLang(code)}
+              onClick={() => {
+                if (!active) track('language_change', { previous_language: lang, new_language: code })
+                setLang(code)
+              }}
               aria-pressed={active}
               aria-label={t(`lang.${code}`)}
               title={t(`lang.${code}`)}

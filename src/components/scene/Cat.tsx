@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { track } from '../../analytics/track'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import {
   BODY,
@@ -356,6 +357,7 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
 
   // Tocarlo (click, tap o teclado): se pone contento y dice algo
   const pet = () => {
+    track('library_interaction', { library_object: 'cat' })
     setSleeping(false)
     setResting(false)
     setHappy('pet')

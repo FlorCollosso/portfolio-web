@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FiArrowUpRight, FiCheck, FiCopy, FiDownload } from 'react-icons/fi'
+import { track } from '../../analytics/track'
 import type { Profile } from '../../types/portfolio'
 import { useCv } from '../../i18n/useCv'
 import { useI18n } from '../../i18n/useI18n'
@@ -17,6 +18,7 @@ export function Contact({ profile }: { profile: Profile }) {
   const [copied, setCopied] = useState(false)
 
   const copyEmail = async () => {
+    track('contact_click', { contact_method: 'email', contact_action: 'copy', click_location: 'contact' })
     try {
       await navigator.clipboard.writeText(profile.email)
       setCopied(true)
@@ -72,7 +74,11 @@ export function Contact({ profile }: { profile: Profile }) {
                 <p className="font-serif text-sm text-muted italic">{t('contact.to')}</p>
                 <ul className="mt-14 space-y-1">
                   <li className="border-b border-line pb-3">
-                    <a href={`mailto:${profile.email}`} className="group/link inline-flex items-center gap-2 text-lg font-medium break-all hover:text-rose-deep sm:text-xl">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      onClick={() => track('contact_click', { contact_method: 'email', contact_action: 'open', click_location: 'contact' })}
+                      className="group/link inline-flex items-center gap-2 text-lg font-medium break-all hover:text-rose-deep sm:text-xl"
+                    >
                       {profile.email}
                       <FiArrowUpRight aria-hidden="true" className="shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                     </a>
@@ -81,6 +87,7 @@ export function Contact({ profile }: { profile: Profile }) {
                     <li key={social.id} className="border-b border-line py-3">
                       <a
                         href={social.url}
+                        onClick={() => track('contact_click', { contact_method: social.id, contact_action: 'open', click_location: 'contact' })}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group/link inline-flex items-center gap-3 text-ink-soft hover:text-rose-deep"
@@ -99,7 +106,12 @@ export function Contact({ profile }: { profile: Profile }) {
                     {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
                     {copied ? t('contact.copied') : t('contact.copy')}
                   </button>
-                  <a href={cv.href} download={cv.fileName} className={`${buttonBase} border border-ink/20 bg-card hover:border-ink`}>
+                  <a
+                    href={cv.href}
+                    download={cv.fileName}
+                    onClick={() => track('cv_download', { cv_language: cv.lang, click_location: 'contact' })}
+                    className={`${buttonBase} border border-ink/20 bg-card hover:border-ink`}
+                  >
                     <FiDownload aria-hidden="true" /> {t('contact.cv')}
                   </a>
                   <span role="status" className="sr-only">

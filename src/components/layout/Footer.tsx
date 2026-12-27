@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
+import { openConsent } from '../../analytics/consent'
+import { track } from '../../analytics/track'
 import { useI18n } from '../../i18n/useI18n'
 import type { Profile } from '../../types/portfolio'
 import { CatFace } from '../scene/CatFace'
@@ -74,12 +76,16 @@ export function Footer({ profile }: { profile: Profile }) {
           <p className="mt-2 max-w-xl leading-relaxed text-pretty">
             © {year} · {t('footer.credit', { city: profile.location.split(',')[0] })}
           </p>
+          <button type="button" onClick={openConsent} className="mt-2 min-h-6 cursor-pointer underline decoration-line underline-offset-4 transition-colors hover:text-ink">
+            {t('consent.manage')}
+          </button>
         </div>
         <ul className="flex gap-1">
           {profile.socials.map((social) => (
             <li key={social.id}>
               <a
                 href={social.url}
+                onClick={() => track('contact_click', { contact_method: social.id, contact_action: 'open', click_location: 'footer' })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="grid size-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-rose-soft hover:text-rose-deep"

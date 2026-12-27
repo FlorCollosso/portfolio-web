@@ -180,6 +180,15 @@ export const es = {
   'footer.cat': 'Un gato asomado detrás del footer: tocalo para que salga',
   'footer.credit': 'Diseñado y desarrollado en {city}, con React, Tailwind CSS y un michi siempre supervisando.',
 
+  // Aviso de medición (Google Analytics)
+  'consent.title': '¿Me dejás contar tu visita?',
+  'consent.text': 'Uso cookies de Google Analytics para saber qué se mira y se usa en este portfolio. Solo se activan si aceptás.',
+  'consent.accept': 'Aceptar',
+  'consent.reject': 'Rechazar',
+  'consent.nowGranted': 'Hoy: aceptadas.',
+  'consent.nowDenied': 'Hoy: rechazadas.',
+  'consent.manage': 'Preferencias de cookies',
+
   // NAMI.EXE (el nombre del juego no se traduce)
   'game.pause': 'Pausar',
   'game.resume': 'Seguir jugando',

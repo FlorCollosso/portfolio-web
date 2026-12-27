@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react'
+import { track } from '../../analytics/track'
 import { box, catPlayZone, SCENE, yarnHome } from '../../data/scene'
 import { YARN_BALL, YARN_THREAD } from './decor/decorParts'
 import { useI18n } from '../../i18n/useI18n'
@@ -71,6 +72,7 @@ export const Yarn = forwardRef<HTMLButtonElement, YarnProps>(function Yarn({ sce
 
   const toss = () => {
     if (mode !== 'rest') return
+    track('library_interaction', { library_object: 'yarn' })
     setMode('fly')
     setPos({ dx: TOSS.dx, dy: TOSS.dy, rot: 300 })
     later(() => play(TOSS.dx, TOSS.dy, 300), reduced ? 0 : 650)
@@ -119,6 +121,7 @@ export const Yarn = forwardRef<HTMLButtonElement, YarnProps>(function Yarn({ sce
     if (!d || d.id !== e.pointerId) return
     drag.current = null
     if (!d.moved) return toss()
+    track('library_interaction', { library_object: 'yarn' })
     if (isNear(pos.dx, pos.dy)) play(pos.dx, pos.dy, pos.rot)
     else {
       setNear(false)

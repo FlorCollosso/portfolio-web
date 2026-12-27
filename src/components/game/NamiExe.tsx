@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { FiPause, FiPlay, FiRotateCcw, FiVolume2, FiVolumeX, FiX } from 'react-icons/fi'
+import { track } from '../../analytics/track'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import { Sound } from './engine/audio'
 import { drawText, spriteCanvas, textWidth } from './engine/draw'
@@ -159,6 +160,7 @@ export default function NamiExe({ onClose }: NamiExeProps) {
 
   const start = useCallback(() => {
     click()
+    track('game_start', { game_start_type: screenStateRef.current === 'title' ? 'new' : 'restart' })
     window.clearTimeout(overTimer.current)
     gameRef.current?.play()
     sound.startMusic()

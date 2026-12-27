@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { track } from '../../analytics/track'
 import { books, box, frames, lyingBooks, petFrames, SCENE } from '../../data/scene'
 import { useFinePointer, useReducedMotion } from '../../hooks/useMediaQuery'
 import { useSceneCues, useSceneTouchPress } from '../../hooks/useSceneTouch'
@@ -80,6 +81,7 @@ export function LibraryScene({ projects, note, pets, onOpenProject }: LibrarySce
   }
 
   const markLampUsed = () => {
+    track('library_interaction', { library_object: 'lamp' })
     setHintUsed(true)
     try {
       localStorage.setItem(HINT_KEY, '1')
@@ -210,6 +212,7 @@ export function LibraryScene({ projects, note, pets, onOpenProject }: LibrarySce
             <a
               href={cv.href}
               download={cv.fileName}
+              onClick={() => track('cv_download', { cv_language: cv.lang, click_location: 'library' })}
               aria-label={t('scene.cvAria')}
               data-object="cv"
               style={box(408, shelfBottom - 34, 140, 34)}

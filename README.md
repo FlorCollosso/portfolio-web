@@ -72,6 +72,13 @@ El inicio es un estudio ilustrado (`src/components/scene/`): cada libro con tít
 
 La versión anterior del sitio quedó guardada en `_respaldo-version-anterior/` (se puede borrar cuando ya no haga falta).
 
+## Medición (Google Tag Manager)
+
+- `src/analytics/consent.ts`: ID del contenedor, consentimiento y carga de GTM. GTM se carga recién cuando la persona acepta; la elección se cambia desde "Preferencias de cookies", en el pie.
+- `src/analytics/track.ts`: `track(evento, parámetros)` y la lista tipada de eventos.
+- **Sumar un evento o un parámetro:** agregalo en `track.ts`. En GTM, sumá el evento al activador y el parámetro como variable de capa de datos y en la etiqueta de evento de GA4.
+- El ID de medición de GA4 (`G-…`) no está en el código: se carga en GTM.
+
 ## Qué cambió respecto a la versión anterior
 
 | Antes (Angular + Spring Boot) | Ahora |

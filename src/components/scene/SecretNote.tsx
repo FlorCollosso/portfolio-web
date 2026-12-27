@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useRef, useState, type AnimationEvent, type CSSProperties } from 'react'
+import { track } from '../../analytics/track'
 import type { SecretNote as SecretNoteData } from '../../types/portfolio'
 import type { AttentionHandlers } from './ProjectObjects'
 import { useI18n } from '../../i18n/useI18n'
@@ -62,6 +63,7 @@ export const SecretNote = forwardRef<HTMLButtonElement, SecretNoteProps>(functio
         }}
         type="button"
         onClick={() => {
+          track('library_interaction', { library_object: 'secret_note' })
           setPhase('open')
           setFound(true)
         }}

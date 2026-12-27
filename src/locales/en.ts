@@ -180,6 +180,15 @@ export const en: Record<MessageKey, string> = {
   'footer.cat': 'A cat peeking from behind the footer: tap it to bring it out',
   'footer.credit': 'Designed and built in {city} with React, Tailwind CSS, and a cat always supervising.',
 
+  // Analytics notice (Google Analytics)
+  'consent.title': 'May I count your visit?',
+  'consent.text': 'I use Google Analytics cookies to see what people view and use in this portfolio. They only turn on if you accept.',
+  'consent.accept': 'Accept',
+  'consent.reject': 'Decline',
+  'consent.nowGranted': 'Currently: accepted.',
+  'consent.nowDenied': 'Currently: declined.',
+  'consent.manage': 'Cookie preferences',
+
   // NAMI.EXE (the game’s name stays the same)
   'game.pause': 'Pause',
   'game.resume': 'Keep playing',

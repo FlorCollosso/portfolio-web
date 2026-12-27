@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { track } from '../../analytics/track'
 import type { AttentionHandlers } from './ProjectObjects'
 import { useI18n } from '../../i18n/useI18n'
 
@@ -50,6 +51,7 @@ export function GameConsole({ style, reduced, ...handlers }: GameConsoleProps) {
   // Se enciende la pantalla y, al terminar la animación, se abre el juego
   const play = () => {
     if (mode === 'boot' || open) return
+    track('library_interaction', { library_object: 'console' })
     void loadGame()
     setMode('boot')
     window.clearTimeout(timer.current)

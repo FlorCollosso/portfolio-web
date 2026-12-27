@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { track } from '../../analytics/track'
 import { box, type PetSlot } from '../../data/scene'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import type { PetPortrait } from '../../types/portfolio'
@@ -88,7 +89,10 @@ export function PetFrame({ slot, pet, order, ...handlers }: PetFrameProps) {
       <button
         ref={buttonRef}
         type="button"
-        onClick={() => setPhase('open')}
+        onClick={() => {
+          track('library_interaction', { library_object: 'pet_photo' })
+          setPhase('open')
+        }}
         aria-haspopup="dialog"
         aria-label={t('scene.petOpen', { name: pet.name })}
         data-object={pet.id}

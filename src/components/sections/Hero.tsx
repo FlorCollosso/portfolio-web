@@ -1,5 +1,6 @@
 import { FiArrowDown, FiDownload, FiMapPin } from 'react-icons/fi'
 import type { PetPortrait, Profile, Project, SecretNote } from '../../types/portfolio'
+import { track } from '../../analytics/track'
 import { useCv } from '../../i18n/useCv'
 import { useI18n } from '../../i18n/useI18n'
 import { LibraryScene } from '../scene/LibraryScene'
@@ -72,7 +73,13 @@ export function Hero({ profile, projects, note, pets, onOpenProject }: HeroProps
             <ButtonLink href="#proyectos" icon={<FiArrowDown aria-hidden="true" />}>
               {t('hero.ctaProjects')}
             </ButtonLink>
-            <ButtonLink href={cv.href} download={cv.fileName} variant="secondary" icon={<FiDownload aria-hidden="true" />}>
+            <ButtonLink
+              href={cv.href}
+              download={cv.fileName}
+              onClick={() => track('cv_download', { cv_language: cv.lang, click_location: 'hero' })}
+              variant="secondary"
+              icon={<FiDownload aria-hidden="true" />}
+            >
               {t('hero.ctaCv')}
             </ButtonLink>
           </div>

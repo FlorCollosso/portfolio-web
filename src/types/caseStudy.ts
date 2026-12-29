@@ -216,8 +216,8 @@ export interface CaseSection {
   id: string
   nav: Localized
   eyebrow: Localized
-  titleA: Localized
-  titleB: Localized
+  /** Una parte entre asteriscos va en cursiva, p. ej. "El *archivo*". Es opcional (ver TitleText) */
+  title: Localized
   intro?: Localized
   /** Sección de cierre: menos aire vertical que un capítulo */
   compact?: boolean
@@ -232,7 +232,7 @@ export interface CaseSection {
 export interface CaseStudyData {
   projectId: string
   /** Universo visual propio: recolorea acentos y fondos solo dentro del caso (ver index.css) */
-  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting' | 'unc' | 'pokedex'
+  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting' | 'unc' | 'pokedex' | 'oasis' | 'raisse'
   /** Proyecto secundario: mini caso de pocas secciones, sin índice y con menos aire (ver CaseStudy) */
   compact?: boolean
   /** Carpeta en /public que contiene las imágenes del caso */
@@ -243,9 +243,11 @@ export interface CaseStudyData {
   type: Localized
   /** false oculta las etiquetas y la ficha de la portada, cuando el caso tiene su propio bloque de datos */
   heroMeta?: boolean
+  /** Suma el botón «Ver sitio» (links.live) también en el encabezado */
+  heroLive?: boolean
   /** Id de la imagen de portada. Si el archivo no existe, se usa la imagen actual del proyecto. */
   cover: string
   media: CaseMediaItem[]
   sections: CaseSection[]
-  closing: { titleA: Localized; titleB: Localized; text: Localized; note?: Localized }
+  closing: { title: Localized; text: Localized; note?: Localized }
 }

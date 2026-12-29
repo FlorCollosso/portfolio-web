@@ -12,6 +12,8 @@ const patch = (base: string[], edits: [number, number, string][]) => {
   for (const [r, c, ch] of edits) set(rows, r, c, ch)
   return rows
 }
+/** Respira: el cuerpo se achata un píxel y la cabeza baja con él; las patitas no se mueven */
+const breathe = (rows: string[], bodyRow: number) => ['.'.repeat(rows[0].length), ...rows.slice(0, bodyRow), ...rows.slice(bodyRow + 1)]
 const withRows = (base: string[], rows: Record<number, string>) => base.map((row, i) => rows[i] ?? row)
 /** Baja todo el sprite un píxel (rebote al caminar), sin cambiar el tamaño */
 const bob = (rows: string[]) => ['.'.repeat(rows[0].length), ...rows.slice(0, -1)]
@@ -237,11 +239,11 @@ export const NAMI = {
     up: [BACK_STEP_A, bob(BACK_STAND), BACK_STEP_B, bob(BACK_STAND)],
     side: [sideTailBack(SIDE_STEP_A), bob(SIDE_STAND), sideTailBack(SIDE_STEP_B), bob(SIDE_STAND)],
   },
-  /** Quieta (menos de 3 s) según hacia dónde mira; [normal, parpadeo o cola] */
+  /** Quieta (menos de 3 s) según hacia dónde mira; [normal, parpadeo o cola, respiración] */
   idle: {
-    down: [FRONT_STAND, blinkFront(FRONT_STAND)],
-    up: [BACK_STAND, withRows(BACK_STAND, BACK_TAIL_HIGH)],
-    side: [SIDE_STAND, blinkSide(SIDE_STAND)],
+    down: [FRONT_STAND, blinkFront(FRONT_STAND), breathe(FRONT_STAND, 10)],
+    up: [BACK_STAND, withRows(BACK_STAND, BACK_TAIL_HIGH), BACK_STAND],
+    side: [SIDE_STAND, blinkSide(SIDE_STAND), breathe(sideTailBack(SIDE_STAND), 11)],
   },
   /** Sentada de frente; [normal, parpadeo] */
   sit: [SIT, blinkFront(SIT)],

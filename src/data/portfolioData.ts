@@ -11,10 +11,10 @@ export const portfolioData: PortfolioData = {
     email: 'florcollosso@gmail.com',
     headline: 'Diseño interfaces en Figma y las llevo a producción con React.',
     summary:
-      'Combino criterio visual de diseñadora gráfica con desarrollo frontend: investigo, prototipo y construyo productos digitales claros, accesibles y responsivos.',
+      'Investigo, prototipo y programo interfaces web y móviles. Mi formación en diseño gráfico aparece en la tipografía, el color y la composición.',
     about: [
       'Soy diseñadora UX/UI y desarrolladora frontend en Córdoba. Vengo del diseño gráfico, y eso se nota en cómo cuido la tipografía, el color y la jerarquía visual.',
-      'Me formé en desarrollo web full stack en Argentina Programa y en UX/UI en Coderhouse. Hoy diseño y desarrollo el sitio de MR Obras, de punta a punta: del prototipo en Figma al código en React y TypeScript.',
+      'Me formé en desarrollo web full stack en Argentina Programa y en UX/UI en Coderhouse. Hoy trabajo en el sitio de MR Obras: hago los prototipos en Figma y los programo en React y TypeScript.',
       'Me interesan los equipos donde diseño y desarrollo trabajan juntos desde el principio, porque ahí es donde mejor funciono.',
     ],
     photo: { base: '/images/profile-img', alt: 'Florencia Collosso sonriendo, con un saco celeste' },
@@ -95,7 +95,7 @@ export const portfolioData: PortfolioData = {
       category: 'ux',
       year: '2025',
       summary:
-        'App que acompaña a personas creativas en momentos de bloqueo con retos breves, para convertir la creatividad en un hábito diario.',
+        'App con retos diarios y breves para personas creativas que no saben por dónde empezar.',
       role: 'Diseño UX/UI y prototipado',
       process: ['Investigación', 'Definición del problema', 'Ideación', 'Prototipado', 'Testeo con usuarios'],
       tags: ['Figma', 'Prototipado', 'Testeo de usabilidad'],
@@ -208,7 +208,38 @@ export const portfolioData: PortfolioData = {
         alt: 'Pantalla principal de la Pokédex: una grilla de tarjetas con sprites, tipos y estadísticas sobre un fondo azul noche',
         position: 'left top',
       },
-      links: { code: 'https://github.com/FlorCollosso/pokedex' },
+      links: {
+        live: 'https://jeweled-mediumvioletred-gnat-11.hostingersite.com',
+        code: 'https://github.com/FlorCollosso/pokedex',
+      },
+    },
+    {
+      id: 'gotas-de-oasis',
+      title: 'Gotas de Oasis',
+      category: 'brand',
+      year: '2026',
+      summary: 'Trabajo práctico de packaging para una línea de té: dos sabores en cajas de 20 y 50 saquitos, sobres y etiquetas.',
+      role: 'Diseño gráfico',
+      tags: ['Packaging', 'Logo', 'Modelos 3D'],
+      image: {
+        base: '/images/projects/gotas-de-oasis/portada/tarjeta',
+        alt: 'Caja de té Naranja de Invierno con una naranja ilustrada y un arco verde por el que asoma un sobre',
+      },
+      links: { model: '/3d/gotas-de-oasis.html#caja=n20' },
+    },
+    {
+      id: 'raisse',
+      title: 'RAISSË',
+      category: 'brand',
+      year: '2026',
+      summary: 'Trabajo práctico de packaging para dos jabones naturales: etiquetas troqueladas y papel de seda estampado.',
+      role: 'Diseño gráfico',
+      tags: ['Packaging', 'Etiquetas', 'Modelos 3D'],
+      image: {
+        base: '/images/projects/raisse/portada/tarjeta',
+        alt: 'Dos jabones envueltos en papel de seda: Lavanda con etiqueta en forma de flor y Miel y Cera de Abejas con etiqueta hexagonal',
+      },
+      links: { model: '/3d/raisse.html' },
     },
   ],
 
@@ -220,7 +251,7 @@ export const portfolioData: PortfolioData = {
       period: 'Dic 2024 – actualidad',
       location: 'Córdoba',
       bullets: [
-        'Diseñé y desarrollé el sitio corporativo mrobras.com.ar, del prototipo en Figma al código.',
+        'Diseñé en Figma y programé el sitio corporativo mrobras.com.ar.',
         'Implementé recorridos 360° de obras y navegación por secciones con React Router.',
         'Diseño piezas gráficas y campañas de publicidad digital y redes sociales.',
       ],

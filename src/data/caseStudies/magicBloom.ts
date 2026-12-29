@@ -125,7 +125,7 @@ const media: CaseMediaItem[] = [
       id: 'papeleria',
       src: 'mockups/papeleria',
       ratio: '6500 / 5000',
-      alt: l('Papelería sobre una mesa gris: hojas membretadas, tarjetas y una lapicera con el logo', 'Stationery on a grey table: letterheads, cards and a pen with the logo'),
+      alt: l('Papelería sobre una mesa gris: hojas membretadas, tarjetas y una lapicera con el logo', 'Stationery on a gray table: letterheads, cards and a pen with the logo'),
       title: l('Papelería', 'Stationery'),
     },
     {
@@ -157,8 +157,7 @@ export const magicBloomCaseStudy: CaseStudyData = {
       id: 'concepto',
       nav: l('Concepto', 'Concept'),
       eyebrow: l('Concepto', 'Concept'),
-      titleA: l('La magia está', 'Magic is'),
-      titleB: l('en todas partes', 'everywhere'),
+      title: l('*“La magia está en todas partes”*', '*“Magic is everywhere”*'),
       tone: 'night',
       blocks: [
         {
@@ -167,8 +166,8 @@ export const magicBloomCaseStudy: CaseStudyData = {
           label: l('Moodboard', 'Moodboard'),
           title: l('Brillo, flores y noche', 'Shine, flowers and night'),
           text: l(
-            'El estudio se presenta como un lugar donde las ideas florecen. El moodboard junta texturas holográficas, ilustración nocturna y flores: de ahí salen los degradés iridiscentes y el contraste entre violetas profundos y acentos magenta y lima.',
-            'The studio presents itself as a place where ideas bloom. The moodboard brings together holographic textures, night-time illustration and flowers: that’s where the iridescent gradients come from, along with the contrast between deep violets and magenta and lime accents.',
+            'La frase aparece en el tríptico del estudio. Para el moodboard junté texturas holográficas, ilustración nocturna y flores. De ahí salen los degradés iridiscentes y el contraste de violetas profundos con acentos magenta y lima.',
+            'The line appears in the studio’s trifold. For the moodboard I gathered holographic textures, night-time illustration and flowers. That’s where the iridescent gradients come from, along with the contrast of deep violets with magenta and lime accents.',
           ),
         },
       ],
@@ -177,8 +176,7 @@ export const magicBloomCaseStudy: CaseStudyData = {
       id: 'identidad',
       nav: l('Identidad', 'Identity'),
       eyebrow: l('Identidad', 'Identity'),
-      titleA: l('Una flor', 'A flower'),
-      titleB: l('entre dos o', 'between two o’s'),
+      title: l('Una *flor* entre dos o', 'A *flower* between two o’s'),
       blocks: [
         {
           type: 'spotlight',
@@ -195,10 +193,10 @@ export const magicBloomCaseStudy: CaseStudyData = {
           type: 'palette',
           columns: 6,
           label: l('Paleta', 'Palette'),
-          title: l('Saturados sobre noche', 'Saturated on night'),
+          title: l('Seis colores', 'Six colors'),
           text: l(
-            'Seis colores: dos acentos intensos, un fondo casi negro y tres tonos que acompañan.',
-            'Six colours: two intense accents, an almost-black background and three supporting tones.',
+            'Dos acentos intensos, un fondo casi negro y tres tonos que acompañan.',
+            'Two intense accents, an almost-black background and three supporting tones.',
           ),
           colors: [
             { name: l('Magenta', 'Magenta'), hex: '#E52CA7', role: l('Titulares y acentos', 'Headlines and accents') },
@@ -222,11 +220,10 @@ export const magicBloomCaseStudy: CaseStudyData = {
       id: 'piezas',
       nav: l('Piezas', 'Pieces'),
       eyebrow: l('Aplicaciones', 'Applications'),
-      titleA: l('Del afiche', 'From the poster'),
-      titleB: l('al cartel', 'to the sign'),
+      title: l('Piezas *impresas*', '*Printed* pieces'),
       intro: l(
         'Cada pieza usa una sola idea fuerte: un remolino, un degradé o un bloque de color, y el logo en blanco o en negro encima.',
-        'Each piece uses one strong idea, a swirl, a gradient or a block of colour, with the logo in white or black on top.',
+        'Each piece uses one strong idea, a swirl, a gradient or a block of color, with the logo in white or black on top.',
       ),
       tone: 'wall',
       blocks: [
@@ -248,8 +245,7 @@ export const magicBloomCaseStudy: CaseStudyData = {
     },
   ],
   closing: {
-    titleA: l('Magic Bloom,', 'Magic Bloom,'),
-    titleB: l('completo', 'in full'),
+    title: l('Presentación *completa*', '*Full* presentation'),
     text: l('La presentación original reúne todas las láminas de la identidad.', 'The original presentation brings together every sheet of the identity.'),
   },
 }

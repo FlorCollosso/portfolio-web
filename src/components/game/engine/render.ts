@@ -1,19 +1,32 @@
 // Dibujo de NAMI.EXE: lee el estado del juego (game.ts) y lo pinta en el canvas de 256 × 192.
 // La habitación fija se pinta una sola vez en un lienzo aparte.
 import { drawSprite, drawText, rect, spriteCanvas, textWidth, type Ctx } from './draw'
-import { LICK_AFTER, TYPE_COLOR, urgency, type Game, type Incident } from './game'
+import { LICK_AFTER, POP, TYPE_COLOR, urgency, type Game, type Incident } from './game'
 import { NAMI, NAMI_H } from './namiSprites'
 import { BOOK_COLORS, PAL } from './palette'
 import { DESK, GLITCH_SLOTS, HUD_H, PLANT_SLOTS, VIEW } from './room'
-import { CHAOS_MAX, COMBO_WINDOW, PURR, RULES, comboMultiplier } from './rules'
-import { HEART, MICHI_PEEK, PLANT_OK, PLANT_SAD, SPARK, STAR, YARN } from './sprites'
+import { ALERT, CHAOS_MAX, COMBO_WINDOW, PURR, RULES, comboMultiplier } from './rules'
+import { BOOK, DROP, HEART, MICHI_PEEK, PLANT_OK, PLANT_SAD, SPARK, STAR, YARN, outlined } from './sprites'
 
 const PLANT_COLORS = { l: PAL.sageDark, L: PAL.sage, t: PAL.teal, T: PAL.tealDeep, b: '#8a7a52', B: '#a8955f' }
 const YARN_COLORS = { r: PAL.rose, R: PAL.roseDeep }
 const HEART_COLORS = { h: '#e2607a', H: '#ffc2cf' }
+// Lo que se puede tocar o esquivar lleva contorno, como Nami; lo decorativo de la pared, no
+const BOOK_ITEM = outlined(BOOK)
+const YARN_ITEM = YARN.map(outlined)
+const HEART_ITEM = outlined(HEART)
+const PLANT_ITEM = outlined(PLANT_OK)
+const PLANT_SAD_ITEM = outlined(PLANT_SAD)
+const DROP_ITEM = outlined(DROP)
+const DROP_COLORS = { a: '#7fc4f5' }
+const MINT = '#9fffcf'
+const RED = '#ff4d6d'
+const STAR_CALL = { y: '#c79a4e', Y: PAL.y, W: PAL.W, s: '#45424f' }
 const STAR_OFF = { y: '#6e6a78', Y: '#8a8694', W: '#a6a2b0', s: '#45424f' }
 const WALL_BOTTOM = 76
 const LAMP_X = 186
+/** Píxeles que avanza Nami en cada cuadro de la caminata (lo que miden sus pasos) */
+const STRIDE = 5
 
 function canvas(w: number, h: number) {
   const c = document.createElement('canvas')
@@ -125,10 +138,21 @@ function paintRoom() {
     for (let x = ((y / 10) % 2) * 20 + 8; x < VIEW.w; x += 40) rect(ctx, x, y - 9, 1, 9, PAL.floorLine)
   }
   rect(ctx, 0, WALL_BOTTOM, VIEW.w, 1, PAL.floorTop)
+  // Sombra de la pared sobre el piso, con tramado
+  rect(ctx, 0, WALL_BOTTOM + 1, VIEW.w, 1, PAL.floorLine)
+  for (let x = 0; x < VIEW.w; x += 2) {
+    rect(ctx, x, WALL_BOTTOM + 2, 1, 1, PAL.floorLine)
+    rect(ctx, x + 1, WALL_BOTTOM + 3, 1, 1, PAL.floorLine)
+  }
   // Alfombra rosa
   rect(ctx, 62, 122, 86, 34, PAL.roseDeep)
-  rect(ctx, 64, 124, 82, 30, PAL.rose)
-  rect(ctx, 68, 128, 74, 22, '#c97a8e')
+  rect(ctx, 64, 124, 82, 30, PAL.rugEdge)
+  rect(ctx, 68, 128, 74, 22, PAL.rug)
+  // Borde tejido: un píxel sí y uno no
+  for (let x = 68; x < 142; x += 2) {
+    rect(ctx, x, 127, 1, 1, PAL.rug)
+    rect(ctx, x + 1, 150, 1, 1, PAL.rug)
+  }
   for (let x = 66; x < 146; x += 4) {
     rect(ctx, x, 120, 1, 2, PAL.roseLight)
     rect(ctx, x, 156, 1, 2, PAL.roseLight)
@@ -136,16 +160,37 @@ function paintRoom() {
   return c
 }
 
+/** Cono de luz de la lámpara: dos tonos planos con el borde tramado (sin degradado) */
 function paintLight() {
   const [c, ctx] = canvas(VIEW.w, VIEW.h)
   const top = HUD_H + 20
-  for (let y = top; y < VIEW.h; y += 2) {
+  ctx.fillStyle = PAL.glow
+  for (let y = top; y < VIEW.h; y++) {
     const k = (y - top) / (VIEW.h - top)
     const half = 8 + Math.round(k * 46)
-    ctx.globalAlpha = 0.12 - k * 0.07
-    rect(ctx, LAMP_X - half, y, half * 2 + 1, 2, PAL.glow)
+    for (let x = LAMP_X - half; x <= LAMP_X + half; x++) {
+      const d = Math.abs(x - LAMP_X) / half
+      const odd = (x + y) % 2 === 1
+      const outer = d < 0.82 || odd
+      const inner = k < 0.8 && (d < 0.42 || (d < 0.56 && odd))
+      if (!outer) continue
+      ctx.globalAlpha = inner ? 0.12 : 0.065
+      ctx.fillRect(x, y, 1, 1)
+    }
   }
   ctx.globalAlpha = 1
+  return c
+}
+
+function paintHatch(color: string) {
+  const [c, ctx] = canvas(120, 7)
+  for (let y = 0; y < 7; y++) for (let x = 0; x < 120; x++) if ((x + y) % 4 === 0) rect(ctx, x, y, 1, 1, color)
+  return c
+}
+
+function paintDashes(horizontal: boolean) {
+  const [c, ctx] = canvas(horizontal ? VIEW.w + 8 : 2, horizontal ? 2 : VIEW.h + 8)
+  for (let i = 0; i < VIEW.w + 8; i += 8) rect(ctx, horizontal ? i : 0, horizontal ? 0 : i, horizontal ? 4 : 2, horizontal ? 2 : 4, RED)
   return c
 }
 
@@ -155,6 +200,9 @@ export class Renderer {
   private ctx: Ctx
   private room = paintRoom()
   private light = paintLight()
+  /** Rayado del medidor (tenso, peligro) y guiones del borde (horizontal, vertical): pintados una vez y corridos al dibujar */
+  private hatch = [paintHatch('#c0763a'), paintHatch('#93354f')]
+  private dashes = [paintDashes(true), paintDashes(false)]
   private reduced: boolean
 
   constructor(canvasEl: HTMLCanvasElement, reduced: boolean) {
@@ -167,7 +215,7 @@ export class Renderer {
     const ctx = this.ctx
     const t = g.t + (g.mode === 'over' ? g.overT : 0)
     ctx.save()
-    if (g.shake > 0 && !this.reduced) ctx.translate(Math.round((Math.random() - 0.5) * 3), Math.round((Math.random() - 0.5) * 3))
+    if (g.shake > 0 && !this.reduced) ctx.translate(g.shake % 4 < 2 ? 1 : 0, 0)
     ctx.drawImage(this.room, 0, 0)
     this.michi(ctx, t)
 
@@ -196,6 +244,7 @@ export class Renderer {
     // Indicadores sobre las incidencias
     for (const inc of live) this.badge(ctx, inc, g, t)
 
+    for (const p of g.pops) this.pop(ctx, p)
     for (const p of g.particles) rect(ctx, p.x, p.y, p.life > 10 ? 2 : 1, p.life > 10 ? 2 : 1, p.color)
     ctx.drawImage(this.light, 0, 0)
     for (const p of g.popups) this.popup(ctx, p.text, p.x, p.y, p.color, p.t)
@@ -222,11 +271,12 @@ export class Renderer {
     const blink = t % 200 < 7 ? 1 : 0
     if (g.mode === 'over') return { rows: NAMI.tired, flip: false }
     if (c.fixing) return { rows: NAMI.fix[c.dir === 'up' ? 'up' : 'side'][Math.floor(t / 7) % 2], flip }
+    // Moverse manda: si festejara caminando, patinaría
+    if (Math.hypot(c.vx, c.vy) > 0.25) return { rows: NAMI.walk[view][Math.floor(c.walkT / STRIDE) % 4], flip }
     if (c.happyT > 0) return { rows: NAMI.happy[side ? 'side' : 'down'][Math.floor(t / 10) % 2], flip }
-    if (Math.hypot(c.vx, c.vy) > 0.25) return { rows: NAMI.walk[view][Math.floor(c.walkT / 6) % 4], flip }
     if (g.mode === 'playing' && c.idleT >= LICK_AFTER) return { rows: this.lickFrame(c.idleT - LICK_AFTER, t), flip: false }
     if (view === 'up') return { rows: NAMI.idle.up[this.reduced ? 0 : Math.floor(t / 40) % 2], flip }
-    return { rows: NAMI.idle[view][blink], flip }
+    return { rows: NAMI.idle[view][blink || this.reduced ? blink : Math.floor(t / 34) % 2 ? 2 : 0], flip }
   }
 
   /** Sentada de frente: primero se acomoda, después se lame la patita con pausas para parpadear */
@@ -255,10 +305,16 @@ export class Renderer {
     }
     drawSprite(ctx, rows, x, y, { flip })
     // Gotita de nervios si el caos está alto
-    if (g.mode === 'playing' && g.chaos > 78 && Math.floor(t / 15) % 2) {
+    if (g.mode === 'playing' && g.level === 2 && Math.floor(t / 15) % 2) {
       const dx = flip ? x + 1 : x + w - 1
       rect(ctx, dx, y + 1, 1, 2, '#9fd3ff')
       rect(ctx, dx - 1, y + 3, 3, 2, '#9fd3ff')
+    }
+    // Reacciones cortas sobre la cabeza: "!" si algo empeoró, "?" si no había nada para atender
+    const say = c.alertT > 0 ? '!' : c.missT > 0 ? '?' : ''
+    if (say && g.mode === 'playing' && !g.target) {
+      const up = this.reduced ? 0 : Math.min(3, (c.alertT > 0 ? 40 - c.alertT : 26 - c.missT) >> 1)
+      drawText(ctx, say, Math.round(c.x) - (say === '!' ? 0 : 2), y - 7 - up, { color: say === '!' ? '#ffb04d' : PAL.twinkle, shadow: PAL.o })
     }
     // Cansada: zzz
     if (g.mode === 'over') {
@@ -295,45 +351,61 @@ export class Renderer {
     const u = urgency(inc)
     // Parpadea cuando está por apagarse del todo
     if (u > 0.75 && Math.floor(t / 6) % 2) return
-    drawSprite(ctx, STAR, inc.draw.x, inc.draw.y, { colors: STAR_OFF, key: 'off' })
+    // Intenta prenderse: titila entre apagada y tibia
+    const call = Math.floor(t / 24) % 2 === 1
+    drawSprite(ctx, STAR, inc.draw.x, inc.draw.y, call ? { colors: STAR_CALL, key: 'call' } : { colors: STAR_OFF, key: 'off' })
   }
 
   private plant(ctx: Ctx, x: number, y: number, sad: Incident | undefined, t: number) {
     const droop = sad && !this.reduced ? Math.floor(t / 30) % 2 : 0
-    drawSprite(ctx, sad ? PLANT_SAD : PLANT_OK, x, y + droop, { colors: PLANT_COLORS, key: 'plant' })
+    rect(ctx, x + 2, y + 14, 11, 1, 'rgba(0,0,0,0.3)')
+    drawSprite(ctx, sad ? PLANT_SAD_ITEM : PLANT_ITEM, x - 1, y - 1 + droop, { colors: PLANT_COLORS, key: 'plant' })
   }
 
   private floorItem(ctx: Ctx, inc: Incident, t: number) {
     const { x, y } = inc.draw
+    // Recién aparecido: el contorno se prende dos veces, para que se note de reojo
+    const fresh = inc.age < 24 && Math.floor(inc.age / 6) % 2 === 0
+    const rim = fresh ? { o: PAL.twinkle } : undefined
     if (inc.type === 'book') {
-      const [c, band] = BOOK_COLORS[inc.variant]
-      rect(ctx, x - 1, y + 6, 11, 1, 'rgba(0,0,0,0.3)')
-      rect(ctx, x - 1, y + 1, 11, 5, c)
-      rect(ctx, x - 1, y + 1, 11, 1, 'rgba(255,255,255,0.25)')
-      rect(ctx, x + 1, y + 1, 1, 5, band)
-      rect(ctx, x + 9, y + 2, 1, 3, PAL.cream)
+      const [B, C, H] = BOOK_COLORS[inc.variant]
+      rect(ctx, x - 1, y + 7, 13, 1, 'rgba(0,0,0,0.3)')
       // Una hojita suelta al lado
       rect(ctx, x + 11, y + 4, 4, 3, PAL.twinkle)
+      drawSprite(ctx, BOOK_ITEM, x - 2, y, { colors: { B, C, H, W: PAL.W, ...rim }, key: `book${inc.variant}${fresh ? 'n' : ''}` })
     } else if (inc.type === 'yarn') {
-      rect(ctx, x, y + 7, 7, 1, 'rgba(0,0,0,0.3)')
-      const frame = Math.floor((inc.draw.x + inc.draw.y) / 3) % 2
-      drawSprite(ctx, YARN[frame], x, y, { colors: YARN_COLORS, key: 'yarn' })
+      rect(ctx, x, y + 8, 7, 1, 'rgba(0,0,0,0.3)')
       // Hilito que queda atrás
-      rect(ctx, x - Math.sign(inc.vx || 1) * 3, y + 5, 3, 1, PAL.rose)
+      rect(ctx, x + 3 - Math.sign(inc.vx || 1) * 6, y + 6, 4, 1, PAL.roseLight)
+      const frame = Math.floor((inc.draw.x + inc.draw.y) / 3) % 2
+      drawSprite(ctx, YARN_ITEM[frame], x - 1, y - 1, { colors: { ...YARN_COLORS, ...rim }, key: fresh ? 'yarnNew' : 'yarn' })
     } else {
       const bob = this.reduced ? 0 : Math.round(Math.sin(t / 10) * 1.5)
-      rect(ctx, x, y + 7, 7, 1, 'rgba(0,0,0,0.3)')
+      rect(ctx, x, y + 8, 7, 1, 'rgba(0,0,0,0.3)')
       if (urgency(inc) > 0.7 && Math.floor(t / 5) % 2) return
-      drawSprite(ctx, HEART, x, y - 1 + bob, { colors: HEART_COLORS, key: 'heart' })
+      drawSprite(ctx, HEART_ITEM, x - 1, y - 2 + bob, { colors: { ...HEART_COLORS, ...rim }, key: fresh ? 'heartNew' : 'heart' })
     }
+  }
+
+  /** Anillo de píxeles que se abre donde se resolvió algo */
+  private pop(ctx: Ctx, p: Game['pops'][number]) {
+    const r = this.reduced ? 8 : 4 + Math.round((POP - p.t) * 0.6)
+    const d = Math.round(r * 0.7)
+    const size = p.t > POP / 2 ? 2 : 1
+    for (const [dx, dy] of [[0, -r], [d, -d], [r, 0], [d, d], [0, r], [-d, d], [-r, 0], [-d, -d]]) rect(ctx, p.x + dx, p.y + dy, size, size, p.t > POP / 2 ? PAL.W : p.color)
   }
 
   /** Marca suave en el piso: ahí se para Nami para atender lo de la pared */
   private useMark(ctx: Ctx, inc: Incident, t: number) {
     const { x, y } = inc.use
-    ctx.globalAlpha = 0.35 + (Math.floor(t / 20) % 2) * 0.15
+    const beat = Math.floor(t / 20) % 2
+    ctx.globalAlpha = 0.6 + beat * 0.25
     const color = TYPE_COLOR[inc.type]
     for (const [dx, dy] of [[-6, 0], [-4, -2], [-2, -2], [0, -2], [2, -2], [4, -2], [6, 0], [-4, 2], [-2, 2], [0, 2], [2, 2], [4, 2]]) rect(ctx, x + dx, y + dy - 1, 2, 1, color)
+    // Flechita que señala el lugar
+    rect(ctx, x - 2, y - 9 + beat, 5, 1, color)
+    rect(ctx, x - 1, y - 8 + beat, 3, 1, color)
+    rect(ctx, x, y - 7 + beat, 1, 1, color)
     ctx.globalAlpha = 1
   }
 
@@ -352,12 +424,17 @@ export class Renderer {
       rect(ctx, bx, by, 7, 7, '#d88da0')
       drawText(ctx, 'A', bx + 1, by, { color: PAL.twinkle })
       if (rule.solve === 'hold') {
-        rect(ctx, bx - 4, by + 11, 15, 3, '#141320')
-        rect(ctx, bx - 3, by + 12, Math.round(13 * inc.progress), 1, '#9fffcf')
+        rect(ctx, bx - 6, by + 11, 19, 4, '#141320')
+        rect(ctx, bx - 5, by + 12, Math.round(17 * inc.progress), 2, MINT)
       }
       return
     }
     if (inc.type === 'yarn' || inc.type === 'heart') return
+    if (inc.type === 'plant' && u < 0.7) {
+      // Tiene sed: la gota lo dice sin depender del color de las hojas
+      drawSprite(ctx, DROP_ITEM, bx, by + (Math.floor(t / 24) % 2), { colors: DROP_COLORS, key: 'drop' })
+      return
+    }
     if (u < 0.35) return
     const critical = u >= 1
     if (critical && Math.floor(t / 8) % 2) return
@@ -371,6 +448,7 @@ export class Renderer {
 
   private desk(ctx: Ctx, g: Game, t: number) {
     const { x, y, w } = DESK
+    rect(ctx, x + 1, y + 22, w - 2, 2, 'rgba(0,0,0,0.28)')
     // Cosas sobre el escritorio
     const mon = GLITCH_SLOTS[2]
     rect(ctx, mon.draw.x - 2, mon.draw.y - 2, mon.size!.w + 4, mon.size!.h + 4, '#3a3a46')
@@ -425,74 +503,102 @@ export class Renderer {
   private hud(ctx: Ctx, g: Game, t: number) {
     rect(ctx, 0, 0, VIEW.w, HUD_H, '#141320')
     rect(ctx, 0, HUD_H - 1, VIEW.w, 1, '#2c2a3c')
-    // Puntaje
-    drawText(ctx, String(g.score).padStart(6, '0'), 4, 4, { color: PAL.twinkle })
-    // Combo y su ventanita de tiempo
+    // Puntaje: cuenta hasta el valor real y se enciende al sumar
+    const gain = g.scoreT > 0
+    // Dígito por dígito: mientras cuenta cambia en cada cuadro y así reutiliza siempre los mismos diez dibujos
+    const digits = String(g.shownScore).padStart(6, '0')
+    let dx = 4
+    for (const d of digits) {
+      drawText(ctx, d, dx, gain && !this.reduced && g.scoreT > 8 ? 3 : 4, { color: gain ? PAL.y : PAL.twinkle })
+      dx += textWidth(d, 'big') + 1
+    }
+    // Combo: multiplicador en una chapita que salta cuando sube, y su ventanita de tiempo
     if (g.combo > 1) {
       const mult = comboMultiplier(g.combo) * (g.purrT > 0 ? PURR.multiplier : 1)
-      drawText(ctx, `X${mult % 1 ? mult.toFixed(2).replace(/0$/, '') : mult}`, 46, 3, { color: g.purrT > 0 ? '#ff8fab' : PAL.roseLight })
-      rect(ctx, 46, 11, Math.round(26 * (g.comboT / (COMBO_WINDOW * 60))), 1, PAL.roseLight)
+      const text = `X${mult % 1 ? mult.toFixed(2).replace(/0$/, '') : mult}`
+      const lit = g.comboFx > 7
+      const y = lit && !this.reduced ? 1 : 2
+      rect(ctx, 44, y, textWidth(text, 'big') + 4, 9, lit ? PAL.roseLight : g.purrT > 0 ? '#ff8fab' : PAL.roseDeep)
+      drawText(ctx, text, 46, y + 1, { color: lit || g.purrT > 0 ? PAL.o : PAL.W })
+      // Por terminar, la barra titila: también se lee sin distinguir colores
+      const left = g.comboT / (COMBO_WINDOW * 60)
+      if (left > 0.35 || Math.floor(t / 5) % 2) rect(ctx, 44, 12, Math.round(29 * left), 1, PAL.roseLight)
     }
-    // Caos
-    const cx = 80
-    drawText(ctx, g.texts.chaos, cx, 4, { color: g.chaos > 75 ? '#ff7b8f' : '#a6a2b0' })
-    // La barra empieza después de la etiqueta y termina siempre en el mismo lugar ("CAOS" o "CHAOS")
-    const bx = cx + textWidth(g.texts.chaos, 'big') + 2
-    const bw = 181 - bx
-    rect(ctx, bx - 1, 3, bw + 2, 9, '#2c2a3c')
-    const k = g.chaos / CHAOS_MAX
-    const color = k > 0.75 ? '#ff4d6d' : k > 0.5 ? '#ffb04d' : '#7fd1a0'
-    const pulse = k > 0.75 && !this.reduced && Math.floor(t / 10) % 2
-    rect(ctx, bx, 4, Math.round(bw * k), 7, pulse ? '#ff9aaa' : color)
-    for (let i = 1; i < 4; i++) rect(ctx, bx + Math.round((bw * i) / 4), 4, 1, 7, 'rgba(20,19,32,0.6)')
+    this.chaosBar(ctx, g, t)
     // Tiempo
     const s = Math.floor(g.seconds)
-    drawText(ctx, `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 188, 4, { color: '#a6a2b0' })
+    drawText(ctx, `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 192, 4, { color: '#c9c7d2' })
     // Boost guardado (B)
-    rect(ctx, 224, 2, 28, 11, '#2c2a3c')
-    drawText(ctx, 'B', 227, 4, { color: g.boostStored ? PAL.roseLight : '#5a5868' })
+    const denied = g.denyT > 0 && Math.floor(g.denyT / 6) % 2 === 1
+    rect(ctx, 224, 2, 28, 11, denied ? PAL.roseDeep : '#2c2a3c')
+    drawText(ctx, 'B', 227, 4, { color: g.boostStored ? PAL.roseLight : '#8a8694' })
     if (g.boostStored) {
       const blink = !this.reduced && Math.floor(t / 20) % 2
       drawSprite(ctx, HEART, 236, 4 - (blink ? 1 : 0), { colors: HEART_COLORS, key: 'heart' })
     } else {
-      ctx.globalAlpha = 0.3
+      ctx.globalAlpha = 0.45
       drawSprite(ctx, HEART, 236, 4, { colors: { h: '#6e6a78', H: '#8a8694' }, key: 'heartOff' })
       ctx.globalAlpha = 1
     }
     if (g.purrT > 0) rect(ctx, 224, 13, Math.round(28 * (g.purrT / (PURR.seconds * 60))), 1, '#ff8fab')
   }
 
+  /** Medidor de caos. Cada nivel cambia de color y también de dibujo: liso, rayado y rayado en movimiento con "!" */
+  private chaosBar(ctx: Ctx, g: Game, t: number) {
+    const cx = 80
+    const beat = !this.reduced && Math.floor(t / 14) % 2 === 1
+    drawText(ctx, g.texts.chaos, cx, 4, { color: g.level === 2 ? '#ff7b8f' : g.level === 1 ? '#ffb04d' : '#c9c7d2' })
+    // La barra empieza después de la etiqueta y termina siempre en el mismo lugar ("CAOS" o "CHAOS")
+    const bx = cx + textWidth(g.texts.chaos, 'big') + 3
+    const bw = 180 - bx
+    rect(ctx, bx - 1, 3, bw + 2, 9, g.level === 2 && beat ? PAL.roseLight : '#3b384e')
+    rect(ctx, bx, 4, bw, 7, '#201e2e')
+    const width = (v: number) => Math.round((bw * v) / CHAOS_MAX)
+    const fill = width(g.chaos)
+    // Lo que se acaba de limpiar queda claro un momento y se vacía: se ve cuánto ayudó
+    if (g.shownChaos > g.chaos + 0.5) rect(ctx, bx + fill, 4, width(g.shownChaos) - fill, 7, MINT)
+    rect(ctx, bx, 4, fill, 7, g.level === 2 ? RED : g.level === 1 ? '#ffb04d' : '#7fd1a0')
+    if (g.level > 0) {
+      const move = g.level === 2 && !this.reduced ? Math.floor(t / 6) % 4 : 0
+      if (fill > 0) ctx.drawImage(this.hatch[g.level - 1], 4 - move, 0, fill, 7, bx, 4, fill, 7)
+    }
+    // Marcas donde cambia el nivel
+    for (const at of [ALERT.tense, ALERT.danger]) rect(ctx, bx + width(at), 3, 1, 9, '#8a8694')
+    if (g.level === 2) drawText(ctx, '!', 184, 4 - (beat ? 1 : 0), { color: '#ff7b8f' })
+  }
+
+  /** Peligro: borde a rayas alrededor del cuarto (con reducción de movimiento, quieto) */
   private chaosVignette(ctx: Ctx, g: Game, t: number) {
-    if (g.chaos < 75 || g.mode !== 'playing') return
-    const a = this.reduced ? 0.25 : 0.15 + ((Math.sin(t / 6) + 1) / 2) * 0.25
-    ctx.globalAlpha = a
-    rect(ctx, 0, HUD_H, VIEW.w, 3, '#ff4d6d')
-    rect(ctx, 0, VIEW.h - 3, VIEW.w, 3, '#ff4d6d')
-    rect(ctx, 0, HUD_H, 3, VIEW.h, '#ff4d6d')
-    rect(ctx, VIEW.w - 3, HUD_H, 3, VIEW.h, '#ff4d6d')
+    if (g.level < 2 || g.mode !== 'playing') return
+    const move = this.reduced ? 0 : Math.floor(t / 8) % 8
+    ctx.globalAlpha = 0.6
+    for (const y of [HUD_H, VIEW.h - 2]) ctx.drawImage(this.dashes[0], 8 - move, 0, VIEW.w, 2, 0, y, VIEW.w, 2)
+    const h = VIEW.h - HUD_H - 4
+    for (const x of [0, VIEW.w - 2]) ctx.drawImage(this.dashes[1], 0, 8 - move, 2, h, x, HUD_H + 2, 2, h)
     ctx.globalAlpha = 1
   }
 
+  /** Cartel de etapa: sobre el zócalo, para no tapar el piso donde se juega */
   private bannerText(ctx: Ctx, g: Game) {
     const { text, t } = g.banner
     if (t <= 0 || g.mode !== 'playing') return
-    const scale = textWidth(text, 'big', 2) < 220 ? 2 : 1
+    const scale = textWidth(text, 'big', 2) < 232 ? 2 : 1
     const w = textWidth(text, 'big', scale)
-    const slide = this.reduced ? 0 : Math.max(0, 10 - (110 - t)) * 4
+    const slide = this.reduced ? 0 : Math.max(0, 8 - (100 - t)) * 4
     const x = Math.round((VIEW.w - w) / 2) + slide
-    const y = 96
-    ctx.globalAlpha = Math.min(1, t / 15)
-    rect(ctx, 0, y - 5, VIEW.w, 7 * scale + 10, 'rgba(18,16,30,0.75)')
-    drawText(ctx, text, x, y, { scale, color: PAL.roseLight, shadow: PAL.roseDeep })
-    ctx.globalAlpha = 1
+    const h = 7 * scale + 6
+    const y = 76 - h
+    rect(ctx, x - 8, y, w + 16, h, '#141320')
+    rect(ctx, x - 8, y, w + 16, 1, PAL.roseDeep)
+    rect(ctx, x - 8, y + h - 1, w + 16, 1, PAL.roseDeep)
+    drawText(ctx, text, x, y + 3, { scale, color: PAL.roseLight, shadow: PAL.roseDeep })
   }
 
   private popup(ctx: Ctx, text: string, x: number, y: number, color: string, t: number) {
-    const numeric = /^[+\d]+$/.test(text)
-    const size = numeric ? 'small' : 'big'
-    const w = textWidth(text, size)
+    const w = textWidth(text, 'big')
+    const left = Math.max(3, Math.min(VIEW.w - w - 3, Math.round(x - w / 2)))
     ctx.globalAlpha = Math.min(1, t / 12)
-    drawText(ctx, text, Math.round(x - w / 2), Math.round(y), { size, color, shadow: '#141320' })
+    drawText(ctx, text, left, Math.max(HUD_H + 2, Math.round(y)), { color, shadow: '#141320' })
     ctx.globalAlpha = 1
   }
 

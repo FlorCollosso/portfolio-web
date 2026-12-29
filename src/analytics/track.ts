@@ -9,7 +9,7 @@ import { hasConsent, pushToDataLayer } from './consent'
 export interface AnalyticsEvents {
   project_open: { project_id: string; click_location: 'library' | 'projects' }
   /** Enlaces del cierre de un caso: sitio, código, prototipo o presentación original */
-  project_external_click: { project_id: string; link_type: 'live' | 'code' | 'prototype' | 'case_study' }
+  project_external_click: { project_id: string; link_type: 'live' | 'code' | 'prototype' | 'case_study' | 'model' }
   cv_download: { cv_language: Lang; click_location: 'hero' | 'library' | 'contact' }
   contact_click: { contact_method: SocialId; contact_action: 'open' | 'copy'; click_location: 'contact' | 'footer' }
   /** Los proyectos y el CV de la escena no van acá: ya tienen su propio evento */

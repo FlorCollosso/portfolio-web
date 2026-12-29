@@ -4,6 +4,7 @@ import { Handnote } from '../ui/Handnote'
 import { Reveal } from '../ui/Reveal'
 import { ResponsiveImage } from '../ui/ResponsiveImage'
 import { Section } from '../ui/Section'
+import { TitleText } from '../ui/TitleText'
 
 interface AboutProps {
   profile: Profile
@@ -19,7 +20,7 @@ export function About({ profile, languages, studying }: AboutProps) {
   const quote = quoteParts.join('. ')
 
   return (
-    <Section id="sobre-mi" number="01" eyebrow={t('about.eyebrow')} title={<>{t('about.titleA')} <em>{t('about.titleB')}</em></>}>
+    <Section id="sobre-mi" number="01" eyebrow={t('about.eyebrow')} title={<TitleText text={t('about.title')} />}>
       <div className="grid gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         {/* Polaroid con cinta */}
         <Reveal className="relative mx-auto w-full max-w-sm lg:mx-0">

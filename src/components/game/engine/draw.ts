@@ -62,21 +62,42 @@ export function textWidth(text: string, size: 'big' | 'small', scale = 1) {
   return glyphs(font, text).reduce((w, g) => w + (g[0].length + 1) * scale, -scale)
 }
 
-/** Texto en píxeles; shadow agrega una sombra dura de 1 píxel (escalado) */
-export function drawText(ctx: Ctx, text: string, x: number, y: number, opts: { size?: 'big' | 'small'; scale?: number; color: string; shadow?: string }) {
-  const size = opts.size ?? 'big'
-  const s = opts.scale ?? 1
+/** Filas que las tildes ocupan por encima del renglón: 0 si el texto no tiene */
+export const accentRows = (text: string) => (/[ÁÉÍÓÚ]/i.test(text) ? 2 : 0)
+
+const texts = new Map<string, HTMLCanvasElement>()
+
+/** Texto ya pintado: se dibuja una vez y se reutiliza en cada cuadro */
+function textCanvas(text: string, size: 'big' | 'small', s: number, color: string, shadow?: string) {
+  const key = `${text}|${size}|${s}|${color}|${shadow ?? ''}`
+  const hit = texts.get(key)
+  if (hit) return hit
+  // El puntaje y el reloj generan textos nuevos todo el tiempo: se vacía cada tanto para no acumular
+  if (texts.size > 240) texts.clear()
   const font = size === 'big' ? FONT_BIG : FONT_SMALL
-  const paint = (ox: number, oy: number, color: string) => {
-    ctx.fillStyle = color
-    let cx = Math.round(x) + ox
+  const c = document.createElement('canvas')
+  c.width = Math.max(1, textWidth(text, size, s) + s)
+  const top = accentRows(text)
+  c.height = ((size === 'big' ? 7 : 5) + 1 + top) * s
+  const ctx = c.getContext('2d')!
+  const paint = (o: number, fill: string) => {
+    ctx.fillStyle = fill
+    let cx = o
     for (const g of glyphs(font, text)) {
+      const lift = top - Math.max(0, g.length - 7)
       g.forEach((row, gy) => {
-        for (let gx = 0; gx < row.length; gx++) if (row[gx] === '#') ctx.fillRect(cx + gx * s, Math.round(y) + oy + gy * s, s, s)
+        for (let gx = 0; gx < row.length; gx++) if (row[gx] === '#') ctx.fillRect(cx + gx * s, o + (gy + lift) * s, s, s)
       })
       cx += (g[0].length + 1) * s
     }
   }
-  if (opts.shadow) paint(s, s, opts.shadow)
-  paint(0, 0, opts.color)
+  if (shadow) paint(s, shadow)
+  paint(0, color)
+  texts.set(key, c)
+  return c
+}
+
+/** Texto en píxeles; shadow agrega una sombra dura de 1 píxel (escalado) */
+export function drawText(ctx: Ctx, text: string, x: number, y: number, opts: { size?: 'big' | 'small'; scale?: number; color: string; shadow?: string }) {
+  ctx.drawImage(textCanvas(text, opts.size ?? 'big', opts.scale ?? 1, opts.color, opts.shadow), Math.round(x), Math.round(y) - accentRows(text) * (opts.scale ?? 1))
 }

@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom'
 import { FiPause, FiPlay, FiRotateCcw, FiVolume2, FiVolumeX, FiX } from 'react-icons/fi'
 import { track } from '../../analytics/track'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
+import { MovePad, type Direction, type MovePadHandle } from './MovePad'
 import { Sound } from './engine/audio'
-import { drawText, spriteCanvas, textWidth } from './engine/draw'
+import { accentRows, drawText, spriteCanvas, textWidth } from './engine/draw'
 import { Game, type Summary } from './engine/game'
 import { NAMI } from './engine/namiSprites'
 import { runLoop } from './engine/loop'
@@ -14,7 +15,8 @@ import { CANVAS_TEXT } from './engine/texts'
 import { Rich } from '../../i18n/content'
 import { useI18n } from '../../i18n/useI18n'
 import type { MessageKey } from '../../locales/es'
-import { SPARK } from './engine/sprites'
+import { BOOK_COLORS, PAL } from './engine/palette'
+import { BOOK, GLITCH_ICON, HEART, PLANT_SAD, SPARK, STAR, YARN, outlined } from './engine/sprites'
 
 type Screen = 'title' | 'playing' | 'paused' | 'over'
 type Control = 'up' | 'down' | 'left' | 'right' | 'action' | 'boost'
@@ -87,6 +89,10 @@ export default function NamiExe({ onClose }: NamiExeProps) {
   const screenStateRef = useRef<Screen>('title')
   // Espera entre el final del turno y el resumen (se cancela si se reinicia antes)
   const overTimer = useRef(0)
+  const padRef = useRef<MovePadHandle>(null)
+  const tapTimer = useRef(0)
+  // Si el gesto arrancó en el fondo: soltar afuera el dedo que venía del joystick no cierra la ventana
+  const pressedBackdrop = useRef(false)
   const show = useCallback((next: Screen) => {
     screenStateRef.current = next
     setScreen(next)
@@ -108,7 +114,7 @@ export default function NamiExe({ onClose }: NamiExeProps) {
     const canvas = canvasRef.current
     if (!canvas) return
     const game = new Game({
-      onSfx: (name) => sound.play(name),
+      onSfx: (name, pitch) => sound.play(name, pitch),
       onOver: (summary) => {
         const previous = readBest()
         const record = summary.score > previous
@@ -153,32 +159,51 @@ export default function NamiExe({ onClose }: NamiExeProps) {
     if (gameRef.current) gameRef.current.texts = CANVAS_TEXT[lang]
   }, [lang])
 
+  /** Suelta todos los controles: nada queda apretado al pausar, reiniciar, cambiar de pantalla o cerrar */
+  const clearInput = useCallback(() => {
+    window.clearTimeout(tapTimer.current)
+    padRef.current?.release()
+    const game = gameRef.current
+    if (game) for (const k of Object.keys(game.input) as Control[]) game.input[k] = false
+  }, [])
+  useEffect(() => () => window.clearTimeout(tapTimer.current), [])
+
   const click = useCallback(() => {
     sound.unlock()
     sound.play('button')
   }, [sound])
 
+  /** El foco va a la pantalla. Si la consola no entra entera en el celular, se acomoda para ver el juego y los controles */
+  const focusScreen = useCallback(() => {
+    screenRef.current?.focus({ preventScroll: true })
+    const dialog = dialogRef.current
+    const bezel = screenRef.current?.parentElement
+    if (!dialog || !bezel || dialog.scrollHeight <= dialog.clientHeight) return
+    dialog.scrollTop += bezel.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 4
+  }, [])
+
   const start = useCallback(() => {
     click()
     track('game_start', { game_start_type: screenStateRef.current === 'title' ? 'new' : 'restart' })
     window.clearTimeout(overTimer.current)
+    clearInput()
     gameRef.current?.play()
     sound.startMusic()
     setResult(null)
     setConfirm(null)
     show('playing')
-    screenRef.current?.focus()
-  }, [show, click, sound, setConfirm])
+    focusScreen()
+  }, [show, click, sound, setConfirm, clearInput, focusScreen])
 
   const pause = useCallback(() => {
     const game = gameRef.current
     // Con la confirmación abierta el motor ya está detenido
     if (!game || screenStateRef.current !== 'playing' || confirmRef.current) return
     game.pause()
-    for (const k of Object.keys(game.input) as Control[]) game.input[k] = false
+    clearInput()
     sound.musicLevel(0.35)
     show('paused')
-  }, [show, sound])
+  }, [show, sound, clearInput])
 
   const resume = useCallback(() => {
     click()
@@ -186,24 +211,22 @@ export default function NamiExe({ onClose }: NamiExeProps) {
     gameRef.current?.resume()
     sound.musicLevel(1)
     show('playing')
-    screenRef.current?.focus()
-  }, [show, click, sound, setConfirm])
+    focusScreen()
+  }, [show, click, sound, setConfirm, focusScreen])
 
   /** Vuelve a la pantalla de inicio sin cerrar la consola: corta la ronda y limpia todo */
   const goMenu = useCallback(() => {
     click()
     window.clearTimeout(overTimer.current)
     const game = gameRef.current
-    if (game) {
-      for (const k of Object.keys(game.input) as Control[]) game.input[k] = false
-      game.menu()
-    }
+    clearInput()
+    game?.menu()
     setResult(null)
     setConfirm(null)
     // La música queda de fondo, un poco más baja que en el juego
     sound.musicLevel(0.6)
     show('title')
-  }, [show, click, sound, setConfirm])
+  }, [show, click, sound, setConfirm, clearInput])
 
   /** Abre una confirmación y congela el turno detrás (sin pasar a la pantalla de pausa) */
   const askConfirm = useCallback(
@@ -215,12 +238,12 @@ export default function NamiExe({ onClose }: NamiExeProps) {
       wasPlaying.current = screenStateRef.current === 'playing'
       if (game && wasPlaying.current) {
         game.pause()
-        for (const k of Object.keys(game.input) as Control[]) game.input[k] = false
+        clearInput()
         sound.musicLevel(0.35)
       }
       setConfirm(kind)
     },
-    [click, sound, setConfirm],
+    [click, sound, setConfirm, clearInput],
   )
 
   /** Cancelar: todo sigue exactamente como estaba (jugando o en pausa), con el foco en quien la abrió */
@@ -247,6 +270,7 @@ export default function NamiExe({ onClose }: NamiExeProps) {
 
   const close = () => {
     click()
+    clearInput()
     dialogRef.current?.close()
   }
 
@@ -298,12 +322,15 @@ export default function NamiExe({ onClose }: NamiExeProps) {
       } else sound.resume()
     }
     window.addEventListener('blur', onHide)
+    // Al girar el celular los controles cambian de lugar: el gesto en curso se corta
+    window.addEventListener('orientationchange', clearInput)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       window.removeEventListener('blur', onHide)
+      window.removeEventListener('orientationchange', clearInput)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [pause, sound])
+  }, [pause, sound, clearInput])
 
   const toggleMute = () => {
     sound.unlock()
@@ -313,8 +340,21 @@ export default function NamiExe({ onClose }: NamiExeProps) {
   }
 
   // Controles táctiles (también funcionan con el mouse)
-  const hold = (control: Control) => {
-    const release = () => {
+  const canPlay = () => screenStateRef.current === 'playing' && !confirmRef.current
+  const move = (dirs: Record<Direction, boolean>) => {
+    sound.unlock()
+    if (gameRef.current) Object.assign(gameRef.current.input, dirs)
+  }
+  /** Activación sin puntero (Enter, lector de pantalla): un paso o una acción corta */
+  const tap = (control: Control) => {
+    if (!gameRef.current || !canPlay()) return
+    clearInput()
+    gameRef.current.input[control] = true
+    tapTimer.current = window.setTimeout(clearInput, 180)
+  }
+  const hold = (control: 'action' | 'boost') => {
+    const release = (e: ReactPointerEvent<HTMLButtonElement>) => {
+      e.currentTarget.removeAttribute('data-pressed')
       if (gameRef.current) gameRef.current.input[control] = false
     }
     return {
@@ -326,12 +366,16 @@ export default function NamiExe({ onClose }: NamiExeProps) {
         } catch {
           // sin captura: igual funciona mientras el dedo siga encima
         }
+        e.currentTarget.setAttribute('data-pressed', '')
         sound.unlock()
-        if (gameRef.current && screenStateRef.current === 'playing' && !confirmRef.current) gameRef.current.input[control] = true
+        if (gameRef.current && canPlay()) gameRef.current.input[control] = true
       },
       onPointerUp: release,
       onPointerCancel: release,
       onLostPointerCapture: release,
+      onClick: (e: ReactMouseEvent) => {
+        if (e.detail === 0) tap(control)
+      },
       onContextMenu: (e: ReactMouseEvent) => e.preventDefault(),
     }
   }
@@ -350,7 +394,15 @@ export default function NamiExe({ onClose }: NamiExeProps) {
           cancelConfirm()
         }
       }}
-      onClick={(e) => e.target === dialogRef.current && !confirmRef.current && close()}
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === dialogRef.current
+      }}
+      onClick={(e) => {
+        if (e.target !== dialogRef.current || !pressedBackdrop.current || confirmRef.current) return
+        // Jugando con los pulgares, un toque que se escapa de la consola no corta el turno
+        if (playing && window.matchMedia('(pointer: coarse)').matches) return
+        close()
+      }}
       aria-labelledby="mq-title"
       className="mq-dialog m-auto bg-transparent p-0 text-ink backdrop:bg-[#0d0c14]/70 backdrop:backdrop-blur-[2px]"
     >
@@ -415,7 +467,7 @@ export default function NamiExe({ onClose }: NamiExeProps) {
             {screen === 'paused' && (
               <div className="mq-info mq-info-pause" inert={confirm !== null}>
                 <div className="mq-info-body">
-                  <p className="mq-big mq-pause-title">{t('game.paused')}</p>
+                  <PixelText text={t('game.paused')} className="mq-px mq-px-big" color={PAL.roseLight} shadow={PAL.roseDeep} label={t('game.paused')} />
                   <p className="mq-goal mq-goal-soft">
                     <Rich text={t('game.goalPause')} />
                   </p>
@@ -447,7 +499,13 @@ export default function NamiExe({ onClose }: NamiExeProps) {
                 <div className="mq-info-body mq-over-body">
                   {/* Bloque 1: resultado y puntaje (protagonista) */}
                   <div className="mq-result" aria-live="polite">
-                    <p className="mq-result-status">{result.record ? t('game.newRecord') : t('game.gameOver')}</p>
+                    <PixelText
+                      text={result.record ? t('game.newRecord') : t('game.gameOver')}
+                      className="mq-px"
+                      color={result.record ? PAL.y : PAL.roseLight}
+                      shadow={PAL.roseDeep}
+                      label={result.record ? t('game.newRecord') : t('game.gameOver')}
+                    />
                     <div className="mq-score-wrap">
                       {result.record && <SpriteIcon rows={SPARK} className="mq-spark mq-spark-l" />}
                       <PixelText
@@ -521,21 +579,7 @@ export default function NamiExe({ onClose }: NamiExeProps) {
 
         {/* Botonera de la consola: también son los controles táctiles */}
         <div className="mq-pad" inert={confirm !== null}>
-          <div className="mq-dpad" role="group" aria-label={t('game.padMove')}>
-            <button type="button" className="mq-dpad-btn mq-dpad-up" aria-label={t('game.padUp')} {...hold('up')}>
-              <span aria-hidden="true">▲</span>
-            </button>
-            <button type="button" className="mq-dpad-btn mq-dpad-left" aria-label={t('game.padLeft')} {...hold('left')}>
-              <span aria-hidden="true">◀</span>
-            </button>
-            <span aria-hidden="true" className="mq-dpad-mid" />
-            <button type="button" className="mq-dpad-btn mq-dpad-right" aria-label={t('game.padRight')} {...hold('right')}>
-              <span aria-hidden="true">▶</span>
-            </button>
-            <button type="button" className="mq-dpad-btn mq-dpad-down" aria-label={t('game.padDown')} {...hold('down')}>
-              <span aria-hidden="true">▼</span>
-            </button>
-          </div>
+          <MovePad ref={padRef} onMove={move} canMove={canPlay} onTap={tap} />
 
           {/* Botones de sistema: RESET reinicia la ronda, START empieza o pausa */}
           <div className="mq-sys">
@@ -577,11 +621,21 @@ export default function NamiExe({ onClose }: NamiExeProps) {
   )
 }
 
-const ACTIONS: { name: MessageKey; how: MessageKey; key?: 'A' | 'B'; color: string }[] = [
-  { name: 'game.actBook', how: 'game.actBookHow', key: 'A', color: '#ffd27a' },
-  { name: 'game.actGlitch', how: 'game.actGlitchHow', key: 'A', color: '#3fe0d0' },
-  { name: 'game.actYarn', how: 'game.actYarnHow', color: '#f2abbc' },
-  { name: 'game.actPurr', how: 'game.actPurrHow', key: 'B', color: '#ff8fab' },
+// Los mismos sprites que se ven en el juego, para reconocerlos sin leer
+const [B, C, H] = BOOK_COLORS[0]
+const ICONS: Record<'book' | 'star' | 'glitch' | 'plant' | 'yarn' | 'heart', { rows: string[]; colors?: Record<string, string> }> = {
+  book: { rows: outlined(BOOK), colors: { B, C, H } },
+  star: { rows: STAR },
+  glitch: { rows: GLITCH_ICON, colors: { c: '#3fe0d0', m: '#ff5fa2' } },
+  plant: { rows: PLANT_SAD.slice(2), colors: { b: '#8a7a52', B: '#a8955f', t: PAL.teal, T: PAL.tealDeep } },
+  yarn: { rows: outlined(YARN[0]), colors: { r: PAL.rose, R: PAL.roseDeep } },
+  heart: { rows: outlined(HEART), colors: { h: '#e2607a', H: '#ffc2cf' } },
+}
+const ACTIONS: { name: MessageKey; how: MessageKey; key?: 'A' | 'B'; color: string; icons: (keyof typeof ICONS)[] }[] = [
+  { name: 'game.actBook', how: 'game.actBookHow', key: 'A', color: '#ffd27a', icons: ['book', 'star'] },
+  { name: 'game.actGlitch', how: 'game.actGlitchHow', key: 'A', color: '#3fe0d0', icons: ['glitch', 'plant'] },
+  { name: 'game.actYarn', how: 'game.actYarnHow', color: '#f2abbc', icons: ['yarn', 'heart'] },
+  { name: 'game.actPurr', how: 'game.actPurrHow', key: 'B', color: '#ff8fab', icons: ['heart'] },
 ]
 
 /** Guía de acciones: nombre de la incidencia + cómo se resuelve (inicio y pausa) */
@@ -591,6 +645,11 @@ function Actions() {
     <ul className="mq-actions" aria-label={t('game.actionsLabel')}>
       {ACTIONS.map((a) => (
         <li key={a.name} className="mq-card mq-action" style={{ '--accent': a.color } as CSSProperties}>
+          <span className="mq-action-icons" aria-hidden="true">
+            {a.icons.map((icon) => (
+              <SpriteIcon key={icon} rows={ICONS[icon].rows} colors={ICONS[icon].colors} name={icon} />
+            ))}
+          </span>
           <span className="mq-action-name">{t(a.name)}</span>
           <span className="mq-action-how">
             {t(a.how)} {a.key && <kbd>{a.key}</kbd>}
@@ -659,7 +718,7 @@ function ConfirmBox({ title, text, cancelLabel, confirmLabel, onCancel, onConfir
     <div className="mq-confirm">
       <div className="mq-confirm-card" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`}>
         <p id={`${id}-title`} className="mq-confirm-title">
-          {title}
+          <PixelText text={title} className="mq-px" color={PAL.roseLight} shadow={PAL.roseDeep} label={title} />
         </p>
         <p id={`${id}-text`} className="mq-confirm-text">
           {text}
@@ -691,16 +750,16 @@ function PixelText({ text, color, shadow, className, label }: { text: string; co
   const src = useMemo(() => {
     const c = document.createElement('canvas')
     c.width = textWidth(text, 'big') + 1
-    c.height = 8
-    drawText(c.getContext('2d')!, text, 0, 0, { color, shadow })
+    c.height = 8 + accentRows(text)
+    drawText(c.getContext('2d')!, text, 0, accentRows(text), { color, shadow })
     return c.toDataURL()
   }, [text, color, shadow])
-  return <img src={src} alt={label} className={className} />
+  return <img src={src} alt={label} className={className} style={{ '--rows': 8 + accentRows(text) } as CSSProperties} />
 }
 
 /** Sprite del juego como imagen pixelada (decorativa) */
-function SpriteIcon({ rows, className }: { rows: string[]; className?: string }) {
-  const src = useMemo(() => spriteCanvas(rows).toDataURL(), [rows])
+function SpriteIcon({ rows, colors, name = '', className }: { rows: string[]; colors?: Record<string, string>; name?: string; className?: string }) {
+  const src = useMemo(() => spriteCanvas(rows, colors, name && `icon-${name}`).toDataURL(), [rows, colors, name])
   return <img src={src} alt="" aria-hidden="true" className={className} />
 }
 

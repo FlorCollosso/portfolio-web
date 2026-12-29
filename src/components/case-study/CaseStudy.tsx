@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
+import { FiBox, FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
 import { track } from '../../analytics/track'
 import { useI18n } from '../../i18n/useI18n'
 import type { CaseSection, CaseStudyData } from '../../types/caseStudy'
 import type { Project } from '../../types/portfolio'
+import { asset } from '../../utils/asset'
 import { ButtonLink } from '../ui/ButtonLink'
 import { Handnote } from '../ui/Handnote'
 import { ProjectCover } from '../ui/ProjectCover'
 import { Reveal } from '../ui/Reveal'
+import { TitleText } from '../ui/TitleText'
 import { CaseBlock } from './CaseBlocks'
 import { CaseLightbox, type LightboxState } from './CaseLightbox'
 import { CaseMedia } from './CaseMedia'
@@ -183,6 +185,28 @@ function CaseHero({ study, project, media, titleId }: { study: CaseStudyData; pr
             {project.title}
           </h2>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug font-light text-ink-soft text-pretty sm:text-2xl">{study.subtitle[lang]}</p>
+          {study.heroLive && project.links.live && (
+            <ButtonLink
+              href={project.links.live}
+              external
+              className="mt-6"
+              onClick={() => track('project_external_click', { project_id: project.id, link_type: 'live' })}
+              icon={<FiExternalLink aria-hidden="true" />}
+            >
+              {t('modal.live')}
+            </ButtonLink>
+          )}
+          {project.links.model && (
+            <ButtonLink
+              href={asset(project.links.model)}
+              external
+              className="mt-6"
+              onClick={() => track('project_external_click', { project_id: project.id, link_type: 'model' })}
+              icon={<FiBox aria-hidden="true" />}
+            >
+              {t('case.model')}
+            </ButtonLink>
+          )}
         </div>
         {showMeta && (
           <ul className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
@@ -239,7 +263,7 @@ function CaseSectionView({ section, index, media, project, compact }: { section:
             {section.eyebrow[lang]}
           </p>
           <h2 id={headingId} className={`mt-3 font-serif leading-[1.02] font-normal tracking-[-0.02em] text-balance ${compact ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-4xl sm:text-5xl lg:text-6xl'}`}>
-            {section.titleA[lang]} <em className="text-rose-deep">{section.titleB[lang]}</em>
+            <TitleText text={section.title[lang]} />
           </h2>
         </div>
         {(section.intro || section.note) && (
@@ -267,11 +291,11 @@ function CaseSectionView({ section, index, media, project, compact }: { section:
 
 function CaseClosing({ study, project }: { study: CaseStudyData; project: Project }) {
   const { t, lang } = useI18n()
-  const { live, code, prototype, caseStudy } = project.links
+  const { live, code, prototype, caseStudy, model } = project.links
   // En los casos compactos, la presentación original publicada también cierra el caso
   const original = study.compact && !prototype ? caseStudy : undefined
-  if (!live && !code && !prototype && !original) return null
-  const trackLink = (link_type: 'live' | 'code' | 'prototype' | 'case_study') => () =>
+  if (!live && !code && !prototype && !original && !model) return null
+  const trackLink = (link_type: 'live' | 'code' | 'prototype' | 'case_study' | 'model') => () =>
     track('project_external_click', { project_id: project.id, link_type })
 
   return (
@@ -279,7 +303,7 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h2 className="font-serif text-4xl leading-none font-normal tracking-[-0.02em] sm:text-5xl">
-            {study.closing.titleA[lang]} <em className="text-rose-deep">{study.closing.titleB[lang]}</em>
+            <TitleText text={study.closing.title[lang]} />
           </h2>
           <p className="mt-3 text-muted">{study.closing.text[lang]}</p>
           {study.closing.note && (
@@ -297,6 +321,11 @@ function CaseClosing({ study, project }: { study: CaseStudyData; project: Projec
           {code && (
             <ButtonLink href={code} external onClick={trackLink('code')} variant="secondary" icon={<FiCode aria-hidden="true" />}>
               {t('modal.code')}
+            </ButtonLink>
+          )}
+          {model && (
+            <ButtonLink href={asset(model)} external onClick={trackLink('model')} icon={<FiBox aria-hidden="true" />}>
+              {t('case.model')}
             </ButtonLink>
           )}
           {original && (

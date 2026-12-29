@@ -2,6 +2,7 @@ import { useI18n } from '../../i18n/useI18n'
 import type { TimelineItem } from '../../types/portfolio'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
+import { TitleText } from '../ui/TitleText'
 import { Tag } from '../ui/Tag'
 
 // Trayectoria como índice de libro: período, puntos guía y título.
@@ -54,7 +55,7 @@ function Ledger({ title, items, detailed = false }: { title: string; items: Time
 export function Experience({ experience, education }: { experience: TimelineItem[]; education: TimelineItem[] }) {
   const { t } = useI18n()
   return (
-    <Section id="trayectoria" number="04" eyebrow={t('experience.eyebrow')} title={<>{t('experience.titleA')} <em>{t('experience.titleB')}</em></>} className="bg-card/60">
+    <Section id="trayectoria" number="04" eyebrow={t('experience.eyebrow')} title={<TitleText text={t('experience.title')} />} className="bg-card/60">
       <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <Ledger title={t('experience.work')} items={experience} detailed />
         <Ledger title={t('experience.education')} items={education} />

@@ -14,7 +14,7 @@ const media: CaseMediaItem[] = [
       ratio: '1594 / 1150',
       alt: l(
         'Render del stand visto de frente: tres paredes gráficas en azul, la tabla periódica al fondo, las franjas de color de las carreras a la derecha y el isotipo de la Facultad de Ciencias Químicas sobre el friso',
-        'Render of the stand seen from the front: three blue graphic walls, the periodic table at the back, the coloured degree strips on the right and the Faculty of Chemical Sciences symbol on the top band',
+        'Render of the stand seen from the front: three blue graphic walls, the periodic table at the back, the colored degree strips on the right and the Faculty of Chemical Sciences symbol on the top band',
       ),
       title: l('Vista frontal', 'Front view'),
     },
@@ -26,7 +26,7 @@ const media: CaseMediaItem[] = [
       ratio: '2580 / 1410',
       alt: l(
         'Arte de la pared central: panel de Marie Curie, tabla periódica interactiva por colores, instrucciones, cartel de Información y la frase “Empieza con curiosidad, lo demás es química”',
-        'Back wall artwork: Marie Curie panel, colour-coded interactive periodic table, instructions, an Information sign and the line “Empieza con curiosidad, lo demás es química” (it starts with curiosity, the rest is chemistry)',
+        'Back wall artwork: Marie Curie panel, color-coded interactive periodic table, instructions, an Information sign and the line “Empieza con curiosidad, lo demás es química” (it starts with curiosity, the rest is chemistry)',
       ),
       title: l('Pared central', 'Back wall'),
     },
@@ -76,7 +76,7 @@ const media: CaseMediaItem[] = [
       ratio: '1594 / 1112',
       alt: l(
         'Render del stand visto desde la izquierda: las cuatro franjas de color de las carreras y el panel de Mendeléyev, con el friso y el isotipo adelante',
-        'Render of the stand seen from the left: the four coloured degree strips and the Mendeleev panel, with the top band and the symbol in front',
+        'Render of the stand seen from the left: the four colored degree strips and the Mendeleev panel, with the top band and the symbol in front',
       ),
       title: l('Perspectiva izquierda', 'Left perspective'),
     },
@@ -112,8 +112,7 @@ export const standUncCaseStudy: CaseStudyData = {
       id: 'concepto',
       nav: l('Concepto', 'Concept'),
       eyebrow: l('Concepto', 'Concept'),
-      titleA: l('Empieza', 'It starts'),
-      titleB: l('con curiosidad', 'with curiosity'),
+      title: l('La *frase* que ordena el stand', 'The *line* behind the stand'),
       intro: l(
         'La propuesta es para un stand de 4 × 3 m en la Muestra de Carreras de la UNC, donde la gente pasa rápido y muchas instituciones compiten por su atención. La frase “Empieza con curiosidad, lo demás es química” ordena todo: una tabla periódica para jugar al fondo y la información a los costados.',
         'The proposal is for a 4 × 3 m stand at the UNC degree fair, where people walk by quickly and many institutions compete for attention. The line “It starts with curiosity, the rest is chemistry” sets the order: a periodic table to play with at the back, and the information on the sides.',
@@ -124,8 +123,7 @@ export const standUncCaseStudy: CaseStudyData = {
       id: 'diseno',
       nav: l('Diseño', 'Design'),
       eyebrow: l('Diseño y aplicación', 'Design and application'),
-      titleA: l('Dos paredes', 'Two walls'),
-      titleB: l('para informarse', 'to find out more'),
+      title: l('Información en las *paredes laterales*', 'Information on the *side walls*'),
       tone: 'wall',
       blocks: [
         {
@@ -143,10 +141,10 @@ export const standUncCaseStudy: CaseStudyData = {
           media: 'pared-carreras',
           reverse: true,
           label: l('Pared derecha', 'Right wall'),
-          title: l('Un color por carrera', 'One colour per degree'),
+          title: l('Un color por carrera', 'One color per degree'),
           text: l(
             'Cuatro franjas verticales separan Química, Bioquímica, Biotecnología y Farmacia. Los recuadros grises marcan el lugar de los folletos de cada una.',
-            'Four vertical strips separate Chemistry, Biochemistry, Biotechnology and Pharmacy. The grey boxes mark where each degree’s leaflets go.',
+            'Four vertical strips separate Chemistry, Biochemistry, Biotechnology and Pharmacy. The gray boxes mark where each degree’s leaflets go.',
           ),
         },
       ],
@@ -154,12 +152,11 @@ export const standUncCaseStudy: CaseStudyData = {
     {
       id: 'juego',
       nav: l('El juego', 'The game'),
-      eyebrow: l('Tabla periódica interactiva', 'Interactive periodic table'),
-      titleA: l('Un juego', 'A game'),
-      titleB: l('hecho de cubos', 'made of cubes'),
+      eyebrow: l('Tabla periódica', 'Periodic table'),
+      title: l('Cómo se juega *con los cubos*', 'How the *cube game* works'),
       intro: l(
         'En la pared del fondo, cada elemento sería un cubo de 10 cm con un color según el tipo de elemento. En sus caras lleva el nombre, el símbolo, el número y la masa atómica, datos curiosos y un científico relacionado.',
-        'On the back wall, each element would be a 10 cm cube coloured by type of element. Its faces carry the name, symbol, atomic number and mass, fun facts and a related scientist.',
+        'On the back wall, each element would be a 10 cm cube colored by type of element. Its faces carry the name, symbol, atomic number and mass, fun facts and a related scientist.',
       ),
       blocks: [
         {
@@ -201,11 +198,10 @@ export const standUncCaseStudy: CaseStudyData = {
       id: 'resultado',
       nav: l('Resultado', 'Result'),
       eyebrow: l('Resultado', 'Result'),
-      titleA: l('Las tres paredes,', 'Three walls,'),
-      titleB: l('en el espacio', 'in space'),
+      title: l('*Vistas laterales* del stand', '*Side views* of the stand'),
       intro: l(
         'El azul institucional une las paredes y el friso, y el isotipo asoma por encima para verse de lejos. En el piso, un color marca la zona de cada pared.',
-        'The institutional blue ties the walls and the top band together, and the symbol rises above it to be seen from afar. On the floor, a colour marks the area of each wall.',
+        'The institutional blue ties the walls and the top band together, and the symbol rises above it to be seen from afar. On the floor, a color marks the area of each wall.',
       ),
       blocks: [
         {
@@ -218,5 +214,5 @@ export const standUncCaseStudy: CaseStudyData = {
       ],
     },
   ],
-  closing: { titleA: l('Stand UNC', 'Stand UNC'), titleB: l('', ''), text: l('', '') },
+  closing: { title: l('Stand UNC', 'Stand UNC'), text: l('', '') },
 }

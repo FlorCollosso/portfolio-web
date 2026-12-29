@@ -7,7 +7,7 @@ interface SectionProps {
   /** Número de capítulo, p. ej. "01" */
   number: string
   eyebrow: string
-  /** Puede incluir <em> para la palabra en cursiva */
+  /** Texto o <TitleText>, que admite una palabra en cursiva */
   title: ReactNode
   intro?: string
   /** Nota manuscrita al margen del título */

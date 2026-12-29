@@ -108,8 +108,7 @@ export const ochaCaseStudy: CaseStudyData = {
       id: 'piezas',
       nav: l('Piezas', 'Pieces'),
       eyebrow: l('El diseño', 'The design'),
-      titleA: l('Un destino,', 'One destination,'),
-      titleB: l('un blend', 'one blend'),
+      title: l('Una tarjeta *por destino*', 'One card *per destination*'),
       intro: l(
         'India con té negro, Japón con té verde y Londres con frutos rojos. Cada tarjeta tiene un frente con el monumento y un reverso con la textura del té.',
         'India with black tea, Japan with green tea and London with red berries. Each card has a front with the landmark and a back with the tea texture.',
@@ -139,25 +138,24 @@ export const ochaCaseStudy: CaseStudyData = {
       id: 'decisiones',
       nav: l('Decisiones', 'Decisions'),
       eyebrow: l('Decisiones de diseño', 'Design decisions'),
-      titleA: l('Lo que cambia', 'What changes'),
-      titleB: l('y lo que no', 'and what stays'),
+      title: l('La *composición* de las tarjetas', 'How the cards are *composed*'),
       tone: 'wall',
       blocks: [
         {
           type: 'needs',
           items: [
             {
-              title: l('La silueta es una ventana', 'The silhouette is a window'),
+              title: l('Silueta recortada', 'Cut-out silhouette'),
               text: l(
-                'El monumento no se dibuja: se recorta y deja ver el té. Así cada tarjeta dice el destino y el blend en la misma forma.',
-                'The landmark isn’t drawn: it’s cut out and shows the tea through it. Each card names the destination and the blend in a single shape.',
+                'Recorté la forma del monumento para que se viera el té. Así cada tarjeta muestra el destino y el blend en una sola figura.',
+                'I cut out the shape of the landmark so the tea shows through. Each card shows the destination and the blend in a single shape.',
               ),
             },
             {
-              title: l('El reverso es el producto', 'The back is the product'),
+              title: l('Textura de té en el reverso', 'Tea texture on the back'),
               text: l(
                 'La textura cubre toda la pieza y el logo circular queda en una esquina. Las tres se distinguen por color sin cambiar la composición.',
-                'The texture covers the whole piece and the round logo sits in a corner. The three tell themselves apart by colour without changing the layout.',
+                'The texture covers the whole piece and the round logo sits in a corner. The three tell themselves apart by color without changing the layout.',
               ),
             },
             {
@@ -175,8 +173,7 @@ export const ochaCaseStudy: CaseStudyData = {
       id: 'aplicacion',
       nav: l('Aplicación', 'In use'),
       eyebrow: l('Resultado', 'Result'),
-      titleA: l('Las tres piezas', 'The three pieces'),
-      titleB: l('juntas', 'together'),
+      title: l('Los *tres juegos* de piezas', 'The *three* sets'),
       intro: l(
         'Frente, invitación y reverso de cada destino, presentados con los ingredientes de su blend.',
         'Front, invitation and back for each destination, shown with the ingredients of its blend.',
@@ -194,8 +191,7 @@ export const ochaCaseStudy: CaseStudyData = {
     },
   ],
   closing: {
-    titleA: l('O’Cha,', 'O’Cha,'),
-    titleB: l('casa de té', 'tea house'),
+    title: l('O’Cha, *casa de té*', 'O’Cha, *tea house*'),
     text: l('La presentación original muestra cada pieza por separado.', 'The original presentation shows each piece on its own.'),
   },
 }

@@ -3,6 +3,7 @@ import type { SkillGroup } from '../../types/portfolio'
 import { Handnote } from '../ui/Handnote'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
+import { TitleText } from '../ui/TitleText'
 
 const drawerTones = ['bg-teal-soft', 'bg-rose-soft', 'bg-[#f3e4c4] dark:bg-[#3a3022]', 'bg-wall']
 
@@ -15,7 +16,7 @@ export function Skills({ skills, languages }: { skills: SkillGroup[]; languages:
       id="herramientas"
       number="03"
       eyebrow={t('skills.eyebrow')}
-      title={<>{t('skills.titleA')} <em>{t('skills.titleB')}</em></>}
+      title={<TitleText text={t('skills.title')} />}
       intro={t('skills.intro')}
     >
       {/* Anotación al margen, justo encima de las cards: la flecha nace al final de la frase y baja hasta ellas.

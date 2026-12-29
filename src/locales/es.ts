@@ -81,8 +81,7 @@ export const es = {
 
   // Sobre mí
   'about.eyebrow': 'Sobre mí',
-  'about.titleA': 'Del diseño gráfico',
-  'about.titleB': 'al código',
+  'about.title': 'Diseñadora gráfica que *programa*',
   'about.photoNote': 'sí, el saco celeste combina con la paleta',
   'about.card': 'Ficha N.º 001 · Collosso, F.',
   'about.base': 'Base',
@@ -93,10 +92,9 @@ export const es = {
 
   // Proyectos
   'projects.eyebrow': 'La colección',
-  'projects.titleA': 'Diseño que se puede usar,',
-  'projects.titleB': 'código que se puede ver',
+  'projects.title': 'Proyectos de *diseño y desarrollo*',
   'projects.intro':
-    'Primero, los proyectos donde se ve el puente entre diseño y desarrollo. Después, el archivo de identidad y diseño gráfico.',
+    'Primero, tres proyectos de UX/UI y desarrollo web. Después, el archivo con trabajos de identidad, editoriales, espaciales y web.',
   'projects.openAria': 'Abrir {title}',
   'projects.stampA': 'abrir',
   'projects.stampB': 'el caso',
@@ -104,9 +102,8 @@ export const es = {
   'projects.myRole': 'Mi rol — ',
   'projects.seeProcess': 'Ver el proceso',
   'projects.live': 'Sitio en vivo',
-  'archive.titleA': 'El',
-  'archive.titleB': 'archivo',
-  'archive.note': 'identidad, editorial y piezas gráficas',
+  'archive.title': 'El *archivo*',
+  'archive.note': 'identidad, editorial, espacios y web',
   'archive.filter': 'Filtrar el archivo',
   'archive.all': 'Todo',
   'card.details': 'Ver detalle',
@@ -115,7 +112,7 @@ export const es = {
   // Modal de proyecto
   'modal.close': 'Cerrar',
   'modal.role': 'Mi rol',
-  'modal.challenge': 'El desafío',
+  'modal.challenge': 'El problema',
   'modal.process': 'Proceso',
   'modal.highlights': 'Detalles que cuidé',
   'modal.tools': 'Herramientas',
@@ -137,6 +134,7 @@ export const es = {
   'case.counter': '{n} de {total}',
   'case.newTab': '(se abre en una pestaña nueva)',
   'case.prototype': 'Explorar prototipo',
+  'case.model': 'Ver en 3D',
   'case.presentation': 'Ver presentación original',
   'case.original': 'Ver diagrama original',
   'case.steps': 'Pasos del recorrido',
@@ -150,24 +148,21 @@ export const es = {
 
   // Herramientas
   'skills.eyebrow': 'Herramientas',
-  'skills.titleA': 'La caja de',
-  'skills.titleB': 'herramientas',
+  'skills.title': 'Con qué *trabajo*',
   'skills.intro': 'Lo que uso en proyectos reales, ordenado por disciplina. Sin porcentajes: prefiero mostrarlo en el trabajo.',
   'skills.note': 'lo que más uso: Figma + React',
   'skills.languages': 'Idiomas',
 
   // Trayectoria
   'experience.eyebrow': 'Trayectoria',
-  'experience.titleA': 'Dónde trabajé,',
-  'experience.titleB': 'dónde aprendí',
+  'experience.title': 'Trabajo y *estudios*',
   'experience.work': 'Experiencia',
   'experience.education': 'Formación',
   'experience.tech': 'Tecnologías',
 
   // Contacto
   'contact.eyebrow': 'Contacto',
-  'contact.titleA': '¿Tenés un proyecto o una búsqueda abierta?',
-  'contact.titleB': 'Hablemos.',
+  'contact.title': '¿Tenés un proyecto o una búsqueda abierta? *Hablemos.*',
   'contact.text': 'Escribime por mail o por LinkedIn, y si querés, llevate mi CV.',
   'contact.sign': 'con cariño, Flor',
   'contact.to': 'Para: vos',
@@ -197,8 +192,8 @@ export const es = {
   'game.soundOff': 'Silenciar sonido',
   'game.close': 'Cerrar el juego',
   'game.screen': 'Pantalla del juego',
-  'game.goal': 'Resolvé las incidencias antes de que el <b>caos</b> llegue al máximo.',
-  'game.goalPause': 'Resolvé las incidencias antes de que el <b>caos</b> llegue al máximo. Encadenalas rápido para sumar <b>combo</b>.',
+  'game.goal': 'Sos <b>Nami</b>, jefa de control de calidad. Acercate a cada problema y resolvelo: si la barra de <b>caos</b> se llena, termina la ronda.',
+  'game.goalPause': 'Lo que queda sin resolver sube el <b>caos</b>; con la barra llena termina la ronda. Encadená aciertos en menos de 3 segundos: el <b>combo</b> multiplica los puntos.',
   'game.play': 'Jugar',
   'game.best': 'Mejor puntaje {score}',
   'game.paused': 'Pausa',
@@ -247,7 +242,7 @@ export const es = {
   'game.keySpace': 'Espacio',
   'game.keyPause': 'Pausa',
   'game.keyRestart': 'Reiniciar',
-  'game.touchDpad': 'cruceta',
+  'game.touchDpad': 'joystick',
   'game.touchA': 'atender',
   'game.touchB': 'ronroneo',
   'game.touchStart': 'seguir',

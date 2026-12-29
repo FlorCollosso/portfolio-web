@@ -81,8 +81,7 @@ export const en: Record<MessageKey, string> = {
 
   // About
   'about.eyebrow': 'About me',
-  'about.titleA': 'From graphic design',
-  'about.titleB': 'to code',
+  'about.title': 'A graphic designer who *codes*',
   'about.photoNote': 'yes, the light blue blazer matches the palette',
   'about.card': 'Record No. 001 · Collosso, F.',
   'about.base': 'Based in',
@@ -93,10 +92,9 @@ export const en: Record<MessageKey, string> = {
 
   // Projects
   'projects.eyebrow': 'The collection',
-  'projects.titleA': 'Design you can use,',
-  'projects.titleB': 'code you can see',
+  'projects.title': '*Design and development* projects',
   'projects.intro':
-    'First, the projects where you can see the bridge between design and development. Then, the archive of branding and graphic design.',
+    'First, three UX/UI and web development projects. Then the archive, with branding, editorial, spatial and web work.',
   'projects.openAria': 'Open {title}',
   'projects.stampA': 'open',
   'projects.stampB': 'the case',
@@ -104,9 +102,8 @@ export const en: Record<MessageKey, string> = {
   'projects.myRole': 'My role — ',
   'projects.seeProcess': 'See the process',
   'projects.live': 'Live site',
-  'archive.titleA': 'The',
-  'archive.titleB': 'archive',
-  'archive.note': 'branding, editorial and print pieces',
+  'archive.title': 'The *archive*',
+  'archive.note': 'branding, editorial, spaces and web',
   'archive.filter': 'Filter the archive',
   'archive.all': 'All',
   'card.details': 'See details',
@@ -115,7 +112,7 @@ export const en: Record<MessageKey, string> = {
   // Project modal
   'modal.close': 'Close',
   'modal.role': 'My role',
-  'modal.challenge': 'The challenge',
+  'modal.challenge': 'The problem',
   'modal.process': 'Process',
   'modal.highlights': 'Details I took care of',
   'modal.tools': 'Tools',
@@ -137,6 +134,7 @@ export const en: Record<MessageKey, string> = {
   'case.counter': '{n} of {total}',
   'case.newTab': '(opens in a new tab)',
   'case.prototype': 'Explore prototype',
+  'case.model': 'View in 3D',
   'case.presentation': 'See original presentation',
   'case.original': 'View original diagram',
   'case.steps': 'Journey steps',
@@ -150,24 +148,21 @@ export const en: Record<MessageKey, string> = {
 
   // Tools
   'skills.eyebrow': 'Tools',
-  'skills.titleA': 'The',
-  'skills.titleB': 'toolbox',
+  'skills.title': 'What I *work with*',
   'skills.intro': 'What I use on real projects, grouped by discipline. No percentages: I’d rather show it in the work.',
   'skills.note': 'my go-to combo: Figma + React',
   'skills.languages': 'Languages',
 
   // Experience
   'experience.eyebrow': 'Experience',
-  'experience.titleA': 'Where I’ve worked,',
-  'experience.titleB': 'where I’ve learned',
+  'experience.title': 'Work and *studies*',
   'experience.work': 'Work',
   'experience.education': 'Education',
   'experience.tech': 'Technologies',
 
   // Contact
   'contact.eyebrow': 'Contact',
-  'contact.titleA': 'Got a project or an open role?',
-  'contact.titleB': 'Let’s talk.',
+  'contact.title': 'Got a project or an open role? *Let’s talk.*',
   'contact.text': 'Drop me an email or a message on LinkedIn, and feel free to grab my CV.',
   'contact.sign': 'warmly, Flor',
   'contact.to': 'To: you',
@@ -197,8 +192,8 @@ export const en: Record<MessageKey, string> = {
   'game.soundOff': 'Mute sound',
   'game.close': 'Close the game',
   'game.screen': 'Game screen',
-  'game.goal': 'Fix the incidents before the <b>chaos</b> maxes out.',
-  'game.goalPause': 'Fix the incidents before the <b>chaos</b> maxes out. Chain them quickly to build a <b>combo</b>.',
+  'game.goal': 'You are <b>Nami</b>, head of quality control. Walk up to each problem and fix it: when the <b>chaos</b> bar fills up, the round is over.',
+  'game.goalPause': 'Anything left unfixed raises the <b>chaos</b>; a full bar ends the round. Chain fixes less than 3 seconds apart: the <b>combo</b> multiplies your points.',
   'game.play': 'Play',
   'game.best': 'High score {score}',
   'game.paused': 'Paused',
@@ -247,7 +242,7 @@ export const en: Record<MessageKey, string> = {
   'game.keySpace': 'Space',
   'game.keyPause': 'Pause',
   'game.keyRestart': 'Restart',
-  'game.touchDpad': 'D-pad',
+  'game.touchDpad': 'joystick',
   'game.touchA': 'fix',
   'game.touchB': 'purr',
   'game.touchStart': 'resume',

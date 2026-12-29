@@ -36,7 +36,7 @@ const projects: Record<string, ProjectText> = {
     alt: 'Rodanteros cover: the Rodanterxs logo over a road through autumn woods with an RV, and a phone showing the app’s feed and map',
   },
   spark: {
-    summary: 'An app that helps creative people through creative blocks with short challenges, turning creativity into a daily habit.',
+    summary: 'An app with short daily challenges for creative people who don’t know where to start.',
     role: 'UX/UI design and prototyping',
     process: ['Research', 'Problem definition', 'Ideation', 'Prototyping', 'User testing'],
     tags: ['Figma', 'Prototyping', 'Usability testing'],
@@ -62,7 +62,7 @@ const projects: Record<string, ProjectText> = {
   fpfix: {
     summary: 'Logo for a phone repair service.',
     role: 'Identity design',
-    alt: 'FPfix logo on a dark background: a grey F, a violet-to-cyan gradient P and a phone holding a wrench',
+    alt: 'FPfix logo on a dark background: a gray F, a violet-to-cyan gradient P and a phone holding a wrench',
   },
   crafting: {
     summary: 'Brand, Instagram posts and packaging for a small business selling 3D-printed objects.',
@@ -81,6 +81,18 @@ const projects: Record<string, ProjectText> = {
     role: 'Interface design and frontend development',
     alt: 'Pokédex main screen: a grid of cards with sprites, types and stats on a midnight-blue background',
   },
+  'gotas-de-oasis': {
+    summary: 'Packaging coursework for a tea line: two flavors in boxes of 20 and 50 tea bags, sachets and tags.',
+    role: 'Graphic design',
+    tags: ['Packaging', 'Logo', '3D models'],
+    alt: 'Naranja de Invierno tea box with an illustrated orange and a green arch with a sachet sticking out',
+  },
+  raisse: {
+    summary: 'Packaging coursework for two natural soaps: die-cut labels and patterned tissue paper.',
+    role: 'Graphic design',
+    tags: ['Packaging', 'Labels', '3D models'],
+    alt: 'Two soaps wrapped in tissue paper: Lavanda with a flower-shaped label and Miel y Cera de Abejas with a hexagonal one',
+  },
 }
 
 const experience: Record<string, TimelineText> = {
@@ -88,7 +100,7 @@ const experience: Record<string, TimelineText> = {
     title: 'UX/UI Designer & Frontend Developer',
     period: 'Dec 2024 – present',
     bullets: [
-      'Designed and built the corporate website mrobras.com.ar, from the Figma prototype to the code.',
+      'Designed the corporate website mrobras.com.ar in Figma and coded it.',
       'Implemented 360° tours of builds and section-based navigation with React Router.',
       'Design graphic pieces and digital advertising and social media campaigns.',
     ],
@@ -127,10 +139,10 @@ export const portfolioDataEn: PortfolioData = {
     role: 'UX/UI Designer and Frontend Developer',
     headline: 'I design interfaces in Figma and ship them with React.',
     summary:
-      'I bring a graphic designer’s eye to frontend development: I research, prototype and build digital products that are clear, accessible and responsive.',
+      'I research, prototype and code web and mobile interfaces. My graphic design training shows in the type, color and composition.',
     about: [
       'I’m a UX/UI designer and frontend developer based in Córdoba, Argentina. I come from graphic design, and it shows in how I care for typography, color and visual hierarchy.',
-      'I trained in full stack web development at Argentina Programa and in UX/UI at Coderhouse. Today I design and build the MR Obras website end to end: from the Figma prototype to the React and TypeScript code.',
+      'I trained in full stack web development at Argentina Programa and in UX/UI at Coderhouse. Today I work on the MR Obras website: I prototype it in Figma and code it in React and TypeScript.',
       'I’m drawn to teams where design and development work together from day one, because that’s where I do my best work.',
     ],
     photo: { ...es.profile.photo, alt: 'Florencia Collosso smiling, wearing a light blue blazer' },

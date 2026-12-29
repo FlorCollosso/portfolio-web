@@ -14,3 +14,5 @@ export function useMediaQuery(query: string) {
 
 export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)')
 export const useFinePointer = () => useMediaQuery('(hover: hover) and (pointer: fine)')
+/** Celulares y tablets sin mouse: no existe el hover */
+export const useTouchOnly = () => useMediaQuery('(hover: none) and (pointer: coarse)')

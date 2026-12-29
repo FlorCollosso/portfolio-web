@@ -199,11 +199,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
       id: 'proyecto',
       nav: l('Proyecto', 'Project'),
       eyebrow: l('El proyecto', 'The project'),
-      titleA: l('Construir también', 'Building is also'),
-      titleB: l('es comunicar', 'communicating'),
+      title: l('Necesidades del *cliente*', 'What the *client* needed'),
       intro: l(
-        'MR Obras necesitaba mostrar sus sistemas constructivos, sus obras y sus servicios de forma clara y visual. Desarrollé su identidad gráfica y la llevé a un sitio pensado para explorar, entender y consultar.',
-        'MR Obras needed a clear, visual way to present its building systems, past projects and services. I designed its visual identity and carried it into a website built for exploring, understanding and getting in touch.',
+        'La empresa tenía que mostrar sus sistemas constructivos, sus obras y sus servicios, y recibir consultas. Diseñé la identidad gráfica y después el sitio, que también programé.',
+        'The company had to present its building systems, past projects and services, and receive inquiries. I designed the visual identity and then the website, which I also coded.',
       ),
       tone: 'paper',
       blocks: [
@@ -215,7 +214,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
             { label: l('Rol', 'Role'), value: l('Identidad visual, Diseño UX/UI, Desarrollo frontend, Comunicación digital', 'Visual identity, UX/UI design, Frontend development, Digital communication') },
             { label: l('Tipo', 'Type'), value: l('Branding y sitio web corporativo', 'Branding and corporate website') },
           ],
-          note: l('del logo al código', 'from logo to code'),
+          note: l('diseño y código, por la misma persona', 'design and code by the same person'),
         },
       ],
     },
@@ -224,11 +223,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
       id: 'identidad',
       nav: l('Identidad', 'Identity'),
       eyebrow: l('Identidad visual', 'Visual identity'),
-      titleA: l('Una marca con', 'A brand with'),
-      titleB: l('la estructura a la vista', 'its frame on show'),
+      title: l('Sistema *gráfico*', '*Graphic* system'),
       intro: l(
-        'Técnica pero cercana: formas firmes, un turquesa que se reconoce de lejos y una sola familia tipográfica que funciona igual en la web y en redes.',
-        'Technical but approachable: solid shapes, a turquoise you can spot from a distance and a single typeface that works the same on the website and on social.',
+        'Usé formas firmes, un turquesa que se reconoce de lejos y una sola familia tipográfica, la misma en la web y en redes.',
+        'I used solid shapes, a turquoise you can spot from a distance and a single typeface, the same on the website and on social.',
       ),
       tone: 'rose',
       blocks: [
@@ -247,7 +245,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
         {
           type: 'palette',
           label: l('Paleta cromática', 'Color palette'),
-          title: l('El turquesa marca lo importante', 'Turquoise marks what matters'),
+          title: l('Dónde se usa el turquesa', 'Where turquoise is used'),
           text: l(
             'Los fondos azul noche y petróleo dan la base técnica. El turquesa se reserva para botones, palabras clave de los títulos y lo que está activo en cada interacción; el agua clara abre las secciones de lectura.',
             'Night blue and petrol backgrounds set a technical base. Turquoise is kept for buttons, key words in headlines and whatever is active in an interaction; mist opens up the reading sections.',
@@ -263,12 +261,11 @@ export const mrObrasCaseStudy: CaseStudyData = {
         {
           type: 'typeface',
           label: l('Tipografía', 'Typography'),
-          title: l('Una familia, todos los niveles', 'One family, every level'),
+          title: l('Montserrat en cuatro pesos', 'Montserrat in four weights'),
           text: l(
-            'Una sola familia cubre toda la marca, del título de sección a la etiqueta de un botón. La jerarquía sale del peso y el tamaño: Black para títulos, SemiBold y Bold para subtítulos y tarjetas, Regular para leer.',
-            'A single family covers the whole brand, from section headlines to button labels. Hierarchy comes from weight and size: Black for headlines, SemiBold and Bold for subheads and cards, Regular for reading.',
+            'La jerarquía sale del peso y el tamaño: Black para títulos, SemiBold y Bold para subtítulos y tarjetas, Regular para los textos.',
+            'Hierarchy comes from weight and size: Black for headlines, SemiBold and Bold for subheads and cards, Regular for body text.',
           ),
-          note: l('una familia, muchos pesos', 'one family, many weights'),
           family: 'Montserrat',
           meta: l('Sans serif geométrica · Google Fonts · 400–900', 'Geometric sans serif · Google Fonts · 400–900'),
           weights: [
@@ -290,10 +287,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
           media: 'applications',
           layout: 'wide',
           label: l('Aplicaciones', 'Applications'),
-          title: l('La marca fuera de la pantalla', 'The brand off screen'),
+          title: l('Folletos y piezas promocionales', 'Flyers and promotional pieces'),
           text: l(
-            'El mismo sistema sale de la pantalla: los folletos y las piezas promocionales repiten el azul noche, el turquesa en las palabras clave, las fotos recortadas en curva y el código QR que lleva al sitio.',
-            'The same system leaves the screen: the flyers and promotional pieces repeat the night blue, turquoise on key words, photos cropped in curves and a QR code that leads to the website.',
+            'Repiten el azul noche, el turquesa en las palabras clave y las fotos recortadas en curva. Un código QR lleva al sitio.',
+            'They repeat the night blue, turquoise on key words and photos cropped in curves. A QR code leads to the website.',
           ),
         },
       ],
@@ -303,8 +300,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
       id: 'ux-ui',
       nav: l('UX/UI', 'UX/UI'),
       eyebrow: l('Diseño UX/UI', 'UX/UI design'),
-      titleA: l('Hacer comprensible', 'Making construction'),
-      titleB: l('la construcción', 'easy to grasp'),
+      title: l('*Estructura* del sitio', 'Site *structure*'),
       intro: l(
         'Quien entra al sitio casi siempre está evaluando si construir y con qué sistema. La estructura responde en orden: qué hace MR Obras, qué construyó, qué opciones hay y cómo consultar.',
         'Most visitors are still deciding whether to build, and how. The site answers in that order: what MR Obras does, what it has built, which options exist and how to get in touch.',
@@ -316,7 +312,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
           media: 'home-desktop',
           companion: 'home-mobile',
           label: l('A · Arquitectura y navegación', 'A · Structure & navigation'),
-          title: l('Seis secciones, un recorrido', 'Six sections, one path'),
+          title: l('La home y la navegación principal', 'Homepage and main navigation'),
           text: l(
             'La home recorre servicios, obras, tipologías y contacto, en ese orden. Las obras y el sistema constructivo tienen páginas propias, y el pedido de presupuesto y WhatsApp quedan siempre a un toque.',
             'The homepage moves through services, projects, home models and contact, in that order. Projects and the building system get their own pages, and both the quote request and WhatsApp are always one tap away.',
@@ -336,10 +332,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
           companion: 'models-mobile',
           flip: true,
           label: l('B · Tipologías', 'B · Home models'),
-          title: l('Tipologías a la vista', 'The models on display'),
+          title: l('La misma ficha para los dos modelos', 'The same card for both models'),
           text: l(
-            'Las dos tipologías se comparan con la misma ficha: foto, metros cuadrados, lo que incluye y dos acciones claras, consultar o recorrerla en 360°. En el celular la ficha conserva el orden y los metros quedan sobre la foto.',
-            'Both home models share the same card, so they are easy to compare: photo, square meters, what is included and two clear actions, ask about it or explore it in 360°. On phones the card keeps the same order, with the square meters on the photo.',
+            'Cada ficha muestra foto, metros cuadrados, lo que incluye y dos acciones: consultar o recorrerla en 360°. Como siguen el mismo orden, se pueden comparar. En el celular, los metros quedan sobre la foto.',
+            'Each card shows a photo, the square meters, what is included and two actions: ask about it or explore it in 360°. They follow the same order, so they can be compared. On phones, the square meters sit on the photo.',
           ),
         },
         {
@@ -366,13 +362,13 @@ export const mrObrasCaseStudy: CaseStudyData = {
           label: l('D · Capas de steel framing', 'D · Steel framing layers'),
           title: l('Las ocho capas de un muro de steel framing', 'Eight layers of a steel framing wall'),
           text: l(
-            'Para explicar cómo se construye un muro de steel framing, diseñé una visualización interactiva de sus ocho capas.',
-            'To explain how a steel framing wall is built, I designed an interactive view of its eight layers. Each one can be explored on its own to learn its name and purpose, turning technical information into something more visual and easier to understand.',
+            'Para explicar cómo se construye el muro, diseñé una visualización interactiva. Cada capa se puede ver por separado, con su nombre y su función.',
+            'To explain how the wall is built, I designed an interactive view. Each layer can be seen on its own, with its name and purpose.',
           ),
           decisions: [
             {
               title: l('Visualización por capas', 'Layered view'),
-              text: l('Permite comprender los componentes del muro y su disposición.', 'Shows what the wall is made of and how the parts are arranged.'),
+              text: l('Muestra qué lleva el muro y cómo se ordenan las partes.', 'Shows what the wall is made of and how the parts are arranged.'),
             },
             {
               title: l('Interacción contextual', 'Contextual interaction'),
@@ -380,7 +376,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
             },
             {
               title: l('Diseño responsive', 'Responsive design'),
-              text: l('La experiencia se adapta a distintos dispositivos.', 'The experience adapts to different devices.'),
+              text: l('El visualizador también funciona en el celular.', 'The viewer works on phones too.'),
             },
           ],
           links: [
@@ -394,10 +390,10 @@ export const mrObrasCaseStudy: CaseStudyData = {
           companion: 'contact-mobile',
           flip: true,
           label: l('E · Consulta guiada y responsive', 'E · Guided inquiry & responsive'),
-          title: l('Consultas que llegan ordenadas', 'Inquiries that arrive sorted'),
+          title: l('El formulario de consulta', 'The inquiry form'),
           text: l(
-            'En lugar de un mensaje en blanco, el formulario pide el tipo de obra y la etapa del proyecto con botones de un toque. Al enviarlo arma un mensaje de WhatsApp con todos los datos, así la primera respuesta ya puede ser concreta. En el celular todo se apila en una columna, con botones cómodos para el pulgar.',
-            'Instead of a blank message box, the form asks for the type of work and the project stage with one-tap buttons. On submit it builds a WhatsApp message with every detail, so the first reply can already be specific. On phones everything stacks into one column, with thumb-friendly buttons.',
+            'El tipo de obra y la etapa del proyecto se eligen con botones. Al enviarlo, arma un mensaje de WhatsApp con todos los datos, así la primera respuesta ya puede ser concreta. En el celular, todo queda en una columna.',
+            'People pick the type of work and the project stage with buttons. On submit, it builds a WhatsApp message with every detail, so the first reply can already be specific. On phones, everything stacks into one column.',
           ),
           points: [
             l('Tipo de obra: vivienda, ampliación, reforma o consulta general', 'Type of work: new home, extension, renovation or general question'),
@@ -410,12 +406,11 @@ export const mrObrasCaseStudy: CaseStudyData = {
     {
       id: 'comunicacion',
       nav: l('Comunicación', 'Communication'),
-      eyebrow: l('Experiencias digitales y comunicación', 'Digital & communication'),
-      titleA: l('Cursos, redes', 'Courses, social'),
-      titleB: l('y campañas', 'and campaigns'),
+      eyebrow: l('Comunicación digital', 'Digital communication'),
+      title: l('Cursos y *redes sociales*', 'Courses and *social media*'),
       intro: l(
-        'Dos frentes más chicos que completan el trabajo: la sección de capacitaciones del sitio y las piezas para redes.',
-        'Two smaller fronts that round out the work: the training section of the website and the social media pieces.',
+        'También diseñé la sección de capacitaciones del sitio y las piezas para redes.',
+        'I also designed the training section of the website and the social media pieces.',
       ),
       tone: 'wall',
       blocks: [
@@ -424,7 +419,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
           media: 'courses-desktop',
           compact: true,
           label: l('A · Sección de cursos', 'A · Courses section'),
-          title: l('Que las fotos cuenten el curso', 'Let the photos tell it'),
+          title: l('Fotos de las clases en obra', 'Photos from the on-site classes'),
           text: l(
             'MR Obras dicta cursos de construcción en seco para municipios e instituciones de Córdoba. La sección es simple a propósito: una foto grande del curso en obra, una galería que se amplía y los contenidos como etiquetas cortas.',
             'MR Obras runs dry construction courses for municipalities and institutions across Córdoba. The section is deliberately simple: one large photo of a hands-on class, a gallery that opens full size and the course topics as short tags.',
@@ -435,8 +430,8 @@ export const mrObrasCaseStudy: CaseStudyData = {
           label: l('B · Diseño gráfico y marketing', 'B · Graphic design & marketing'),
           title: l('Posts, carruseles e historias', 'Posts, carousels and stories'),
           text: l(
-            'Cambian la foto y el formato, pero se repite el sistema: Montserrat con mucho peso, la palabra clave en turquesa y etiquetas blancas redondeadas para los datos.',
-            'The photo and format change, but the system holds: heavy Montserrat, the key word in turquoise and rounded white labels for the details.',
+            'Todas las piezas llevan Montserrat con mucho peso, la palabra clave en turquesa y etiquetas blancas redondeadas para los datos.',
+            'Every piece uses heavy Montserrat, the key word in turquoise and rounded white labels for the details.',
           ),
           items: ['post-why-dry', 'post-hybrid', 'story-model-42', 'post-trend', 'post-training'],
         },
@@ -446,27 +441,26 @@ export const mrObrasCaseStudy: CaseStudyData = {
     {
       id: 'resultado',
       nav: l('Resultado', 'Outcome'),
-      eyebrow: l('Resultado y aprendizajes', 'Outcome & takeaways'),
-      titleA: l('Del logo', 'From logo'),
-      titleB: l('al código', 'to code'),
+      eyebrow: l('Resultado', 'Outcome'),
+      title: l('Qué *aprendí* en este proyecto', 'What I *learned* on this project'),
       tone: 'paper',
       compact: true,
       blocks: [
         {
           type: 'outcome',
           lead: l(
-            'Un proyecto que me permitió trabajar el diseño como un sistema completo: desde la identidad visual hasta las experiencias interactivas del sitio.',
-            'A project that let me approach design as one complete system, from the visual identity to the interactive experiences on the website.',
+            'Como hice la marca y también el sitio, pude ver cómo cada decisión gráfica se trasladaba a la interfaz.',
+            'Because I made both the brand and the website, I could see how each graphic decision carried over into the interface.',
           ),
           text: l(
-            'El mayor aprendizaje fue entender cómo cada decisión gráfica puede trasladarse a una interfaz funcional. Diseñar y desarrollar me permitió conectar ambas disciplinas, resolver desafíos técnicos y mantener una identidad consistente en cada punto de contacto.',
-            'My biggest takeaway was seeing how each graphic decision can carry over into a working interface. Designing and building it myself let me connect both disciplines, work through technical challenges and keep the identity consistent at every touchpoint.',
+            'Estar en las dos partes me ayudó a resolver los problemas técnicos sin perder la identidad y a mantenerla igual en la web y en redes.',
+            'Working on both sides helped me solve technical problems without losing the identity, and keep it the same on the website and on social.',
           ),
           signoff: {
             note: l('Y sigue en obra…', 'Still a work in progress…'),
             text: l(
-              'MR Obras es un proyecto en evolución, que sigo acompañando desde el diseño y el desarrollo.',
-              'MR Obras keeps evolving, and I’m still on board for both design and development.',
+              'Sigo trabajando en el diseño y el desarrollo del sitio.',
+              'I’m still working on the site’s design and development.',
             ),
           },
         },
@@ -475,8 +469,7 @@ export const mrObrasCaseStudy: CaseStudyData = {
   ],
 
   closing: {
-    titleA: l('Miralo', 'See it'),
-    titleB: l('funcionando', 'live'),
+    title: l('Sitio y *código*', 'Website and *code*'),
     text: l('El sitio está publicado y el código se puede revisar.', 'The website is live and the code is open to review.'),
   },
 }

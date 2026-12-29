@@ -220,8 +220,8 @@ export const sparkCaseStudy: CaseStudyData = {
   theme: 'spark',
   basePath: '/images/projects/spark',
   subtitle: l(
-    'Una propuesta de aplicación móvil para ayudar a personas creativas a superar bloqueos mediante desafíos breves, inspiración y práctica cotidiana.',
-    'A mobile app concept that helps creative people get past creative blocks through short challenges, inspiration and everyday practice.',
+    'Propuesta de app móvil con desafíos breves para personas creativas que no saben por dónde empezar.',
+    'A mobile app concept with short challenges for creative people who don’t know where to start.',
   ),
   disciplines: [l('Diseño UX/UI', 'UX/UI design')],
   role: l('Diseño UX/UI y prototipado', 'UX/UI design and prototyping'),
@@ -235,11 +235,10 @@ export const sparkCaseStudy: CaseStudyData = {
       id: 'proyecto',
       nav: l('Proyecto', 'Overview'),
       eyebrow: l('El proyecto', 'The project'),
-      titleA: l('Encender la creatividad,', 'Sparking creativity,'),
-      titleB: l('un reto a la vez', 'one challenge at a time'),
+      title: l('¿Y si hoy *no se me ocurre nada*?', 'What if *nothing comes to mind* today?'),
       intro: l(
-        'A todas las personas creativas les pasa: llega el momento de crear y no aparece nada. Spark propone salir de ese bloqueo con desafíos breves según lo que cada persona hace (ilustración, diseño, fotografía o escritura) y una comunidad que está en la misma.',
-        'Every creative knows the feeling: it’s time to make something and nothing comes. Spark offers a way out of that block with short challenges matched to what each person does (illustration, design, photography or writing) and a community going through the same thing.',
+        'Spark propone un desafío breve según lo que hace cada persona (ilustración, diseño, fotografía o escritura) y un lugar para compartir el resultado con gente que está en la misma.',
+        'Spark offers a short challenge based on what each person does (illustration, design, photography or writing) and a place to share the result with people in the same spot.',
       ),
       tone: 'paper',
       blocks: [
@@ -252,7 +251,6 @@ export const sparkCaseStudy: CaseStudyData = {
             { label: l('Herramientas', 'Tools'), value: l('Figma, FigJam, Marvel, Maze, Illustrator', 'Figma, FigJam, Marvel, Maze, Illustrator') },
             { label: l('Tipo', 'Type'), value: l('Proyecto final del curso de Prototipado de Coderhouse', 'Final project for Coderhouse’s Prototyping course') },
           ],
-          note: l('la creatividad también se entrena', 'creativity can be trained too'),
         },
         {
           type: 'needs',
@@ -260,8 +258,8 @@ export const sparkCaseStudy: CaseStudyData = {
             {
               title: l('El problema', 'The problem'),
               text: l(
-                'Muchas personas creativas se paralizan por la falta de un punto de partida claro. La inspiración es intermitente y, sin un estímulo externo ni pares que entiendan sus desafíos, el proceso se vuelve solitario y difícil de sostener.',
-                'Many creatives freeze for lack of a clear starting point. Inspiration comes and goes and, without an outside prompt or peers who get their struggles, the process turns lonely and hard to keep up.',
+                'A muchas personas creativas les falta un punto de partida claro. Sin un estímulo externo ni pares que entiendan el problema, cuesta sostener la práctica.',
+                'Many creatives lack a clear starting point. Without an outside prompt or peers who understand the problem, the practice is hard to keep up.',
               ),
             },
             {
@@ -271,8 +269,8 @@ export const sparkCaseStudy: CaseStudyData = {
             {
               title: l('La propuesta', 'The concept'),
               text: l(
-                'Una app móvil con retos creativos para salir del bloqueo, donde cada persona puede compartir sus resultados con otras que pasan por lo mismo.',
-                'A mobile app with creative challenges to break the block, where people can share their results with others going through the same thing.',
+                'Una app móvil con retos creativos diarios y una comunidad donde mostrar lo que sale de cada uno.',
+                'A mobile app with daily creative challenges and a community where people can show what they made.',
               ),
             },
           ],
@@ -284,11 +282,10 @@ export const sparkCaseStudy: CaseStudyData = {
       id: 'investigacion',
       nav: l('Investigación', 'Research'),
       eyebrow: l('Empatizar y definir', 'Empathize and define'),
-      titleA: l('Comprender', 'Understanding'),
-      titleB: l('el bloqueo creativo', 'the creative block'),
+      title: l('El *bloqueo* creativo', 'Creative *block*'),
       intro: l(
-        'Trabajé con Design Thinking. La etapa de empatía se sintetizó en una definición del problema, un punto de vista (POV) y un storyboard: qué le pasa a quien se bloquea, qué necesita y en qué momento aparece la app.',
-        'I worked with Design Thinking. The empathy stage was distilled into a problem statement, a point of view (POV) and a storyboard: what happens to someone who gets blocked, what they need and where the app comes in.',
+        'Trabajé con Design Thinking y resumí la etapa de empatía en una definición del problema, un punto de vista (POV) y un storyboard.',
+        'I worked with Design Thinking and summed up the empathy stage in a problem statement, a point of view (POV) and a storyboard.',
       ),
       tone: 'wall',
       blocks: [
@@ -353,21 +350,20 @@ export const sparkCaseStudy: CaseStudyData = {
       id: 'proceso',
       nav: l('Proceso UX', 'UX Process'),
       eyebrow: l('Idear y prototipar', 'Ideate and prototype'),
-      titleA: l('De la investigación', 'From research'),
-      titleB: l('a la experiencia', 'to experience'),
+      title: l('*Prototipado* y pruebas', '*Prototyping* and testing'),
       intro: l(
-        'Con el problema definido, recorté el alcance, ordené la tarea principal en un flujo y la llevé del papel a la alta fidelidad, probándola con usuarios en el camino.',
-        'With the problem defined, I narrowed the scope, mapped the main task as a flow and took it from paper to high fidelity, testing with users along the way.',
+        'Recorté el alcance, armé el flujo de la tarea principal y la probé con usuarios antes de terminar el diseño.',
+        'I narrowed the scope, mapped the main task as a flow and tested it with users before finishing the design.',
       ),
       tone: 'paper',
       blocks: [
         {
           type: 'priorities',
           label: l('MVP', 'MVP'),
-          title: l('Qué entra y qué espera', 'What’s in and what waits'),
+          title: l('Alcance del MVP', 'MVP scope'),
           text: l(
-            'La primera versión se enfoca en el recorrido esencial. Lo que no entra queda anotado para más adelante.',
-            'The first version focuses on the core journey. What’s left out is noted for later.',
+            'Prioricé el recorrido esencial y dejé el resto anotado para más adelante.',
+            'I prioritized the core journey and noted the rest for later.',
           ),
           mustLabel: l('En el MVP', 'In the MVP'),
           niceLabel: l('Fuera del MVP', 'Out of the MVP'),
@@ -387,12 +383,12 @@ export const sparkCaseStudy: CaseStudyData = {
         {
           type: 'taskflow',
           label: l('Task flow', 'Task flow'),
-          title: l('Una tarea en el centro', 'One task at the center'),
+          title: l('La tarea principal', 'The main task'),
           text: l(
             'En la ideación usé brainstorming y user flows. El task flow aísla la tarea principal; el user flow completo, armado en FigJam, reúne todos los caminos posibles dentro de la app.',
             'For ideation I used brainstorming and user flows. The task flow isolates the main task; the full user flow, built in FigJam, maps every possible path through the app.',
           ),
-          task: l('Tarea principal: comenzar un desafío diario', 'Main task: start a daily challenge'),
+          task: l('Comenzar un desafío diario', 'Start a daily challenge'),
           steps: [
             l('Inicio', 'Start'),
             l('Entrar a la sección de retos', 'Go to the challenges section'),
@@ -406,7 +402,7 @@ export const sparkCaseStudy: CaseStudyData = {
         {
           type: 'evolution',
           label: l('Wireframes', 'Wireframes'),
-          title: l('Del papel a la alta fidelidad', 'From paper to high fidelity'),
+          title: l('Evolución de tres pantallas', 'How three screens evolved'),
           text: l(
             'Las mismas pantallas en cuatro etapas: bocetos en papel, baja y media fidelidad en Figma y la versión final, ya con imágenes y la identidad aplicada.',
             'The same screens across four stages: paper sketches, low and mid fidelity in Figma and the final version, with real images and the visual identity applied.',
@@ -424,7 +420,7 @@ export const sparkCaseStudy: CaseStudyData = {
           layout: 'wide',
           bare: true,
           label: l('Funcionalidad central', 'Core feature'),
-          title: l('Del menú al primer reto', 'From the menu to the first challenge'),
+          title: l('Comenzar un reto', 'Starting a challenge'),
           text: l(
             'Desde la barra inferior, Retos abre la lista de desafíos, ordenada en Diarios, Todos y Completos. Cada tarjeta adelanta categoría y duración; “Más información” muestra la consigna completa y el botón “Comenzar reto”. Al empezar, la app confirma y recuerda el plazo: “Comenzaste un reto, asegurate de terminarlo a tiempo. ¡Manos a la obra!”.',
             'From the bottom bar, Challenges opens the challenge list, sorted into Daily, All and Completed. Each card previews the category and length; “More information” shows the full brief and the “Start challenge” button. Once started, the app confirms and reminds you of the deadline: “You started a challenge, make sure you finish it on time. Let’s get to it!”.',
@@ -433,7 +429,7 @@ export const sparkCaseStudy: CaseStudyData = {
         {
           type: 'testing',
           label: l('Primeras pruebas', 'First tests'),
-          title: l('Probar el papel con cinco personas', 'Testing paper with five people'),
+          title: l('Prueba del prototipo en papel', 'Testing the paper prototype'),
           text: l(
             'Con el prototipo en papel montado en Marvel, se pidió a cinco personas de entre 23 y 45 años que iniciaran sesión, eligieran un reto diario y lo comenzaran.',
             'With the paper prototype set up in Marvel, five people aged 23 to 45 were asked to sign in, pick a daily challenge and start it.',
@@ -462,17 +458,17 @@ export const sparkCaseStudy: CaseStudyData = {
           media: 'ab-test',
           bare: true,
           label: l('Prueba A/B', 'A/B test'),
-          title: l('Visibilidad o fluidez', 'Visibility or flow'),
+          title: l('Dos versiones de la barra inferior', 'Two versions of the bottom bar'),
           text: l(
-            'Para corregir el acceso a Retos, probé dos versiones de la barra inferior en Maze. La hipótesis: diferenciar el botón ayudaría a encontrarlo.',
-            'To fix the Challenges entry point, I tested two versions of the bottom bar in Maze. The hypothesis: making the button stand out would help people find it.',
+            'Las comparé en Maze para corregir el acceso a Retos. Mi hipótesis era que un botón distinto sería más fácil de encontrar.',
+            'I compared them in Maze to fix the Challenges entry point. My hypothesis was that a button that stood out would be easier to find.',
           ),
           points: [
             l('Pantalla A, destacada y sin texto: mayor porcentaje de éxito.', 'Screen A, highlighted with no label: higher success rate.'),
             l('Pantalla B, igual al resto y con texto: menos éxito, pero tiempos de navegación mucho más bajos.', 'Screen B, matching the rest with a label: lower success, but much shorter navigation times.'),
             l('El prototipo final tomó la barra de la pantalla B para priorizar la eficiencia.', 'The final prototype used screen B’s bar to prioritize efficiency.'),
           ],
-          note: l('un trade-off, no un ganador', 'a trade-off, not a winner'),
+          note: l('elegí la más rápida', 'I went with the faster one'),
         },
       ],
     },
@@ -481,11 +477,10 @@ export const sparkCaseStudy: CaseStudyData = {
       id: 'interfaz',
       nav: l('Interfaz', 'UI Design'),
       eyebrow: l('Diseño de interfaz', 'UI design'),
-      titleA: l('Verde lima', 'Lime green'),
-      titleB: l('sobre fondo oscuro', 'on a dark canvas'),
+      title: l('Un *verde* para las acciones', 'One *green* for actions'),
       intro: l(
-        'Pantallas oscuras y un único verde para las acciones. El sistema de diseño reúne colores, tipografía, botones, tarjetas, íconos y formularios reutilizables.',
-        'Dark screens and a single green for actions. The design system brings together reusable colors, type, buttons, cards, icons and forms.',
+        'Las pantallas son oscuras y el verde lima señala qué se puede hacer. Reuní colores, tipografía, botones, tarjetas, íconos y formularios en un sistema de diseño reutilizable.',
+        'Screens are dark and lime green shows what you can do. I gathered colors, type, buttons, cards, icons and forms into a reusable design system.',
       ),
       tone: 'night',
       blocks: [
@@ -515,7 +510,7 @@ export const sparkCaseStudy: CaseStudyData = {
           media: 'type-icon',
           layout: 'wide',
           label: l('App icon y tipografía', 'App icon and typeface'),
-          title: l('Una diana y una familia', 'One target, one typeface'),
+          title: l('La diana y Roboto', 'The target and Roboto'),
           text: l(
             'El ícono de la app es la diana verde de la sección Retos. Toda la interfaz usa Roboto, la tipografía de Material Design.',
             'The app icon is the green target from the Challenges tab. The whole interface uses Roboto, Material Design’s typeface.',
@@ -524,7 +519,7 @@ export const sparkCaseStudy: CaseStudyData = {
         {
           type: 'palette',
           label: l('Paleta', 'Palette'),
-          title: l('Un acento, mucha noche', 'One accent, lots of night'),
+          title: l('Verde, negros y colores de apoyo', 'Green, blacks and supporting colors'),
           text: l(
             'El verde Primario marca las acciones principales sobre negros y grises oscuros. La paleta suma cinco colores de apoyo (naranja, púrpura, verde, azul y rojo) que en las pantallas aparecen en las etiquetas de categoría.',
             'Primary green marks the main actions over blacks and dark grays. The palette adds five supporting colors (orange, purple, green, blue and red) that show up as category tags on screen.',
@@ -545,7 +540,7 @@ export const sparkCaseStudy: CaseStudyData = {
           layout: 'wide',
           bare: true,
           label: l('Anatomía de un reto', 'Anatomy of a challenge'),
-          title: l('Todo lo necesario para empezar', 'Everything you need to begin'),
+          title: l('Contenido de un reto', 'Inside a challenge'),
           text: l(
             'Cada panel de reto diario tiene una categoría, una descripción e imágenes de referencia. Debajo, una sección muestra las creaciones de otros usuarios y retos de la misma categoría: cada persona puede subir su resultado y contar su experiencia o lo que aprendió.',
             'Each daily challenge panel has a category, a description and reference images. Below it, a section shows other users’ work and challenges from the same category: everyone can upload their result and share their experience or what they learned.',
@@ -571,7 +566,7 @@ export const sparkCaseStudy: CaseStudyData = {
         {
           type: 'flow',
           label: l('Descubrir y participar', 'Discover and take part'),
-          title: l('Ver, elegir, comenzar', 'Browse, choose, start'),
+          title: l('Explorar obras y elegir un reto', 'Browsing work and choosing a challenge'),
           text: l(
             'Explorar muestra lo que crea la comunidad por disciplina; Retos ordena los desafíos y el detalle lleva a la acción principal.',
             'Explore shows what the community makes, by discipline; Challenges organizes the challenges and the detail screen leads to the main action.',
@@ -603,12 +598,11 @@ export const sparkCaseStudy: CaseStudyData = {
     {
       id: 'resultado',
       nav: l('Resultado', 'Outcome'),
-      eyebrow: l('Prototipo y aprendizajes', 'Prototype & takeaways'),
-      titleA: l('Diseñar para', 'Designing for'),
-      titleB: l('volver a crear', 'getting back to creating'),
+      eyebrow: l('Resultado', 'Outcome'),
+      title: l('El prototipo *final*', 'The *final* prototype'),
       intro: l(
-        'El resultado es un prototipo navegable en Figma. Spark es un proyecto conceptual, el trabajo final del curso de Prototipado de Coderhouse: no fue desarrollado ni publicado.',
-        'The outcome is a clickable Figma prototype. Spark is a concept project, the final assignment for Coderhouse’s Prototyping course: it wasn’t built or released.',
+        'Es navegable en Figma. Spark fue el trabajo final del curso de Prototipado de Coderhouse: no se desarrolló ni se publicó.',
+        'It’s clickable in Figma. Spark was my final assignment for Coderhouse’s Prototyping course: it wasn’t built or released.',
       ),
       tone: 'wall',
       blocks: [
@@ -617,21 +611,21 @@ export const sparkCaseStudy: CaseStudyData = {
           media: 'prototype-screens',
           layout: 'wide',
           label: l('Prototipo', 'Prototype'),
-          title: l('Lo que se puede recorrer', 'What you can walk through'),
+          title: l('Funciones disponibles', 'Available features'),
           text: l(
-            'El prototipo final reúne la función principal, comenzar un reto nuevo desde la lista de retos diarios, junto con el onboarding, el inicio de sesión y el registro, el perfil y la función de finalizar un reto.',
-            'The final prototype covers the core feature, starting a new challenge from the daily list, along with onboarding, sign-in and sign-up, the profile and finishing a challenge.',
+            'Se puede hacer el onboarding, registrarse, comenzar un reto desde la lista diaria, terminarlo y ver el perfil.',
+            'You can go through onboarding, sign up, start a challenge from the daily list, finish it and view the profile.',
           ),
         },
         {
           type: 'outcome',
           lead: l(
-            'Spark fue un ejercicio de diseñar para el paso más difícil: pasar de las ganas de crear a empezar.',
-            'Spark was an exercise in designing for the hardest step: going from wanting to create to actually starting.',
+            'La sección más importante de la app era la más difícil de encontrar.',
+            'The app’s most important section was the hardest one to find.',
           ),
           text: l(
-            'El proceso recorrió el problema, el alcance, los flujos, los wireframes y la interfaz, con dos rondas de pruebas en el medio. La más reveladora fue la del acceso a Retos: la sección clave de la app era la que más costaba encontrar, y la prueba A/B mostró que hacerlo visible y hacerlo eficiente no siempre van juntos.',
-            'The process went through the problem, the scope, the flows, the wireframes and the UI, with two rounds of testing along the way. The most revealing was the Challenges entry point: the app’s key section was the hardest to find, and the A/B test showed that making it visible and making it efficient don’t always go together.',
+            'Lo descubrí en la primera prueba, cuando tres de cinco personas no reconocieron el ícono de Retos. La prueba A/B mostró después que el botón más visible no era el más rápido de usar.',
+            'I found out in the first test, when three out of five people didn’t recognize the Challenges icon. The A/B test then showed that the most visible button wasn’t the fastest one to use.',
           ),
           signoff: {
             note: l('un reto a la vez', 'one challenge at a time'),
@@ -643,8 +637,7 @@ export const sparkCaseStudy: CaseStudyData = {
   ],
 
   closing: {
-    titleA: l('Recorré el', 'Explore the'),
-    titleB: l('prototipo', 'prototype'),
+    title: l('Probar *Spark*', 'Try *Spark*'),
     text: l('Prototipo navegable en Figma. Proyecto conceptual, no publicado.', 'Clickable prototype in Figma. Concept project, not released.'),
   },
 }

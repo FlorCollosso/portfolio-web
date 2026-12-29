@@ -8,6 +8,7 @@ import { CatFace } from '../scene/CatFace'
 import { buttonBase } from '../ui/ButtonLink'
 import { Reveal } from '../ui/Reveal'
 import { SocialIcon } from '../ui/SocialIcon'
+import { TitleText } from '../ui/TitleText'
 
 const YEAR = new Date().getFullYear()
 
@@ -46,7 +47,7 @@ export function Contact({ profile }: { profile: Profile }) {
             <div className="grid gap-10 p-7 sm:p-12 md:grid-cols-[1.2fr_1px_1fr] md:gap-12">
               <div>
                 <h2 id="contacto-title" className="font-serif text-4xl leading-[1.04] font-light tracking-[-0.02em] text-balance sm:text-5xl md:text-6xl">
-                  {t('contact.titleA')} <em className="font-normal text-rose-deep">{t('contact.titleB')}</em>
+                  <TitleText text={t('contact.title')} emClassName="font-normal text-rose-deep" />
                 </h2>
                 <p className="mt-6 max-w-md text-lg text-muted">{t('contact.text')}</p>
                 <p className="mt-8 font-hand text-3xl text-teal-deep -rotate-2">{t('contact.sign')}</p>

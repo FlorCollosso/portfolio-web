@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { FiArrowUpRight, FiExternalLink } from 'react-icons/fi'
-import { useFinePointer } from '../../hooks/useMediaQuery'
+import { useFinePointer, useTouchOnly } from '../../hooks/useMediaQuery'
 import { useI18n } from '../../i18n/useI18n'
 import type { Project, ProjectCategory } from '../../types/portfolio'
 import { asset } from '../../utils/asset'
@@ -9,6 +9,7 @@ import { Handnote } from '../ui/Handnote'
 import { ProjectCover } from '../ui/ProjectCover'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
+import { TitleText } from '../ui/TitleText'
 
 type Filter = 'all' | ProjectCategory
 
@@ -27,7 +28,7 @@ export function Projects({ projects, onOpen }: ProjectsProps) {
       id="proyectos"
       number="02"
       eyebrow={t('projects.eyebrow')}
-      title={<>{t('projects.titleA')} <em>{t('projects.titleB')}</em></>}
+      title={<TitleText text={t('projects.title')} />}
       intro={t('projects.intro')}
       className="bg-card/60"
     >
@@ -110,7 +111,8 @@ function FeaturedProject({ project, index, onOpen }: { project: Project; index: 
   )
 }
 
-// Archivo: el resto de los trabajos como índice de catálogo, con vista previa que sigue al mouse.
+// Archivo: el resto de los trabajos como índice de catálogo. Con mouse, la imagen aparece y sigue al puntero;
+// en pantallas táctiles, donde no hay hover, cada fila la muestra siempre.
 function Archive({ projects, onOpen, startAt }: { projects: Project[]; onOpen: (p: Project) => void; startAt: number }) {
   const { t } = useI18n()
   const [filter, setFilter] = useState<Filter>('all')
@@ -118,6 +120,7 @@ function Archive({ projects, onOpen, startAt }: { projects: Project[]; onOpen: (
   const previewRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const fine = useFinePointer()
+  const touch = useTouchOnly()
 
   const filters: Filter[] = ['all', ...new Set(projects.map((p) => p.category))]
   const visible = projects.filter((p) => filter === 'all' || p.category === filter)
@@ -135,7 +138,7 @@ function Archive({ projects, onOpen, startAt }: { projects: Project[]; onOpen: (
       <Reveal className="flex flex-col gap-6 border-b border-ink pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h3 className="font-serif text-3xl font-normal tracking-tight sm:text-4xl">
-            {t('archive.titleA')} <em className="text-rose-deep">{t('archive.titleB')}</em>
+            <TitleText text={t('archive.title')} />
           </h3>
           <Handnote className="mt-1" tilt={-2}>
             {t('archive.note')}
@@ -164,27 +167,31 @@ function Archive({ projects, onOpen, startAt }: { projects: Project[]; onOpen: (
         <ul aria-live="polite">
           {visible.map((project) => (
             <li key={project.id} className="border-b border-line">
-              <button
-                type="button"
-                onClick={() => onOpen(project)}
-                onPointerEnter={() => setHovered(project)}
-                onFocus={() => setHovered(null)}
-                className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-1 py-5 text-left transition-colors duration-300 hover:bg-rose-soft/40 sm:grid-cols-[3.5rem_minmax(0,1.2fr)_minmax(0,1fr)_5rem_2rem] sm:px-3"
-              >
-                <span className="font-serif text-sm text-muted italic">{pad(startAt + projects.indexOf(project))}</span>
-                <span className="font-serif text-2xl leading-tight transition-transform duration-500 ease-[var(--ease-soft)] group-hover:translate-x-2 sm:text-3xl">
-                  {project.title}
-                </span>
-                <span className="col-start-2 text-sm text-muted sm:col-start-auto">
-                  {project.role}
-                  <span className="sr-only"> · {t(`category.${project.category}`)}</span>
-                </span>
-                <span className="hidden text-sm text-muted sm:block">{project.year ?? '—'}</span>
-                <FiArrowUpRight
-                  aria-hidden="true"
-                  className="col-start-3 row-span-2 row-start-1 size-5 text-rose-deep transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:col-start-auto sm:row-span-1"
-                />
-              </button>
+              {touch ? (
+                <ArchiveCard project={project} number={pad(startAt + projects.indexOf(project))} onOpen={onOpen} />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpen(project)}
+                  onPointerEnter={() => setHovered(project)}
+                  onFocus={() => setHovered(null)}
+                  className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-1 py-5 text-left transition-colors duration-300 hover:bg-rose-soft/40 sm:grid-cols-[3.5rem_minmax(0,1.2fr)_minmax(0,1fr)_5rem_2rem] sm:px-3"
+                >
+                  <span className="font-serif text-sm text-muted italic">{pad(startAt + projects.indexOf(project))}</span>
+                  <span className="font-serif text-2xl leading-tight transition-transform duration-500 ease-[var(--ease-soft)] group-hover:translate-x-2 sm:text-3xl">
+                    {project.title}
+                  </span>
+                  <span className="col-start-2 text-sm text-muted sm:col-start-auto">
+                    {project.role}
+                    <span className="sr-only"> · {t(`category.${project.category}`)}</span>
+                  </span>
+                  <span className="hidden text-sm text-muted sm:block">{project.year ?? '—'}</span>
+                  <FiArrowUpRight
+                    aria-hidden="true"
+                    className="col-start-3 row-span-2 row-start-1 size-5 text-rose-deep transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:col-start-auto sm:row-span-1"
+                  />
+                </button>
+              )}
             </li>
           ))}
         </ul>
@@ -208,5 +215,45 @@ function Archive({ projects, onOpen, startAt }: { projects: Project[]; onOpen: (
         )}
       </div>
     </div>
+  )
+}
+
+// Ficha del archivo para pantallas táctiles: la misma imagen que en desktop aparece al pasar el mouse, siempre a la vista.
+function ArchiveCard({ project, number, onOpen }: { project: Project; number: string; onOpen: (p: Project) => void }) {
+  const { t } = useI18n()
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(project)}
+      className="grid w-full touch-manipulation grid-cols-[clamp(7.25rem,36vw,13rem)_minmax(0,1fr)_1.25rem] items-center gap-x-4 py-4 text-left transition-[background-color,scale] duration-200 active:scale-[0.985] active:bg-rose-soft/50"
+    >
+      <span className="block aspect-4/3 overflow-hidden rounded-[0.3rem] bg-ink/5 shadow-[0_0.6rem_1.2rem_-0.8rem_rgb(20_20_20/0.5)]">
+        {project.image && (
+          <img
+            src={asset(`${project.image.base}-640.webp`)}
+            alt={project.image.alt}
+            width={640}
+            height={480}
+            loading="lazy"
+            decoding="async"
+            style={project.image.position ? { objectPosition: project.image.position } : undefined}
+            className="h-full w-full object-cover"
+          />
+        )}
+      </span>
+      <span className="block min-w-0">
+        <span className="flex items-baseline gap-2 text-xs text-muted">
+          <span className="font-serif text-sm text-rose-deep italic">{number}</span>
+          {project.year && <span>{project.year}</span>}
+        </span>
+        <span className="mt-1 block font-serif text-[1.35rem] leading-[1.15] text-balance sm:text-3xl">{project.title}</span>
+        <span className="mt-1.5 block text-[0.8125rem] leading-snug text-muted sm:text-sm">
+          {project.role}
+          <span className="sr-only"> · {t(`category.${project.category}`)}</span>
+        </span>
+      </span>
+      <FiArrowUpRight aria-hidden="true" className="size-5 self-start text-rose-deep" />
+    </button>
   )
 }

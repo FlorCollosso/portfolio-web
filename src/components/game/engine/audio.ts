@@ -13,6 +13,7 @@ export type Sfx =
   | 'combo'
   | 'break'
   | 'warn'
+  | 'alert'
   | 'over'
   | 'phase'
   | 'spawn'
@@ -79,17 +80,19 @@ export class Sound {
     osc.stop(t + dur + 0.02)
   }
 
-  play(name: Sfx) {
+  /** pitch: semitonos hacia arriba (el combo hace que cada acierto suene un poco más agudo) */
+  play(name: Sfx, pitch = 0) {
     if (this.muted || !this.ctx || this.ctx.state !== 'running') return
+    const up = 2 ** (pitch / 12)
     const seq = (notes: number[], gap: number, opts: Parameters<Sound['tone']>[2] = {}) =>
-      notes.forEach((f, i) => this.tone(f, opts.to ? 0.08 : 0.09, { ...opts, at: i * gap }))
+      notes.forEach((f, i) => this.tone(f * up, opts.to ? 0.08 : 0.09, { ...opts, at: i * gap }))
     switch (name) {
       case 'pick': // lana: blip corto y alegre
-        this.tone(880, 0.06, { to: 1320, vol: 0.03 })
+        this.tone(880 * up, 0.06, { to: 1320 * up, vol: 0.03 })
         break
       case 'book': // libro acomodado: golpecito de madera
-        this.tone(220, 0.07, { type: 'triangle', vol: 0.06 })
-        this.tone(330, 0.06, { at: 0.05, type: 'triangle', vol: 0.04 })
+        this.tone(220 * up, 0.07, { type: 'triangle', vol: 0.06 })
+        this.tone(330 * up, 0.06, { at: 0.05, type: 'triangle', vol: 0.04 })
         break
       case 'fixed': // glitch reparado
         seq([523, 784, 1047], 0.05, { vol: 0.035 })
@@ -118,6 +121,9 @@ export class Sound {
         break
       case 'warn': // caos alto: tic suave
         this.tone(1480, 0.03, { vol: 0.018 })
+        break
+      case 'alert': // algo empeoró: dos notas que bajan, redondas
+        seq([494, 392], 0.09, { type: 'triangle', vol: 0.045 })
         break
       case 'over':
         seq([523, 440, 349, 262], 0.14, { type: 'triangle', vol: 0.05 })

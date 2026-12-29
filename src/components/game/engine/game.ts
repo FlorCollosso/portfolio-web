@@ -4,7 +4,7 @@ import type { Sfx } from './audio'
 import type { Facing } from './namiSprites'
 import { CANVAS_TEXT, type CanvasText } from './texts'
 import { FLOOR, FLOOR_SPOTS, GLITCH_SLOTS, OBSTACLES, PLANT_SLOTS, STAR_SLOTS, START, type Point, type Rect } from './room'
-import { CHAOS_MAX, COMBO_WINDOW, EFFICIENCY_POINTS, PHASES, PURR, QUICK, QUICK_BONUS, RULES, SURVIVAL_POINTS, YARN_RAIN, comboMultiplier, difficulty, type IncidentType } from './rules'
+import { ALERT, CHAOS_MAX, COMBO_WINDOW, EFFICIENCY_POINTS, PHASES, PURR, QUICK, QUICK_BONUS, RULES, SURVIVAL_POINTS, YARN_RAIN, comboMultiplier, difficulty, type IncidentType } from './rules'
 
 export type Mode = 'title' | 'playing' | 'paused' | 'over'
 export const FPS = 60
@@ -25,6 +25,8 @@ export interface Incident {
   progress: number
   /** Zona desde donde se la puede atender (si no, alrededor de use) */
   zone?: Rect
+  /** Ya se puso crítica (el aviso suena una sola vez) */
+  crit?: boolean
 }
 
 export interface Popup {
@@ -58,10 +60,13 @@ export interface Summary {
 }
 
 export interface GameEvents {
-  onSfx: (name: Sfx) => void
+  /** pitch: semitonos que sube el sonido (acompaña al combo) */
+  onSfx: (name: Sfx, pitch?: number) => void
   onOver: (summary: Summary) => void
 }
 
+/** Anillo de píxeles donde se resolvió algo: cuadros que dura */
+export const POP = 16
 const ACCEL = 0.32
 const FRICTION = 0.7
 const SPEED = 1.35
@@ -89,10 +94,15 @@ const freshCat = () => ({
   vy: 0,
   /** Hacia dónde mira (elige el sprite) */
   dir: 'down' as Facing,
+  /** Píxeles recorridos: el ciclo de caminata avanza con la distancia, así las patitas no patinan */
   walkT: 0,
   fixing: false,
   hopT: 0,
   happyT: 0,
+  /** Se sobresalta ("!"): el caos subió de nivel o algo se puso crítico */
+  alertT: 0,
+  /** Acción sin nada cerca ("?") */
+  missT: 0,
   /** Cuadros seguidos sin ningún input (a los 3 s se lame la patita) */
   idleT: 0,
 })
@@ -123,6 +133,16 @@ export class Game {
   particles: Particle[] = []
   banner = { text: '', t: 0 }
   shake = 0
+  pops: { x: number; y: number; color: string; t: number }[] = []
+  /** HUD: puntaje que va contando hasta el real, caos que "se vacía" hasta el real y destellos cortos */
+  shownScore = 0
+  shownChaos = 0
+  scoreT = 0
+  comboFx = 0
+  /** Intentó ronronear sin tener el corazón */
+  denyT = 0
+  /** Nivel del medidor: 0 tranquilo, 1 tenso, 2 en peligro */
+  level: 0 | 1 | 2 = 0
   /** Caos que sumó cada tipo (para explicar por qué se perdió) */
   chaosBy = emptyChaos()
   summary: Summary | null = null
@@ -137,6 +157,7 @@ export class Game {
   private prevAction = false
   private prevBoost = false
   private warnT = 0
+  private alertWait = 0
 
   constructor(events: GameEvents) {
     this.events = events
@@ -180,6 +201,14 @@ export class Game {
     this.particles = []
     this.banner = { text: '', t: 0 }
     this.shake = 0
+    this.pops = []
+    this.shownScore = 0
+    this.shownChaos = 0
+    this.scoreT = 0
+    this.comboFx = 0
+    this.denyT = 0
+    this.level = 0
+    this.alertWait = 0
     this.chaosBy = emptyChaos()
     this.summary = null
     this.overT = 0
@@ -254,6 +283,10 @@ export class Game {
       const crit = rule.critical > 0 && age > rule.critical
       const g = (rule.chaos * (crit ? 2 : 1) * diff.chaosMult * purr) / FPS
       gain += g
+      if (crit && !inc.crit) {
+        inc.crit = true
+        this.alert()
+      }
       this.chaosBy[inc.type] += g
       if (rule.life > 0 && age > rule.life) {
         this.remove(inc)
@@ -262,6 +295,10 @@ export class Game {
       if (inc.type === 'yarn') this.rollYarn(inc)
     }
     this.chaos = Math.min(CHAOS_MAX, this.chaos + gain)
+    // Nivel del medidor, con margen al bajar para que no titile en el límite
+    const level = this.chaos > ALERT.danger - (this.level === 2 ? ALERT.margin : 0) ? 2 : this.chaos > ALERT.tense - (this.level >= 1 ? ALERT.margin : 0) ? 1 : 0
+    if (level > this.level) this.alert()
+    this.level = level
 
     // Combo: si pasa mucho sin resolver nada, se corta
     if (this.comboT > 0) {
@@ -277,9 +314,9 @@ export class Game {
     if (this.purrT > 0) this.purrT--
 
     // Aviso de caos alto
-    if (this.chaos > 75) {
+    if (this.level === 2) {
       if (--this.warnT <= 0) {
-        this.warnT = FPS
+        this.warnT = 2 * FPS
         this.events.onSfx('warn')
       }
     } else this.warnT = 0
@@ -328,9 +365,11 @@ export class Game {
     }
     c.x = nx
     c.y = ny
-    if (Math.hypot(c.vx, c.vy) > 0.25) c.walkT += this.purrT > 0 ? 2 : 1
+    c.walkT += Math.hypot(c.vx, c.vy)
     if (c.hopT > 0) c.hopT--
     if (c.happyT > 0) c.happyT--
+    if (c.alertT > 0) c.alertT--
+    if (c.missT > 0) c.missT--
   }
 
   private handleActions() {
@@ -374,7 +413,10 @@ export class Game {
         if (this.t % 8 === 0) this.events.onSfx(best.type === 'plant' ? 'water' : 'zap')
         if (best.progress >= 1) this.resolve(best)
       } else if (rule.solve === 'hold') best.progress = Math.max(0, best.progress - 0.03)
-    } else if (pressed) this.events.onSfx('miss')
+    } else if (pressed) {
+      c.missT = 26
+      this.events.onSfx('miss')
+    }
 
     // Ronroneo: el boost guardado se usa cuando la jugadora quiere
     if (boostPressed) {
@@ -387,7 +429,10 @@ export class Game {
         this.say(this.texts.purr)
         this.burst(c.x, c.y - 10, TYPE_COLOR.heart, 16)
         this.events.onSfx('boost')
-      } else this.events.onSfx('miss')
+      } else {
+        this.denyT = 24
+        this.events.onSfx('miss')
+      }
     }
   }
 
@@ -470,7 +515,6 @@ export class Game {
     })
     this.spawned++
     this.events.onSfx(type === 'glitch' ? 'glitch' : type === 'heart' ? 'heartIn' : 'spawn')
-    if (type === 'glitch') this.shake = 4
   }
 
   private remove(inc: Incident) {
@@ -484,6 +528,8 @@ export class Game {
     this.remove(inc)
     const x = inc.draw.x + 4
     const y = inc.draw.y
+    this.pops.push({ x, y: y + 4, color: TYPE_COLOR[inc.type], t: POP })
+    c.happyT = Math.max(c.happyT, 18)
 
     if (inc.type === 'heart') {
       if (this.boostStored) {
@@ -503,13 +549,14 @@ export class Game {
     this.combo++
     this.maxCombo = Math.max(this.maxCombo, this.combo)
     this.comboT = COMBO_WINDOW * FPS
+    if (this.combo > 1) this.comboFx = 14
     const quick = inc.age / FPS < QUICK
     const mult = comboMultiplier(this.combo) * (this.purrT > 0 ? PURR.multiplier : 1)
     const pts = Math.round((rule.points * (quick ? QUICK_BONUS : 1) * mult) / 10) * 10
     this.addScore(pts, x, y, quick ? '#fff8e6' : TYPE_COLOR[inc.type])
     this.chaos = Math.max(0, this.chaos - rule.relief)
     this.burst(x, y + 4, TYPE_COLOR[inc.type], inc.type === 'star' ? 18 : 10)
-    this.events.onSfx(inc.type === 'yarn' ? 'pick' : inc.type === 'book' ? 'book' : inc.type === 'star' ? 'star' : inc.type === 'plant' ? 'bloom' : 'fixed')
+    this.events.onSfx(inc.type === 'yarn' ? 'pick' : inc.type === 'book' ? 'book' : inc.type === 'star' ? 'star' : inc.type === 'plant' ? 'bloom' : 'fixed', Math.min(this.combo - 1, 7))
     if (this.combo > 1 && this.combo % 5 === 0) {
       c.hopT = 16
       c.happyT = 30
@@ -520,7 +567,9 @@ export class Game {
 
   private addScore(pts: number, x: number, y: number, color: string) {
     this.score += pts
-    this.popup(x, y - 4, `+${pts}`, color)
+    this.scoreT = 14
+    // Arranca por encima de Nami para no taparle la cara
+    this.popup(x, Math.min(y - 4, this.cat.y - 27), `+${pts}`, color)
   }
 
   private gameOver() {
@@ -532,7 +581,7 @@ export class Game {
     this.score += survival + efficiency
     const worst = (Object.keys(this.chaosBy) as IncidentType[]).sort((a, b) => this.chaosBy[b] - this.chaosBy[a])[0]
     this.summary = { score: this.score, base, survival, efficiency, seconds, resolved: this.resolved, maxCombo: this.maxCombo, open: this.incidents.length, worst }
-    this.shake = 10
+    this.shake = 8
     this.events.onSfx('over')
     this.events.onOver(this.summary)
   }
@@ -540,7 +589,15 @@ export class Game {
   // ————— Feedback —————
 
   private say(text: string) {
-    this.banner = { text, t: 110 }
+    this.banner = { text, t: 100 }
+  }
+
+  /** Nami se sobresalta. Con espera, para que varios avisos juntos no se amontonen */
+  private alert() {
+    if (this.alertWait > 0) return
+    this.alertWait = 1.5 * FPS
+    this.cat.alertT = 40
+    this.events.onSfx('alert')
   }
 
   private popup(x: number, y: number, text: string, color: string) {
@@ -566,6 +623,13 @@ export class Game {
       p.vy += 0.05
       return --p.life > 0
     })
+    this.pops = this.pops.filter((p) => --p.t > 0)
+    this.shownScore = Math.min(this.score, this.shownScore + Math.ceil((this.score - this.shownScore) * 0.2))
+    this.shownChaos = this.shownChaos > this.chaos ? Math.max(this.chaos, this.shownChaos - 0.35) : this.chaos
+    if (this.scoreT > 0) this.scoreT--
+    if (this.comboFx > 0) this.comboFx--
+    if (this.denyT > 0) this.denyT--
+    if (this.alertWait > 0) this.alertWait--
     if (this.banner.t > 0) this.banner.t--
     if (this.shake > 0) this.shake--
   }

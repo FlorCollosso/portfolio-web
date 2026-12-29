@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { track } from '../../analytics/track'
 import { useReducedMotion } from '../../hooks/useMediaQuery'
 import {
@@ -53,6 +53,9 @@ type Eyes = 'open' | 'soft' | 'slit' | 'squint' | 'happy' | 'sleepy'
 const PHRASES = ['cat.say1', 'cat.say2', 'cat.say3', 'cat.say4'] as const
 const PLAY_PHRASES = ['cat.play1', 'cat.play2', 'cat.play3', 'cat.play4'] as const
 const SLEEP_AFTER_MS = 22000
+// Caricia con el dedo: recorrido mínimo para que no sea un toque, cada cuánto renueva la reacción
+// (recorrido y tiempo), y cuánto le dura el gusto al soltarlo
+const TOUCH_STROKE = { start: 14, again: 170, everyMs: 2400, settleMs: 450 }
 // Puntos de articulación, en las coordenadas de la ilustración ("Gato completo normal", viewBox 0 0 331 362)
 const PIVOT = {
   base: '134.7px 351px', // donde se apoya en los libros (base del cuerpo)
@@ -95,6 +98,11 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
   const petCount = useRef(0)
   const stroke = useRef({ dist: 0, cooldownUntil: 0 })
   const timers = useRef<number[]>([])
+  // Dedo apoyado sobre el gato: de dónde viene, cuánto recorrió y si ya es una caricia
+  const touch = useRef<{ id: number; x: number; y: number; dist: number; petting: boolean; reactedAt: number } | null>(null)
+  const settle = useRef(0)
+  // Una caricia que termina no cuenta también como toque
+  const skipClick = useRef(false)
 
   const [blink, setBlink] = useState(false)
   const [earTwitch, setEarTwitch] = useState<'left' | 'right' | null>(null)
@@ -106,7 +114,7 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
   const [tilt, setTilt] = useState(0)
   const [resting, setResting] = useState(false)
   const [sleeping, setSleeping] = useState(false)
-  const [happy, setHappy] = useState<null | 'pet' | 'stroke'>(null)
+  const [happy, setHappy] = useState<null | 'pet' | 'stroke' | 'caress'>(null)
   const [near, setNear] = useState(false)
   const [spotted, setSpotted] = useState(false)
   const [batting, setBatting] = useState(false)
@@ -117,7 +125,13 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms))
   }, [])
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
+  useEffect(
+    () => () => {
+      timers.current.forEach((t) => window.clearTimeout(t))
+      window.clearTimeout(settle.current)
+    },
+    [],
+  )
 
   const alert = near
   useEffect(() => {
@@ -356,7 +370,11 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
   }, [reduced, aim])
 
   // Tocarlo (click, tap o teclado): se pone contento y dice algo
-  const pet = () => {
+  const pet = (e: ReactMouseEvent) => {
+    if (skipClick.current && e.detail > 0) {
+      skipClick.current = false
+      return
+    }
     track('library_interaction', { library_object: 'cat' })
     setSleeping(false)
     setResting(false)
@@ -386,6 +404,60 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
     setHappyEars(pickHappyEars())
     if (Math.random() < 0.5) setDeco({ kind: 'love', key: Date.now() })
     later(() => setHappy((h) => (h === 'stroke' ? null : h)), 1900)
+  }
+
+  // Caricia con el dedo (o lápiz): empieza al arrastrarlo sobre el gato, sigue mientras esté apoyado y termina al levantarlo.
+  // Usa las mismas reacciones que el mouse; el estado cambia al empezar y al terminar, no en cada movimiento.
+  const endCaress = () => {
+    if (!touch.current?.petting) return
+    touch.current.petting = false
+    window.clearTimeout(settle.current)
+    settle.current = window.setTimeout(() => setHappy((h) => (h === 'caress' ? null : h)), TOUCH_STROKE.settleMs)
+  }
+  const onTouchDown = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    skipClick.current = false
+    if (e.pointerType === 'mouse' || touch.current || playing) return
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // sin captura: la caricia sigue mientras el dedo esté encima
+    }
+    touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dist: 0, petting: false, reactedAt: 0 }
+  }
+  const onTouchMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const f = touch.current
+    if (!f || f.id !== e.pointerId) return
+    f.dist += Math.hypot(e.clientX - f.x, e.clientY - f.y)
+    f.x = e.clientX
+    f.y = e.clientY
+    // Si el dedo se fue lejos del gato (o apareció la lana), la caricia se corta; al volver, empieza de nuevo
+    const r = e.currentTarget.getBoundingClientRect()
+    const margin = r.width * 0.2
+    if (playing || f.x < r.left - margin || f.x > r.right + margin || f.y < r.top - margin || f.y > r.bottom + margin) {
+      endCaress()
+      f.dist = 0
+      return
+    }
+    const now = performance.now()
+    if (!f.petting) {
+      if (f.dist < TOUCH_STROKE.start) return
+      f.petting = true
+      skipClick.current = true
+      window.clearTimeout(settle.current)
+      setSleeping(false)
+      setResting(false)
+      setHappy('caress')
+    } else if (f.dist < TOUCH_STROKE.again || now - f.reactedAt < TOUCH_STROKE.everyMs) return
+    // Reacción: al empezar y, si la caricia sigue, de vez en cuando
+    if (f.reactedAt && Math.random() < 0.6) setDeco({ kind: 'love', key: Date.now() })
+    setHappyEars(pickHappyEars())
+    f.dist = 0
+    f.reactedAt = now
+  }
+  const onTouchEnd = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    if (touch.current?.id !== e.pointerId) return
+    endCaress()
+    touch.current = null
   }
 
   // Expresión según el momento
@@ -423,7 +495,8 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
           : `tail-idle ${alert ? 1.6 : sleeping || resting ? 6.5 : 4}s ease-in-out infinite`
 
   // Inclinación de la cabeza (curiosidad, acciones espontáneas, caricia)
-  const headTilt = sleeping ? 0 : happy === 'stroke' ? 0 : alert && !playing ? (tilt || 4) : tilt
+  const stroked = happy === 'stroke' || happy === 'caress'
+  const headTilt = sleeping || stroked ? 0 : alert && !playing ? (tilt || 4) : tilt
   const earPerk = (alert || playing) && !happy
   // Orejas bajas: una sola de vez en cuando en reposo; al acariciarlo, la derecha, la izquierda o ambas.
   // Dormido conserva las orejas paradas.
@@ -434,10 +507,14 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
     <button
       type="button"
       onClick={pet}
-      onPointerMove={onStroke}
+      onPointerDown={onTouchDown}
+      onPointerMove={(e) => (e.pointerType === 'mouse' ? onStroke(e) : onTouchMove(e))}
+      onPointerUp={onTouchEnd}
+      onPointerCancel={onTouchEnd}
+      onLostPointerCapture={onTouchEnd}
       aria-label={sleeping ? t('cat.sleeping') : t('cat.pet')}
       style={style}
-      className={`group/cat absolute cursor-pointer rounded-[40%] pointer-events-auto ${className}`}
+      className={`group/cat absolute cursor-pointer touch-none rounded-[40%] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] pointer-events-auto ${className}`}
     >
       {bubble && (
         <span
@@ -479,7 +556,7 @@ export function Cat({ focusEl, noteEl, playEl = null, playing = false, batKey = 
                   transformOrigin: PIVOT.neck,
                   transform: `rotate(${headTilt}deg)`,
                   transition: reduced ? 'none' : 'transform 600ms var(--ease-swing)',
-                  animation: happy === 'stroke' && !reduced ? 'cat-nuzzle 1.8s ease-in-out' : 'none',
+                  animation: stroked && !reduced ? `cat-nuzzle 1.8s ease-in-out${happy === 'caress' ? ' infinite' : ''}` : 'none',
                 }}
               >
                 {/* Orejas: paradas (se mueven desde su base) o gachas (dormido, contento o de vez en cuando) */}

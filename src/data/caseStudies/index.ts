@@ -1,11 +1,13 @@
 import type { CaseStudyData } from '../../types/caseStudy'
 import { craftingCaseStudy } from './crafting'
 import { fpfixCaseStudy } from './fpfix'
+import { gotasDeOasisCaseStudy } from './gotasDeOasis'
 import { losAndesCaseStudy } from './losAndes'
 import { magicBloomCaseStudy } from './magicBloom'
 import { mrObrasCaseStudy } from './mrObras'
 import { ochaCaseStudy } from './ocha'
 import { pokedexCaseStudy } from './pokedex'
+import { raisseCaseStudy } from './raisse'
 import { rodanterosCaseStudy } from './rodanteros'
 import { sparkCaseStudy } from './spark'
 import { standUncCaseStudy } from './standUnc'
@@ -23,6 +25,8 @@ const caseStudies: Record<string, CaseStudyData> = {
   [craftingCaseStudy.projectId]: craftingCaseStudy,
   [standUncCaseStudy.projectId]: standUncCaseStudy,
   [pokedexCaseStudy.projectId]: pokedexCaseStudy,
+  [gotasDeOasisCaseStudy.projectId]: gotasDeOasisCaseStudy,
+  [raisseCaseStudy.projectId]: raisseCaseStudy,
 }
 
 export const getCaseStudy = (projectId?: string) => (projectId ? caseStudies[projectId] : undefined)

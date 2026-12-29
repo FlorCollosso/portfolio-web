@@ -140,11 +140,10 @@ export const losAndesCaseStudy: CaseStudyData = {
       id: 'revista',
       nav: l('Revista', 'Magazine'),
       eyebrow: l('La revista', 'The magazine'),
-      titleA: l('Un recorrido', 'A journey'),
-      titleB: l('por la cordillera', 'through the Andes'),
+      title: l('*Primera* edición', '*First* issue'),
       intro: l(
-        'Los Andes es una revista de turismo en formato A5: primera edición, octubre de 2024. En doce páginas recorre lagunas, ciudades incas, glaciares, pueblos y fauna de Ecuador, Perú, Bolivia, Chile y Argentina, ordenados en tres secciones.',
-        'Los Andes is an A5 travel magazine: first issue, October 2024. In twelve pages it covers lakes, Inca cities, glaciers, peoples and wildlife across Ecuador, Peru, Bolivia, Chile and Argentina, organized into three sections.',
+        'La fecha de tapa es octubre de 2024. Tres secciones reúnen notas sobre lagunas, ciudades incas, glaciares, pueblos y fauna de Ecuador, Perú, Bolivia, Chile y Argentina.',
+        'The cover date is October 2024. Three sections gather articles on lakes, Inca cities, glaciers, peoples and wildlife across Ecuador, Peru, Bolivia, Chile and Argentina.',
       ),
       tone: 'paper',
       blocks: [
@@ -161,7 +160,7 @@ export const losAndesCaseStudy: CaseStudyData = {
         {
           type: 'magazine',
           label: l('Hojeala', 'Flip through it'),
-          title: l('La revista, página por página', 'The magazine, page by page'),
+          title: l('Las doce páginas', 'All twelve pages'),
           text: l(
             'De la tapa a la contratapa, en el orden en que se lee. Tocá el borde de una página o usá las flechas para pasar; “Leer de cerca” abre las páginas a tamaño completo.',
             'From cover to back cover, in reading order. Tap the edge of a page or use the arrows to turn it; “Read up close” opens the pages at full size.',
@@ -175,18 +174,17 @@ export const losAndesCaseStudy: CaseStudyData = {
       id: 'reticula',
       nav: l('Retícula', 'Grid'),
       eyebrow: l('Estructura', 'Structure'),
-      titleA: l('Tres columnas', 'Three columns'),
-      titleB: l('y una línea base', 'and a baseline'),
+      title: l('Retícula de *tres columnas*', 'A *three-column* grid'),
       tone: 'wall',
       blocks: [
         {
           type: 'grid',
           media: 'spread-04',
           label: l('Retícula', 'Grid'),
-          title: l('Todo apoyado en la misma estructura', 'Everything on the same structure'),
+          title: l('Columnas, márgenes y línea base', 'Columns, margins and baseline'),
           text: l(
-            'Las doce páginas comparten una retícula de tres columnas con márgenes iguales y una línea base de 12 puntos. Cada sección tiene su página maestra. Las fotos y los textos ocupan una, dos o tres columnas, y eso da variedad sin perder el orden.',
-            'All twelve pages share a three-column grid with even margins and a 12-point baseline. Each section has its own master page. Photos and text span one, two or three columns, which adds variety without losing order.',
+            'Todas las páginas usan márgenes iguales y una línea base de 12 puntos. Cada sección tiene su página maestra. Las fotos y los textos ocupan una, dos o tres columnas.',
+            'Every page uses even margins and a 12-point baseline. Each section has its own master page. Photos and text span one, two or three columns.',
           ),
           page: { width: 420, height: 595, margin: 36, columns: [0, 108.28, 119.62, 227.91, 239.24, 347.53], baseline: 12, baselineStart: 36 },
           specs: [
@@ -215,14 +213,13 @@ export const losAndesCaseStudy: CaseStudyData = {
       id: 'tipografia',
       nav: l('Tipografía', 'Type'),
       eyebrow: l('Tipografía', 'Typography'),
-      titleA: l('Títulos que pesan,', 'Heavy headlines,'),
-      titleB: l('texto que se lee', 'readable text'),
+      title: l('*Montserrat* y *Open Sans*', '*Montserrat* and *Open Sans*'),
       tone: 'paper',
       blocks: [
         {
           type: 'typeface',
           label: l('Jerarquía', 'Hierarchy'),
-          title: l('Dos familias, estilos de párrafo', 'Two families, paragraph styles'),
+          title: l('Estilos de párrafo', 'Paragraph styles'),
           text: l(
             'Montserrat arma los niveles de título y Open Sans se ocupa de la lectura. Cada nivel es un estilo de párrafo de InDesign, así que se repite igual en todas las notas.',
             'Montserrat builds the headline levels and Open Sans handles reading. Each level is an InDesign paragraph style, so it repeats the same way in every article.',
@@ -253,7 +250,7 @@ export const losAndesCaseStudy: CaseStudyData = {
           type: 'story',
           media: 'toc',
           label: l('Índice', 'Contents'),
-          title: l('Un índice con sus propios estilos', 'Contents with their own styles'),
+          title: l('Jerarquía de secciones y notas', 'Section and article hierarchy'),
           text: l(
             'El índice tiene tres estilos de párrafo: la sección en Montserrat Black celeste, cada nota en SemiBold con su número de página y los subtítulos en Regular gris. Además, cada página lleva su folio con el nombre de la sección.',
             'The contents page has three paragraph styles: the section in blue Montserrat Black, each article in SemiBold with its page number and the subheads in gray Regular. Each page also carries a folio with the section name.',
@@ -267,11 +264,10 @@ export const losAndesCaseStudy: CaseStudyData = {
       id: 'ritmo',
       nav: l('Ritmo', 'Rhythm'),
       eyebrow: l('Ritmo visual', 'Visual rhythm'),
-      titleA: l('Cambiar el paso', 'Changing pace'),
-      titleB: l('sin perder el hilo', 'without losing the thread'),
+      title: l('*Fotos a sangre* y páginas de texto', '*Full-bleed photos* and text pages'),
       intro: l(
-        'Las páginas alternan fotos a sangre, fondos celestes y páginas de texto en columnas. El celeste de la marca vuelve en títulos, recuadros y el índice, y une las tres secciones.',
-        'Pages alternate full-bleed photos, blue backgrounds and text pages in columns. The magazine’s blue returns in headlines, boxes and the contents page, tying the three sections together.',
+        'Alterné imágenes a página completa, fondos celestes y texto en columnas. El celeste vuelve en títulos, recuadros y el índice, y une las tres secciones.',
+        'I alternated full-page images, blue backgrounds and text in columns. The blue returns in headlines, boxes and the contents page, tying the three sections together.',
       ),
       tone: 'wall',
       blocks: [
@@ -290,7 +286,7 @@ export const losAndesCaseStudy: CaseStudyData = {
           media: 'top5',
           layout: 'wide',
           label: l('Lista numerada', 'Numbered list'),
-          title: l('Top 5, de un vistazo', 'Top 5 at a glance'),
+          title: l('Los cinco destinos del Top 5', 'The Top 5 destinations'),
           text: l(
             'Los números en cuadrados negros ordenan la lectura entre las columnas de texto y las fotos de cada destino, del desierto de Atacama a Torres del Paine.',
             'Numbers in black squares guide the reader between the text columns and the photos of each place, from the Atacama desert to Torres del Paine.',
@@ -300,8 +296,7 @@ export const losAndesCaseStudy: CaseStudyData = {
     },
   ],
   closing: {
-    titleA: l('Los Andes', 'Los Andes'),
-    titleB: l('edición #01', 'issue #01'),
+    title: l('Los Andes, *edición #01*', 'Los Andes, *issue #01*'),
     text: l('Revista de turismo · Trabajo práctico de Diseñomática 4 · 2024', 'Travel magazine · Diseñomática 4 coursework · 2024'),
   },
 }

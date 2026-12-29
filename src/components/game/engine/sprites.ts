@@ -29,6 +29,27 @@ export const SPARK = ['.W.', 'WYW', '.W.']
 /** Michi, el gato naranja de la biblioteca, espiando por la ventana: 9 × 6 */
 export const MICHI_PEEK = ['.o.....o.', 'oOo...oOo', 'oOOOOOOOo', 'oOkOOOkOo', 'oOwwPwwOo', '.ooooooo.']
 
+/** Libro caído: 10 × 5 (B tapa, C franja, H luz del borde, W hojas) */
+export const BOOK = ['HHHHHHHHHH', 'BCBBBBBBBW', 'BCBBBBBBBW', 'BCBBBBBBBW', 'BBBBBBBBBB']
+
+/** Cuadrito con glitch, para la guía de acciones: 9 × 9 */
+export const GLITCH_ICON = ['ooooooooo', 'ommmmmmmo', 'occccoooo', 'oommmmmmo', 'oooooccco', 'ocWcccoco', 'ommmmmmoo', 'oocccccco', 'ooooooooo']
+
+/** Gota de agua sobre las plantas sedientas: 5 × 6 */
+export const DROP = ['..a..', '..a..', '.aaa.', 'aWaaa', 'aaaaa', '.aaa.']
+
+/** Agrega un contorno oscuro de 1 píxel ("o"), como el de Nami: es lo que separa a los objetos del fondo */
+export function outlined(rows: string[]) {
+  const w = rows[0].length
+  const at = (x: number, y: number) => (rows[y]?.[x] ?? '.') !== '.'
+  return Array.from({ length: rows.length + 2 }, (_, y) =>
+    Array.from({ length: w + 2 }, (_, x) => {
+      if (at(x - 1, y - 1)) return rows[y - 1][x - 1]
+      return at(x - 2, y - 1) || at(x, y - 1) || at(x - 1, y - 2) || at(x - 1, y) ? 'o' : '.'
+    }).join(''),
+  )
+}
+
 /** Planta en maceta: contenta y triste (14 × 14) */
 export const PLANT_OK = [
   '.....l....l...',
@@ -91,7 +112,7 @@ export const FONT_BIG: Record<string, string[]> = {
   X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
   Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
   Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
-  '0': ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+  '0': ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
   '1': ['.#.', '##.', '.#.', '.#.', '.#.', '.#.', '###'],
   '2': ['.###.', '#...#', '....#', '...#.', '..#..', '.#...', '#####'],
   '3': ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
@@ -101,7 +122,16 @@ export const FONT_BIG: Record<string, string[]> = {
   '7': ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
   '8': ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
   '9': ['.###.', '#...#', '#...#', '.####', '....#', '....#', '.###.'],
+  // Con tilde: 9 filas, las dos primeras van por encima del renglón (draw.ts)
+  Á: ['...#.', '..#..', '.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  Í: ['..#', '.#.', '###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+  Ú: ['...#.', '..#..', '#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  '¿': ['..#..', '.....', '..#..', '.#...', '#....', '#...#', '.###.'],
+  É: ['...#.', '..#..', '#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+  Ó: ['...#.', '..#..', '.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
   '!': ['#', '#', '#', '#', '#', '.', '#'],
+  '¡': ['#', '.', '#', '#', '#', '#', '#'],
+  '?': ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'],
   '.': ['.', '.', '.', '.', '.', '.', '#'],
   ',': ['.', '.', '.', '.', '.', '#', '#'],
   ':': ['.', '#', '.', '.', '.', '#', '.'],

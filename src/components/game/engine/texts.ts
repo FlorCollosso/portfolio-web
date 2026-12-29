@@ -1,4 +1,4 @@
-// Textos que NAMI.EXE dibuja dentro del canvas (con la fuente de píxeles: solo mayúsculas sin tildes).
+// Textos que NAMI.EXE dibuja dentro del canvas (con la fuente de píxeles: solo mayúsculas).
 // El resto de la interfaz del juego se traduce en src/locales/ (claves game.*).
 
 export interface CanvasText {
@@ -16,13 +16,13 @@ export interface CanvasText {
 
 export const CANVAS_TEXT: Record<'es' | 'en', CanvasText> = {
   es: {
-    phases: ['TURNO DE NAMI', 'GLITCHES!', 'PLANTAS SEDIENTAS', 'ESTRELLAS APAGADAS', 'HORA PICO', 'CAOS TOTAL'],
-    yarnRain: 'LLUVIA DE LANA!',
-    starOff: 'SE APAGO',
+    phases: ['TURNO DE NAMI', '¡GLITCHES!', 'PLANTAS SEDIENTAS', 'ESTRELLAS APAGADAS', 'HORA PICO', 'CAOS TOTAL'],
+    yarnRain: '¡LLUVIA DE LANA!',
+    starOff: 'SE APAGÓ',
     comboBroken: 'COMBO ROTO',
     purr: 'RONRONEO X2',
-    boost: 'BOOST!',
-    combo: 'COMBO X',
+    boost: '¡BOOST!',
+    combo: 'COMBO ',
     chaos: 'CAOS',
   },
   en: {
@@ -32,7 +32,7 @@ export const CANVAS_TEXT: Record<'es' | 'en', CanvasText> = {
     comboBroken: 'COMBO LOST',
     purr: 'PURR X2',
     boost: 'BOOST!',
-    combo: 'COMBO X',
+    combo: 'COMBO ',
     chaos: 'CHAOS',
   },
 }

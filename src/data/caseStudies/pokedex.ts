@@ -3,8 +3,7 @@ import { byCategory, l } from './compact'
 
 // Pokédex: aplicación web personal con React y TypeScript (D:\GitHub\pokedex, iniciada en marzo de 2023).
 // Las imágenes son capturas reales de la aplicación (versión de diciembre de 2026), sin retoques.
-// Sin botón de demo: el dominio que figura en el README ya no existe. Si se vuelve a publicar,
-// alcanza con agregar `live` en portfolioData.ts.
+// El enlace a la web publicada está en links.live (portfolioData.ts).
 
 const desktop = '1440 / 900'
 const mobile = '390 / 844'
@@ -130,20 +129,20 @@ export const pokedexCaseStudy: CaseStudyData = {
   role: l('Diseño de interfaz y desarrollo frontend', 'Interface design and frontend development'),
   type: l('Proyecto personal', 'Personal project'),
   cover: 'listado',
+  heroLive: true,
   media,
   sections: [
     {
       id: 'funcionalidades',
       nav: l('Funcionalidades', 'Features'),
       eyebrow: l('Funcionalidades', 'Features'),
-      titleA: l('Explorar, buscar', 'Explore, search'),
-      titleB: l('y descubrir', 'and discover'),
+      title: l('*Explorar* la Pokédex', '*Exploring* the Pokédex'),
       blocks: [
         {
           type: 'spotlight',
           media: 'filtros',
           label: l('Buscar', 'Search'),
-          title: l('De 649 a los que importan', 'From 649 to the ones that matter'),
+          title: l('Búsqueda y filtros por tipo', 'Search and type filters'),
           text: l(
             'Se busca por nombre o número, se combinan tipos y se ordena por número, nombre o total de estadísticas. El listado se actualiza mientras se eligen los filtros.',
             'Search by name or number, combine types and sort by number, name or total stats. The list updates while filters are being picked.',
@@ -154,7 +153,7 @@ export const pokedexCaseStudy: CaseStudyData = {
           media: 'ficha',
           reverse: true,
           label: l('Conocer', 'Get to know'),
-          title: l('Una ficha con contexto', 'Stats with context'),
+          title: l('Estadísticas frente al promedio', 'Stats against the average'),
           text: l(
             'Cada barra marca el promedio de todos los Pokémon, para saber si un número es alto o bajo. Otras pestañas muestran habilidades, debilidades y evoluciones.',
             'Each bar marks the average of all Pokémon, so you can tell whether a number is high or low. Other tabs show abilities, weaknesses and evolutions.',
@@ -165,7 +164,7 @@ export const pokedexCaseStudy: CaseStudyData = {
           media: 'mapa',
           layout: 'wide',
           label: l('Recorrer', 'Explore'),
-          title: l('Once regiones para explorar', 'Eleven regions to explore'),
+          title: l('Mapa de once regiones', 'A map of eleven regions'),
           text: l(
             'El mapa se arrastra, se acerca y se filtra por tipo de lugar. Al elegir uno aparecen sus Pokémon, con niveles y métodos. Como PokéAPI no publica coordenadas, el terreno se genera por código: es un esquema, no la geografía oficial.',
             'The map can be dragged, zoomed and filtered by kind of place. Picking one shows its Pokémon, with levels and methods. PokéAPI doesn’t publish coordinates, so the terrain is generated in code: it’s a diagram, not the official geography.',
@@ -177,12 +176,11 @@ export const pokedexCaseStudy: CaseStudyData = {
       id: 'interfaz',
       nav: l('Interfaz', 'Interface'),
       eyebrow: l('Diseño de interfaz', 'Interface design'),
-      titleA: l('El tipo', 'Each type'),
-      titleB: l('define el color', 'sets the colour'),
+      title: l('El tipo define *el color*', 'Each type sets *the color*'),
       tone: 'wall',
       intro: l(
         'Fuego es naranja, fantasma es violeta. El color del tipo principal pasa de la tarjeta a toda la ficha, sobre una base fija de azul noche y rojo Pokéball.',
-        'Fire is orange, ghost is purple. The main type’s colour carries over from the card to the whole page, on a constant base of midnight blue and Poké Ball red.',
+        'Fire is orange, ghost is purple. The main type’s color carries over from the card to the whole page, on a constant base of midnight blue and Poké Ball red.',
       ),
       blocks: [
         {
@@ -196,7 +194,7 @@ export const pokedexCaseStudy: CaseStudyData = {
           type: 'phones',
           media: ['movil-listado', 'movil-ficha', 'movil-filtros'],
           label: l('Responsive', 'Responsive'),
-          title: l('Pensada también para el pulgar', 'Made for thumbs too'),
+          title: l('Uso en el celular', 'On mobile'),
           text: l(
             'En el celular, los filtros suben desde abajo y pasar de un Pokémon a otro queda siempre a mano, al pie de la pantalla.',
             'On a phone, filters slide up from the bottom, and moving between Pokémon is always within reach at the foot of the screen.',
@@ -208,8 +206,7 @@ export const pokedexCaseStudy: CaseStudyData = {
       id: 'desarrollo',
       nav: l('Desarrollo', 'Development'),
       eyebrow: l('Desarrollo frontend', 'Frontend development'),
-      titleA: l('Muchos datos,', 'Lots of data,'),
-      titleB: l('pocas esperas', 'little waiting'),
+      title: l('*Datos* de PokéAPI', '*Data* from PokéAPI'),
       intro: l(
         'PokéAPI aporta descripciones, evoluciones, objetos y encuentros. El listado inicial sale de un archivo público aparte, que trae todos los Pokémon en un solo pedido.',
         'PokéAPI provides descriptions, evolutions, items and encounters. The initial list comes from a separate public file that brings every Pokémon in a single request.',
@@ -219,7 +216,7 @@ export const pokedexCaseStudy: CaseStudyData = {
           type: 'needs',
           items: [
             {
-              title: l('No pedir dos veces', 'Never ask twice'),
+              title: l('Caché de respuestas', 'Response cache'),
               text: l(
                 'Un hook propio guarda cada respuesta mientras la app está abierta. Volver al listado o a una ficha ya vista es inmediato.',
                 'A custom hook keeps every response while the app is open. Going back to the list or to a page already seen is instant.',
@@ -233,7 +230,7 @@ export const pokedexCaseStudy: CaseStudyData = {
               ),
             },
             {
-              title: l('Cargar por partes', 'Load in parts'),
+              title: l('Carga progresiva', 'Progressive loading'),
               text: l(
                 'El listado suma tarjetas a medida que se baja, y el código del mapa y de los objetos se descarga recién al entrar.',
                 'The list adds cards as you scroll, and the code for the map and the items is only downloaded when you open them.',
@@ -247,18 +244,16 @@ export const pokedexCaseStudy: CaseStudyData = {
       id: 'resultado',
       nav: l('Resultado', 'Result'),
       eyebrow: l('Resultado', 'Result'),
-      titleA: l('Tres secciones,', 'Three sections,'),
-      titleB: l('un mismo sistema', 'one system'),
+      title: l('Componentes *compartidos*', '*Shared* components'),
       intro: l(
         'Pokémon, mapa y objetos comparten buscador, paneles, colores y estados de carga y error. La mochila reúne más de 2.200 objetos con la misma lógica que el listado.',
-        'Pokémon, map and items share the same search field, panels, colours, and loading and error states. The bag holds more than 2,200 items and works just like the list.',
+        'Pokémon, map and items share the same search field, panels, colors, and loading and error states. The bag holds more than 2,200 items and works just like the list.',
       ),
       blocks: [{ type: 'gallery', items: [{ id: 'mochila', span: 'full' }] }],
     },
   ],
   closing: {
-    titleA: l('Ver cómo', 'See how'),
-    titleB: l('está hecha', 'it’s built'),
+    title: l('Probar la *Pokédex*', 'Try the *Pokédex*'),
     text: l(
       'Proyecto personal, sin relación oficial con Pokémon. Ilustraciones y sprites: PokéAPI y Pokémon Database.',
       'Personal project, not affiliated with Pokémon. Illustrations and sprites: PokéAPI and Pokémon Database.',

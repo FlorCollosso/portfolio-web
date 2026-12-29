@@ -744,6 +744,13 @@ dialog[data-closing]::backdrop {
   overflow: visible;
 }
 
+/* Con lugar de sobra, la pantalla mide 512 px: cada píxel del juego ocupa 2 × 2 exactos (3 × 3 o 4 × 4 en pantallas más densas) */
+@media (min-width: 40rem) and (min-height: 55rem) and (pointer: fine) {
+  .mq-dialog {
+    --mq-w: 608.32px;
+  }
+}
+
 .mq-console {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -822,8 +829,13 @@ dialog[data-closing]::backdrop {
   font-size: 1.05em;
   transition: background-color 150ms;
 }
-.mq-icon:hover {
-  background: rgb(255 255 255 / 0.7);
+@media (hover: hover) {
+  .mq-icon:hover {
+    background: rgb(255 255 255 / 0.7);
+  }
+}
+.mq-icon:active {
+  scale: 0.92;
 }
 
 .mq-bezel {
@@ -867,14 +879,6 @@ dialog[data-closing]::backdrop {
 }
 
 
-.mq-big {
-  font-size: 7cqw;
-  font-weight: 800;
-  line-height: 1.1;
-  color: #f1d1d1;
-  text-shadow: 0.6cqw 0.6cqw 0 #93354f;
-}
-
 /* ————— Pantallas informativas (inicio y pausa) —————
    Ocupan toda la pantalla sin cambiar su tamaño. En el inicio, el canvas de fondo muestra el título y a Nami. */
 .mq-info {
@@ -908,9 +912,17 @@ dialog[data-closing]::backdrop {
 .mq-info-pause .mq-info-body {
   gap: var(--sp-3);
 }
-.mq-pause-title {
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Títulos con la fuente de píxeles del juego; el texto corrido queda en monoespaciada, que se lee mejor en chico */
+.mq-px {
+  display: block;
+  height: calc(0.6cqw * var(--rows, 8));
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.mq-px-big {
+  height: calc(1cqw * var(--rows, 8));
 }
 .mq-info b,
 .mq-strip b {
@@ -975,7 +987,28 @@ dialog[data-closing]::backdrop {
   color: #f2abbc;
 }
 .mq-action {
+  display: grid;
+  grid-template-columns: 5cqw minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.8cqw;
+  row-gap: 0.4cqw;
   border-left: 0.7cqw solid var(--accent);
+  padding-inline: 1.8cqw 1cqw;
+}
+/* Sprites del juego al lado de cada acción */
+.mq-action-icons {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8cqw;
+}
+.mq-action-icons img {
+  width: 4.4cqw;
+  height: 3.6cqw;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 .mq-action-name {
   font-weight: 700;
@@ -1056,7 +1089,7 @@ dialog[data-closing]::backdrop {
   gap: 1.6cqw;
 }
 .mq-strip .mq-action {
-  padding: 1.2cqw 2.6cqw;
+  padding: 1cqw 1cqw 1cqw 1.8cqw;
   font-size: 2.75cqw;
 }
 .mq-strip .mq-controls {
@@ -1080,16 +1113,6 @@ dialog[data-closing]::backdrop {
   flex-direction: column;
   align-items: center;
   gap: 1.4cqw;
-}
-.mq-result-status {
-  font-size: 3.6cqw;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #f1d1d1;
-}
-.is-record .mq-result-status {
-  color: #ffd27a;
 }
 .mq-score-wrap {
   position: relative;
@@ -1234,6 +1257,7 @@ dialog[data-closing]::backdrop {
   display: grid;
   place-items: center;
   background: rgb(10 9 18 / 0.72);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   padding: var(--sp-4);
 }
 .mq-confirm-card {
@@ -1252,9 +1276,7 @@ dialog[data-closing]::backdrop {
     0 2cqw 0 1.2cqw rgb(0 0 0 / 0.35);
 }
 .mq-confirm-title {
-  font-size: 4cqw;
-  font-weight: 800;
-  color: #f1d1d1;
+  max-width: 100%;
 }
 .mq-confirm-text {
   font-size: 3.1cqw;
@@ -1280,8 +1302,10 @@ dialog[data-closing]::backdrop {
   color: #f1d1d1;
   box-shadow: inset 0 0 0 0.5cqw rgb(241 209 209 / 0.55);
 }
-.mq-btn.mq-btn-ghost:hover {
-  background: rgb(241 209 209 / 0.12);
+@media (hover: hover) {
+  .mq-btn.mq-btn-ghost:hover {
+    background: rgb(241 209 209 / 0.12);
+  }
 }
 
 .mq-btn {
@@ -1301,8 +1325,10 @@ dialog[data-closing]::backdrop {
     transform 80ms,
     filter 150ms;
 }
-.mq-btn:hover {
-  filter: brightness(1.06);
+@media (hover: hover) {
+  .mq-btn:hover {
+    filter: brightness(1.06);
+  }
 }
 .mq-btn:active {
   transform: translateY(0.6cqw);
@@ -1327,13 +1353,22 @@ dialog[data-closing]::backdrop {
   justify-content: space-between;
   padding: 0.9em 0.3em 0;
 }
-.mq-pad button {
+/* Solo el joystick y A/B retienen el dedo; el resto de la consola se puede desplazar */
+.mq-dpad,
+.mq-dpad button,
+.mq-ab button {
   touch-action: none;
+}
+.mq-pad,
+.mq-pad button {
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .mq-dpad {
+  position: relative;
   display: grid;
   grid-template-rows: repeat(3, 2.7em);
   grid-template-columns: repeat(3, 2.7em);
@@ -1369,8 +1404,16 @@ dialog[data-closing]::backdrop {
 .mq-dpad-mid {
   grid-area: mid;
 }
-.mq-dpad-btn:active {
+.mq-dpad[data-up] .mq-dpad-up,
+.mq-dpad[data-down] .mq-dpad-down,
+.mq-dpad[data-left] .mq-dpad-left,
+.mq-dpad[data-right] .mq-dpad-right {
   background: #47434d;
+  color: #fff4f6;
+}
+/* La palanca del joystick solo aparece en pantallas táctiles */
+.mq-knob {
+  display: none;
 }
 
 /* RESET al lado de START: mismo botón alargado, un tono más oscuro */
@@ -1445,7 +1488,7 @@ dialog[data-closing]::backdrop {
     inset 0 0.2em 0 rgb(255 255 255 / 0.3),
     0 0.3em 0 #8a5a66;
 }
-.mq-b:active {
+.mq-b[data-pressed] {
   translate: 0 0.2em;
   box-shadow: inset 0 0.2em 0 rgb(255 255 255 / 0.3);
 }
@@ -1462,7 +1505,7 @@ dialog[data-closing]::backdrop {
     inset 0 0.2em 0 rgb(255 255 255 / 0.3),
     0 0.3em 0 #93354f;
 }
-.mq-a:active {
+.mq-a[data-pressed] {
   translate: 0 0.2em;
   box-shadow: inset 0 0.2em 0 rgb(255 255 255 / 0.3);
 }
@@ -1471,6 +1514,236 @@ dialog[data-closing]::backdrop {
 .mq-icon:focus-visible {
   outline: 2px solid #93354f;
   outline-offset: 2px;
+}
+
+/* ————— Consola en pantallas táctiles —————
+   La pantalla del juego mide lo mismo que en la versión con mouse (30.3 × 34.24em). Lo que crece es la consola,
+   hacia abajo, para que los controles midan 44px o más. Si no entra a lo alto, la ventana se desplaza. */
+@media (pointer: coarse) {
+  .mq-dialog {
+    max-height: 100dvh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .mq-console {
+    grid-template-rows: auto;
+    aspect-ratio: auto;
+    padding-top: 0.4em;
+  }
+  .mq-screen {
+    height: 34.2375em;
+  }
+
+  /* Barra superior: el círculo se ve casi igual, el área que responde es de 44px */
+  .mq-head {
+    gap: 0;
+    padding: 0 0 0.2em 0.25em;
+  }
+  .mq-icon {
+    position: relative;
+    z-index: 0;
+    width: max(44px, 2.25em);
+    height: max(44px, 2.25em);
+    background: none;
+    font-size: max(15px, 1.05em);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mq-icon::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 5px;
+    border-radius: inherit;
+    background: rgb(255 255 255 / 0.45);
+  }
+  .mq-icon:active::before {
+    background: rgb(255 255 255 / 0.85);
+  }
+
+  /* Botonera: joystick a la izquierda, A/B a la derecha y START/RESET aparte, abajo */
+  .mq-pad {
+    display: grid;
+    grid-template:
+      'move ab' auto
+      'sys sys' auto / auto auto;
+    row-gap: 6px;
+    padding: 14px 4px 0;
+  }
+  .mq-dpad {
+    --cell: max(44px, 2.7em);
+    grid-area: move;
+    grid-template-rows: repeat(3, var(--cell));
+    grid-template-columns: repeat(3, var(--cell));
+    justify-self: start;
+  }
+  .mq-dpad::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    background: rgb(138 90 102 / 0.2);
+    box-shadow: inset 0 3px 0 rgb(138 90 102 / 0.22);
+  }
+  .mq-dpad-btn,
+  .mq-dpad-mid {
+    position: relative;
+    font-size: max(12px, 0.8em);
+  }
+  /* Las flechas van hacia la punta, para que la palanca no las tape */
+  .mq-dpad-up {
+    place-items: start center;
+    padding-top: 7px;
+  }
+  .mq-dpad-down {
+    place-items: end center;
+    padding-bottom: 7px;
+  }
+  .mq-dpad-left {
+    place-items: center start;
+    padding-left: 7px;
+  }
+  .mq-dpad-right {
+    place-items: center end;
+    padding-right: 7px;
+  }
+  .mq-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: calc(var(--cell) * 1.12);
+    height: calc(var(--cell) * 1.12);
+    margin: calc(var(--cell) * -0.56) 0 0 calc(var(--cell) * -0.56);
+    border-radius: 999px;
+    background: #b98a92;
+    box-shadow:
+      inset 0 3px 0 rgb(255 255 255 / 0.3),
+      inset 0 0 0 7px #b98a92,
+      inset 0 0 0 9px #a07780,
+      0 4px 0 #8a5a66;
+    pointer-events: none;
+    transition: transform 140ms var(--ease-soft);
+  }
+  /* Mientras se lo sostiene sigue al pulgar sin demora */
+  .mq-dpad[data-held] .mq-knob {
+    background: #c4959d;
+    transition: none;
+  }
+
+  .mq-ab {
+    grid-area: ab;
+    align-self: center;
+    justify-self: end;
+    gap: 12px;
+    margin-right: 4px;
+  }
+  .mq-b {
+    width: max(54px, 3.3em);
+    height: max(54px, 3.3em);
+    margin-top: 22px;
+    font-size: max(16px, 1em);
+  }
+  .mq-a {
+    width: max(62px, 3.6em);
+    height: max(62px, 3.6em);
+    font-size: max(18px, 1.1em);
+  }
+
+  .mq-sys {
+    grid-area: sys;
+    justify-self: center;
+    gap: 22px;
+  }
+  /* El cartelito va dentro del área del botón */
+  .mq-sys-col {
+    position: relative;
+  }
+  .mq-pill {
+    width: 64px;
+    height: 44px;
+    padding-bottom: 14px;
+    touch-action: manipulation;
+  }
+  .mq-pill span {
+    width: 34px;
+    height: 11px;
+    rotate: -12deg;
+  }
+  .mq-sys-label {
+    position: absolute;
+    bottom: 3px;
+    font-size: 9px;
+    pointer-events: none;
+  }
+
+  /* Botones dentro de la pantalla: más altos, con el lugar que sobraba en cada menú */
+  .mq-btn {
+    position: relative;
+    margin-block: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mq-btn::after {
+    content: '';
+    position: absolute;
+    inset: -1.5cqw -1cqw;
+  }
+  .mq-info-title .mq-btn-main {
+    min-height: 14cqw;
+    padding-inline: 12cqw;
+  }
+  .mq-info-pause .mq-end-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .mq-info-pause .mq-btn,
+  .mq-confirm .mq-btn {
+    min-height: 14cqw;
+  }
+  .mq-info-pause .mq-btn-main {
+    padding-inline: 6cqw;
+  }
+  .mq-confirm .mq-btn {
+    min-width: 46cqw;
+  }
+  .mq-info-over .mq-btn {
+    min-height: 10.6cqw;
+  }
+  .mq-info-over .mq-btn-main {
+    min-width: 50cqw;
+  }
+}
+
+/* Con el dispositivo acostado, los controles van a los costados de la pantalla: uno por pulgar */
+@media (pointer: coarse) and (orientation: landscape) and (min-width: 540px) {
+  .mq-dialog {
+    width: fit-content;
+  }
+  .mq-console {
+    grid-template:
+      'head head head' auto
+      'move screen ab' 1fr
+      'move screen sys' auto / auto 34em auto;
+    column-gap: 14px;
+  }
+  .mq-head {
+    grid-area: head;
+  }
+  .mq-bezel {
+    grid-area: screen;
+  }
+  .mq-pad {
+    display: contents;
+  }
+  .mq-dpad {
+    align-self: center;
+    margin-left: 6px;
+  }
+  .mq-sys {
+    gap: 4px;
+  }
 }
 
 /* Encendido de la consolita de la biblioteca antes de abrir el juego */
@@ -1758,4 +2031,42 @@ dialog[data-closing]::backdrop {
   --color-teal-deep: #aeb6d3;
   --color-rose-soft: #3a1715;
   --color-rose-deep: #ff8f85;
+}
+
+/* Gotas de Oasis: el verde oasis (#546145), el marfil y el ámbar (#D98C42) de las cajas */
+[data-case-theme='oasis'] {
+  --color-teal: #bcc5ae;
+  --color-teal-soft: #ebe9da;
+  --color-teal-deep: #546145;
+  --color-rose: #d98c42;
+  --color-rose-soft: #f8ead9;
+  --color-rose-deep: #9d482e;
+  --color-on-accent: #1d1d1b;
+}
+
+:root[data-theme='dark'] [data-case-theme='oasis'] {
+  --color-teal: #46523a;
+  --color-teal-soft: #262d20;
+  --color-teal-deep: #bcc5ae;
+  --color-rose-soft: #35220f;
+  --color-rose-deep: #eba864;
+}
+
+/* RAISSË: el violeta de Lavanda y el ámbar de Miel y Cera de Abejas */
+[data-case-theme='raisse'] {
+  --color-teal: #ecc57c;
+  --color-teal-soft: #eeebfa;
+  --color-teal-deep: #8a5510;
+  --color-rose: #a874b0;
+  --color-rose-soft: #f3eaf5;
+  --color-rose-deep: #6d3787;
+  --color-on-accent: #1d1d1b;
+}
+
+:root[data-theme='dark'] [data-case-theme='raisse'] {
+  --color-teal: #6b4a17;
+  --color-teal-soft: #272238;
+  --color-teal-deep: #ecb75a;
+  --color-rose-soft: #2f1f38;
+  --color-rose-deep: #d3a5e2;
 }

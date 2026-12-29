@@ -36,6 +36,8 @@ export interface ProjectLinks {
   code?: string
   caseStudy?: string
   prototype?: string
+  /** Visor 3D propio, dentro de public/ */
+  model?: string
 }
 
 export interface Project {

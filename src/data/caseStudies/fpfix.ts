@@ -44,7 +44,7 @@ const media: CaseMediaItem[] = [
       ratio: '2400 / 2181',
       alt: l(
         'Logo final de FPfix sobre fondo oscuro: una F gris y una P en degradé violeta a celeste, un celular con una llave y la palabra FIX debajo',
-        'Final FPfix logo on a dark background: a grey F and a violet-to-cyan gradient P, a phone holding a wrench and the word FIX below',
+        'Final FPfix logo on a dark background: a gray F and a violet-to-cyan gradient P, a phone holding a wrench and the word FIX below',
       ),
       title: l('Logo final', 'Final logo'),
     },
@@ -83,8 +83,8 @@ export const fpfixCaseStudy: CaseStudyData = {
   compact: true,
   basePath: '/images/projects/fpfix',
   subtitle: l(
-    'Logotipo para un servicio técnico de celulares: de los primeros bocetos a la marca aplicada en redes y papelería.',
-    'A logo for a phone repair service: from the first sketches to the mark on social media and stationery.',
+    'Logotipo para un servicio técnico de celulares, con su aplicación en Facebook y en la tarjeta personal.',
+    'A logo for a phone repair service, applied to a Facebook cover and a business card.',
   ),
   disciplines: [l('Logotipo', 'Logo design'), l('Identidad', 'Identity'), l('Illustrator', 'Illustrator')],
   role: l('Diseño de identidad', 'Identity design'),
@@ -96,11 +96,10 @@ export const fpfixCaseStudy: CaseStudyData = {
       id: 'bocetos',
       nav: l('Bocetos', 'Sketches'),
       eyebrow: l('Exploración', 'Exploration'),
-      titleA: l('Antes del', 'Before the'),
-      titleB: l('logo final', 'final logo'),
+      title: l('Seis *bocetos*', 'Six *sketches*'),
       intro: l(
-        'Seis caminos en Illustrator: un ícono de encendido, monogramas FP con un celular, una F plegada y un círculo con una llave, en rosa y en azul.',
-        'Six directions in Illustrator: a power icon, FP monograms with a phone, a folded F and a circle with a wrench, in pink and in blue.',
+        'Probé en Illustrator un ícono de encendido, monogramas FP con un celular, una F plegada y un círculo con una llave, en rosa y en azul.',
+        'In Illustrator I tried a power icon, FP monograms with a phone, a folded F and a circle with a wrench, in pink and in blue.',
       ),
       blocks: [
         {
@@ -113,8 +112,7 @@ export const fpfixCaseStudy: CaseStudyData = {
       id: 'logo',
       nav: l('Logo', 'Logo'),
       eyebrow: l('Decisiones de diseño', 'Design decisions'),
-      titleA: l('Las iniciales', 'The initials'),
-      titleB: l('cuentan el servicio', 'tell the service'),
+      title: l('*Construcción* del logo', 'How the logo is *built*'),
       tone: 'wall',
       blocks: [
         {
@@ -138,17 +136,17 @@ export const fpfixCaseStudy: CaseStudyData = {
               ),
             },
             {
-              title: l('El color marca el ritmo', 'Colour sets the rhythm'),
+              title: l('Degradé en la P y la X', 'Gradient on the P and the X'),
               text: l(
                 'La F queda neutra y el degradé aparece solo en la P y en la X de FIX, así la lectura salta de arriba a abajo.',
                 'The F stays neutral and the gradient appears only on the P and the X in FIX, so the eye jumps from top to bottom.',
               ),
             },
             {
-              title: l('Dos fondos', 'Two backgrounds'),
+              title: l('Versiones clara y oscura', 'Light and dark versions'),
               text: l(
                 'Una versión con la F gris para fondos oscuros y otra con la F negra para fondos claros, las dos con la bajada “Servicio técnico”.',
-                'One version with a grey F for dark backgrounds and one with a black F for light ones, both with the “Servicio técnico” tagline.',
+                'One version with a gray F for dark backgrounds and one with a black F for light ones, both with the “Servicio técnico” tagline.',
               ),
             },
           ],
@@ -165,15 +163,14 @@ export const fpfixCaseStudy: CaseStudyData = {
     {
       id: 'aplicaciones',
       nav: l('Aplicaciones', 'Applications'),
-      eyebrow: l('Resultado', 'Result'),
-      titleA: l('La marca', 'The brand'),
-      titleB: l('aplicada', 'in use'),
+      eyebrow: l('Aplicaciones', 'Applications'),
+      title: l('Tarjeta y portada de *Facebook*', 'Business card and *Facebook* cover'),
       blocks: [
         {
           type: 'spotlight',
           media: 'tarjeta',
           label: l('Tarjeta', 'Business card'),
-          title: l('La X se vuelve franja', 'The X becomes a stripe'),
+          title: l('Diagonales tomadas de la X', 'Diagonals taken from the X'),
           text: l(
             'Sobre el negro de la marca, el logo va al centro y las diagonales celestes de las esquinas repiten el corte de la X. La portada de Facebook, arriba, usa el mismo recurso.',
             'On the brand’s black, the logo sits in the centre and the light-blue diagonals in the corners echo the cut of the X. The Facebook cover, at the top, uses the same device.',
@@ -182,5 +179,5 @@ export const fpfixCaseStudy: CaseStudyData = {
       ],
     },
   ],
-  closing: { titleA: l('FPfix', 'FPfix'), titleB: l('servicio técnico', 'phone repair'), text: l('', '') },
+  closing: { title: l('FPfix', 'FPfix'), text: l('', '') },
 }

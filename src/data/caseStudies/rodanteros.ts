@@ -292,8 +292,8 @@ export const rodanterosCaseStudy: CaseStudyData = {
   theme: 'rodanteros',
   basePath: '/images/projects/rodanteros',
   subtitle: l(
-    'Una propuesta de aplicación móvil para viajeros en motorhomes, vans y campers, pensada para facilitar la planificación de rutas, descubrir lugares y conectar con otros viajeros.',
-    'A mobile app concept for people traveling in motorhomes, vans and campers, designed to make route planning easier, help them discover places and connect them with other travelers.',
+    'Propuesta de aplicación móvil para quienes viajan en motorhomes, vans y campers: planificación de rutas, mapa de lugares y comunidad.',
+    'A mobile app concept for people traveling in motorhomes, vans and campers: route planning, a map of places and a community.',
   ),
   disciplines: [l('Diseño UX/UI', 'UX/UI design')],
   role: l('Investigación, diseño UX/UI y prototipado', 'Research, UX/UI design and prototyping'),
@@ -307,11 +307,10 @@ export const rodanterosCaseStudy: CaseStudyData = {
       id: 'proyecto',
       nav: l('Proyecto', 'Overview'),
       eyebrow: l('El proyecto', 'The project'),
-      titleA: l('Diseñar para quienes llevan', 'Designing for people who'),
-      titleB: l('su casa a todas partes', 'take their home everywhere'),
+      title: l('Un lago *escondido*', 'A *hidden* lake'),
       intro: l(
-        'La idea nació de un viaje en casa rodante: un lago escondido que conocí gracias a la recomendación de otro viajero. Rodanteros busca que esas recomendaciones no dependan de la suerte.',
-        'The idea came from an RV trip: a hidden lake I found thanks to another traveler’s tip. Rodanteros aims to make those tips something you don’t have to stumble upon by luck.',
+        'En un viaje en casa rodante conocí un lago escondido porque otro viajero me lo recomendó. Con Rodanteros busqué que esas recomendaciones no dependieran de la suerte.',
+        'On an RV trip I found a hidden lake because another traveler told me about it. With Rodanteros I wanted those tips not to depend on luck.',
       ),
       tone: 'paper',
       blocks: [
@@ -339,15 +338,15 @@ export const rodanterosCaseStudy: CaseStudyData = {
             {
               title: l('El objetivo', 'The goal'),
               text: l(
-                'Facilitar la planificación del viaje, descubrir lugares únicos y conectar con otros viajeros o familias viajeras.',
-                'Make trip planning easier, help people discover unique places and connect them with other travelers and traveling families.',
+                'Facilitar la planificación del viaje, la búsqueda de lugares y el contacto con otros viajeros o familias.',
+                'Make it easier to plan the trip, find places and meet other travelers and families.',
               ),
             },
             {
               title: l('La propuesta', 'The concept'),
               text: l(
-                'Una app con mapa interactivo, planificación de rutas, una comunidad activa y recursos pensados para casas rodantes.',
-                'An app with an interactive map, route planning, an active community and resources built for RVs.',
+                'Una app con mapa interactivo, planificación de rutas, una comunidad y recursos para casas rodantes.',
+                'An app with an interactive map, route planning, a community and resources for RVs.',
               ),
             },
           ],
@@ -359,8 +358,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
       id: 'investigacion',
       nav: l('Investigación', 'Research'),
       eyebrow: l('Investigación', 'Research'),
-      titleA: l('Entender', 'Understanding'),
-      titleB: l('al viajero', 'the traveler'),
+      title: l('¿Cómo planifican hoy *sus viajes*?', 'How do people plan *these trips* today?'),
       intro: l(
         'Trabajé con Design Thinking. Antes de dibujar una pantalla, busqué qué dicen los usuarios de apps parecidas, cómo se mueve la comunidad rodantera y qué espera quien viaja así.',
         'I followed Design Thinking. Before drawing a single screen, I looked at what users say about similar apps, how the RV community gets together and what people who travel this way expect.',
@@ -398,8 +396,8 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'insights',
           label: l('Hallazgos', 'Findings'),
-          title: l('Tres hallazgos que guiaron el diseño', 'Three findings that shaped the design'),
-          text: l('Cada uno se tradujo en una decisión concreta del producto.', 'Each one turned into a concrete product decision.'),
+          title: l('Tres hallazgos y sus decisiones', 'Three findings and their decisions'),
+          text: l('Cada uno respalda una función de la app.', 'Each one backs up a feature in the app.'),
           items: [
             {
               evidence: l('Reseñas · Google Maps y Lambus', 'Reviews · Google Maps & Lambus'),
@@ -415,8 +413,8 @@ export const rodanterosCaseStudy: CaseStudyData = {
             {
               evidence: l('Definición del problema · Entrevistas', 'Problem framing · Interviews'),
               finding: l(
-                'Las comunidades existen, pero están dispersas. Quienes viajan valoran la conexión con otros viajeros para recibir recomendaciones y compartir experiencias.',
-                'Communities exist, but they’re scattered. Travelers value connecting with others to get recommendations and share experiences.',
+                'Quienes viajan valoran el contacto con otros viajeros para recibir recomendaciones y compartir experiencias.',
+                'People on the road value contact with other travelers to get recommendations and share experiences.',
               ),
               decision: l(
                 'Comunidad y mapa conviven en la misma app: el inicio es un feed de viajeros y el mapa está a un toque en la navegación inferior.',
@@ -442,19 +440,18 @@ export const rodanterosCaseStudy: CaseStudyData = {
     {
       id: 'proceso',
       nav: l('Proceso UX', 'UX Process'),
-      eyebrow: l('Del problema a la solución', 'From problem to solution'),
-      titleA: l('Ordenar antes', 'Organizing before'),
-      titleB: l('de dibujar', 'drawing'),
+      eyebrow: l('Proceso UX', 'UX process'),
+      title: l('*Definición* del producto', '*Defining* the product'),
       intro: l(
-        'Con los hallazgos definí para quién diseñaba, qué tenía que existir primero y cómo se iba a encontrar cada cosa.',
-        'With the findings in hand, I defined who I was designing for, what had to exist first and how people would find each thing.',
+        'Con los hallazgos definí para quién diseñaba, qué funciones entraban primero y cómo se organizaban.',
+        'With the findings I defined who I was designing for, which features came first and how they were organized.',
       ),
       tone: 'rose',
       blocks: [
         {
           type: 'personas',
           label: l('User personas', 'User personas'),
-          title: l('Dos viajeros, dos formas de planificar', 'Two travelers, two ways of planning'),
+          title: l('Graciela y Mateo', 'Graciela and Mateo'),
           text: l('Basadas en la investigación, cada una con su punto de vista (POV).', 'Grounded in the research, each with their own point of view (POV).'),
           items: [
             {
@@ -489,7 +486,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'priorities',
           label: l('MVP', 'MVP'),
-          title: l('Qué tenía que existir primero', 'What had to exist first'),
+          title: l('Funciones de la primera versión', 'Features in the first version'),
           text: l('Separé lo imprescindible de lo deseable para enfocar la primera versión.', 'I split must-haves from nice-to-haves to keep the first version focused.'),
           must: [
             l('Registro e inicio de sesión', 'Sign-up and sign-in'),
@@ -518,10 +515,10 @@ export const rodanterosCaseStudy: CaseStudyData = {
           media: 'card-sorting',
           compact: true,
           label: l('Card sorting', 'Card sorting'),
-          title: l('Agrupar como piensan los usuarios', 'Grouping the way users think'),
+          title: l('Agrupación de funciones', 'Feature clusters'),
           text: l(
-            'Un card sorting mostró qué funciones se perciben juntas. Las agrupaciones más claras:',
-            'A card sort showed which features people see as belonging together. The clearest clusters:',
+            'Estos fueron los grupos más claros del card sorting:',
+            'These were the clearest clusters from the card sort:',
           ),
           points: [
             l('Mapa, Ruta, Nueva ruta, Alertas de tráfico y Destinos', 'Map, Route, New route, Traffic alerts and Destinations'),
@@ -532,7 +529,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'tree',
           label: l('Arquitectura de información', 'Information architecture'),
-          title: l('Cuatro puertas de entrada', 'Four ways in'),
+          title: l('Estructura de la app', 'App structure'),
           text: l(
             'Con los resultados armé el árbol de una versión de lanzamiento. Sus cuatro ramas se convirtieron en la navegación inferior: Inicio, Mapa, Inbox (el chat) y Perfil (el usuario).',
             'From the results I built the tree for a launch version. Its four branches became the bottom navigation: Home, Map, Inbox (chat) and Profile (user).',
@@ -613,7 +610,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'evolution',
           label: l('Wireframes', 'Wireframes'),
-          title: l('Del papel a Figma', 'From paper to Figma'),
+          title: l('Registro y mapa en tres etapas', 'Sign-up and map in three stages'),
           text: l(
             'Primero bocetos a mano, después media fidelidad en Figma y, al aplicar los patrones de diseño, alta fidelidad. Algunas pantallas cambiaron bastante en el camino.',
             'Hand sketches first, then mid-fidelity in Figma and, once the design patterns were applied, high fidelity. Some screens changed quite a bit along the way.',
@@ -631,11 +628,10 @@ export const rodanterosCaseStudy: CaseStudyData = {
       id: 'interfaz',
       nav: l('Interfaz', 'UI Design'),
       eyebrow: l('Diseño de interfaz', 'UI design'),
-      titleA: l('Fucsia para', 'Fuchsia to'),
-      titleB: l('marcar el camino', 'mark the way'),
+      title: l('Material Design en *tema oscuro*', 'Material Design in a *dark theme*'),
       intro: l(
-        'Tomé Material Design como marco y apps conocidas como referencia, como el mapa de Google Maps. El fucsia marca las acciones principales sobre superficies oscuras.',
-        'I used Material Design as the framework and well-known apps as references, such as the Google Maps map. Fuchsia marks the main actions on dark surfaces.',
+        'Tomé como referencia apps conocidas, por ejemplo el mapa de Google Maps. El fucsia marca las acciones principales.',
+        'I used well-known apps as references, such as the Google Maps map. Fuchsia marks the main actions.',
       ),
       tone: 'night',
       blocks: [
@@ -653,10 +649,10 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'palette',
           label: l('Paleta · tema oscuro', 'Palette · dark theme'),
-          title: l('Un solo acento sobre la noche', 'One accent against the night'),
+          title: l('Fucsia como único acento', 'Fuchsia as the only accent'),
           text: l(
-            'Dos temas, claro y oscuro, armados con los roles de color de Material Design. La app usa el oscuro, con el fucsia como único color fuerte.',
-            'Two themes, light and dark, built on Material Design color roles. The app uses the dark one, with fuchsia as its only strong color.',
+            'Armé dos temas, claro y oscuro, con los roles de color de Material Design. La app usa el oscuro.',
+            'I built two themes, light and dark, on Material Design color roles. The app uses the dark one.',
           ),
           note: l('el rosa, por la aventura', 'pink, for adventure'),
           colors: [
@@ -671,7 +667,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
           type: 'story',
           media: 'material',
           label: l('Patrones de diseño', 'Design patterns'),
-          title: l('Componentes que ya se conocen', 'Components people already know'),
+          title: l('Grilla y componentes', 'Grid and components'),
           text: l(
             'Grilla con márgenes de 16 px, columnas de 20 px y calles de 8 px. Barra superior, cards, botón flotante y navegación inferior siguen Material Design, para que la app se entienda sin explicaciones.',
             'A grid with 16 px margins, 20 px columns and 8 px gutters. Top app bar, cards, floating action button and bottom navigation follow Material Design, so the app makes sense without explanations.',
@@ -682,7 +678,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'flow',
           label: l('Planificar', 'Plan'),
-          title: l('Del buscador al viaje', 'From search to trip'),
+          title: l('Armar una ruta con paradas', 'Building a route with stops'),
           text: l(
             'Buscar, ver el destino, sumarlo como parada y salir. La ruta muestra tiempo, distancia y si es apta para vehículos grandes.',
             'Search, check the destination, add it as a stop and go. The route shows time, distance and whether it suits large vehicles.',
@@ -701,10 +697,10 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'flow',
           label: l('Registro', 'Sign-up'),
-          title: l('Entrar sin trabas', 'Getting in without friction'),
+          title: l('Inicio de sesión y registro por pasos', 'Sign-in and step-by-step sign-up'),
           text: l(
-            'Inicio de sesión con correo o redes, y un registro en pasos con indicador de progreso.',
-            'Sign-in with email or social accounts, and a step-by-step sign-up with a progress indicator.',
+            'Se puede entrar con correo o redes. Un indicador muestra cuánto falta para terminar el registro.',
+            'People can sign in with email or social accounts. An indicator shows how much of the sign-up is left.',
           ),
           decision: l(
             'Los requisitos de la contraseña aparecen mientras se escribe, y el correo se valida antes de continuar.',
@@ -722,7 +718,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
           reverse: true,
           bare: true,
           label: l('Comunidad', 'Community'),
-          title: l('El inicio es la comunidad', 'Home is the community'),
+          title: l('El feed de inicio', 'The home feed'),
           text: l(
             'El feed reúne lo que comparten otros viajeros: fotos de lugares y rutas trazadas en el mapa, con likes, comentarios y guardado.',
             'The feed gathers what other travelers share: photos of places and routes drawn on the map, with likes, comments and saves.',
@@ -734,9 +730,8 @@ export const rodanterosCaseStudy: CaseStudyData = {
     {
       id: 'resultado',
       nav: l('Resultado', 'Outcome'),
-      eyebrow: l('Prototipo y aprendizajes', 'Prototype & takeaways'),
-      titleA: l('Del mapa', 'From map'),
-      titleB: l('a la experiencia', 'to experience'),
+      eyebrow: l('Prototipo y pruebas', 'Prototype and testing'),
+      title: l('Qué pasó *al probarlo*', 'What happened *in testing*'),
       intro: l(
         'El resultado es un prototipo navegable en Figma que puse a prueba con usuarios. Rodanteros es un proyecto conceptual: no fue desarrollado ni publicado.',
         'The outcome is a clickable Figma prototype that I tested with users. Rodanteros is a concept project: it wasn’t built or released.',
@@ -779,7 +774,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
           media: 'in-the-wild',
           layout: 'wide',
           label: l('Prototipo', 'Prototype'),
-          title: l('Un prototipo para recorrer', 'A prototype to explore'),
+          title: l('Pantallas navegables en Figma', 'Clickable screens in Figma'),
           text: l(
             'El prototipo en Figma permite recorrer el registro, la búsqueda en el mapa y la planificación de una ruta con paradas, las mismas tareas de las pruebas.',
             'The Figma prototype walks through sign-up, map search and planning a route with stops, the same tasks used in testing.',
@@ -788,16 +783,16 @@ export const rodanterosCaseStudy: CaseStudyData = {
         {
           type: 'outcome',
           lead: l(
-            'Rodanteros me enseñó a diseñar desde la evidencia: las decisiones principales responden a algo que encontré investigando.',
-            'Rodanteros taught me to design from evidence: the main decisions answer something I found during research.',
+            'Las pruebas me mostraron que lo que parece claro en el diseño puede no serlo al usarlo.',
+            'Testing showed me that something can look clear in a design and still confuse people in use.',
           ),
           text: l(
-            'El proyecto recorre investigación, arquitectura de información, flujos, wireframes, interfaz y pruebas. Las pruebas me mostraron que lo que parece claro en el diseño no siempre lo es al usarlo: agregar una parada, la tarea central, fue la que más costó.',
-            'The project spans research, information architecture, flows, wireframes, UI and testing. Testing showed me that what looks clear in a design isn’t always clear in use: adding a stop, the core task, was the hardest one.',
+            'Solo una de tres personas logró agregar una parada e iniciar el viaje, que era la tarea central.',
+            'Only one of three people managed to add a stop and start the trip, which was the core task.',
           ),
           signoff: {
             note: l('y la ruta sigue…', 'and the road goes on…'),
-            text: l('Las recomendaciones de las pruebas son el punto de partida de una próxima iteración.', 'The testing recommendations are the starting point for a next iteration.'),
+            text: l('Una próxima versión empezaría por corregir ese paso.', 'A next version would start by fixing that step.'),
           },
         },
       ],
@@ -805,8 +800,7 @@ export const rodanterosCaseStudy: CaseStudyData = {
   ],
 
   closing: {
-    titleA: l('Recorré el', 'Explore the'),
-    titleB: l('prototipo', 'prototype'),
-    text: l('Prototipo navegable en Figma. Proyecto conceptual, no publicado.', 'Clickable prototype in Figma. Concept project, not released.'),
+    title: l('*Prototipo* en Figma', 'Figma *prototype*'),
+    text: l('Proyecto conceptual, no publicado.', 'Concept project, not released.'),
   },
 }

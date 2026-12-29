@@ -34,6 +34,8 @@ export const PAL = {
   sageDark: '#557a5d',
   sageLight: '#a3c4a2',
   rose: '#d88da0',
+  rug: '#a9637a', // centro de la alfombra: más oscuro que las lanas y los libros rosas
+  rugEdge: '#c0758a',
   roseLight: '#f1d1d1',
   roseDeep: '#93354f',
   teal: '#80bdbb',
@@ -51,13 +53,13 @@ export const PAL = {
   bulb: '#fff4d6',
 } as const
 
-/** Libros con los colores de mis proyectos (los mismos de la biblioteca) */
-export const BOOK_COLORS: [string, string][] = [
-  [PAL.rose, PAL.roseLight],
-  [PAL.tealDeep, PAL.ochre], // MR Obras
-  [PAL.cream, PAL.teal],
-  ['#c97a8e', PAL.roseLight], // Rodanteros
-  [PAL.ink, PAL.lime], // Spark
-  [PAL.ochre, PAL.woodDark],
-  [PAL.teal, '#f7f0e8'],
+/** Libros con los colores de mis proyectos (los mismos de la biblioteca): tapa, franja y luz del borde */
+export const BOOK_COLORS: [string, string, string][] = [
+  [PAL.rose, PAL.roseLight, PAL.roseLight],
+  [PAL.tealDeep, PAL.ochre, '#3d7a77'], // MR Obras
+  [PAL.cream, PAL.teal, PAL.twinkle],
+  ['#c97a8e', PAL.roseLight, PAL.roseLight], // Rodanteros
+  [PAL.ink, PAL.lime, '#565362'], // Spark
+  [PAL.ochre, PAL.woodDark, PAL.y],
+  [PAL.teal, '#f7f0e8', '#bfe0de'],
 ]

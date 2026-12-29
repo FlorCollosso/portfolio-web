@@ -83,7 +83,7 @@ const media: CaseMediaItem[] = [
       id: 'pokemon',
       src: 'redes/pokemon',
       ratio: square,
-      alt: l('Post Pokémon: una figura de Bulbasaur con el logo de Pokémon y la pregunta “¡Preguntanos por tu pokémon favorito!”', 'Pokémon post: a Bulbasaur figure with the Pokémon logo and the line “¡Preguntanos por tu pokémon favorito!” (ask us about your favourite Pokémon)'),
+      alt: l('Post Pokémon: una figura de Bulbasaur con el logo de Pokémon y la pregunta “¡Preguntanos por tu pokémon favorito!”', 'Pokémon post: a Bulbasaur figure with the Pokémon logo and the line “¡Preguntanos por tu pokémon favorito!” (ask us about your favorite Pokémon)'),
       title: l('Pokémon', 'Pokémon'),
     },
     {
@@ -130,12 +130,11 @@ export const craftingCaseStudy: CaseStudyData = {
     {
       id: 'marca',
       nav: l('Marca', 'Brand'),
-      eyebrow: l('Concepto', 'Concept'),
-      titleA: l('Hecho a mano,', 'Handmade,'),
-      titleB: l('escrito a mano', 'hand-lettered'),
+      eyebrow: l('Marca', 'Brand'),
+      title: l('Un logo *caligráfico*', 'A *calligraphic* logo'),
       intro: l(
-        'Crafting vende objetos impresos en 3D y terminados a mano. El logo lo dice con letras caligráficas y un trazo que subraya el nombre y termina en una plumilla.',
-        'Crafting sells 3D-printed objects finished by hand. The logo says so with calligraphic lettering and a stroke that underlines the name and ends in a pen nib.',
+        'Los objetos se imprimen en 3D y se terminan a mano. Por eso el logo lleva letras caligráficas y un trazo que subraya el nombre y termina en una plumilla.',
+        'The objects are 3D-printed and finished by hand. That’s why the logo has calligraphic lettering and a stroke that underlines the name and ends in a pen nib.',
       ),
       blocks: [
         {
@@ -150,9 +149,8 @@ export const craftingCaseStudy: CaseStudyData = {
     {
       id: 'redes',
       nav: l('Redes', 'Social'),
-      eyebrow: l('Diseños', 'Designs'),
-      titleA: l('Tres series', 'Three series'),
-      titleB: l('para el feed', 'for the feed'),
+      eyebrow: l('Redes', 'Social media'),
+      title: l('*Tres series* para el feed', '*Three series* for the feed'),
       intro: l(
         'Cada tanda de posts tiene su propio fondo y su tipografía, y se repite en tres publicaciones para que se lean juntas en la grilla de Instagram.',
         'Each batch of posts has its own background and type, repeated across three posts so they read as a set in the Instagram grid.',
@@ -164,17 +162,17 @@ export const craftingCaseStudy: CaseStudyData = {
           type: 'needs',
           items: [
             {
-              title: l('El producto, recortado', 'The product, cut out'),
+              title: l('Producto recortado', 'Cut-out product'),
               text: l(
                 'Las fotos de producto se recortan y se apoyan sobre un fondo plano o una mesa de madera: el objeto es lo primero que se ve.',
                 'Product photos are cut out and placed on a flat background or a wooden table, so the object is the first thing you see.',
               ),
             },
             {
-              title: l('Un nombre arriba', 'A name on top'),
+              title: l('Título centrado', 'Centered title'),
               text: l(
                 'El título va centrado arriba en mayúsculas espaciadas o en una condensada grande, y dice qué es: soporte, maceta, figura.',
-                'The title sits centred at the top in spaced capitals or a large condensed face, and says what it is: stand, planter, figure.',
+                'The title sits centered at the top in spaced capitals or a large condensed face, and says what it is: stand, planter, figure.',
               ),
             },
             {
@@ -192,9 +190,8 @@ export const craftingCaseStudy: CaseStudyData = {
     {
       id: 'empaque',
       nav: l('Empaque', 'Packaging'),
-      eyebrow: l('Resultado', 'Result'),
-      titleA: l('Naranja, amarillo', 'Orange, yellow'),
-      titleB: l('y el logo al centro', 'and the logo at the centre'),
+      eyebrow: l('Empaque', 'Packaging'),
+      title: l('Tarjeta, caja y *stickers*', 'Card, box and *stickers*'),
       intro: l(
         'La tarjeta de agradecimiento y la caja usan la versión circular del logo sobre una textura naranja; los stickers la llevan en negro y amarillo.',
         'The thank-you card and the box use the round logo on an orange texture; the stickers carry it in black and yellow.',
@@ -211,5 +208,5 @@ export const craftingCaseStudy: CaseStudyData = {
       ],
     },
   ],
-  closing: { titleA: l('Crafting', 'Crafting'), titleB: l('', ''), text: l('', '') },
+  closing: { title: l('Crafting', 'Crafting'), text: l('', '') },
 }

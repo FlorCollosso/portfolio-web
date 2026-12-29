@@ -42,7 +42,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   return (
     <dialog
       ref={dialogRef}
-      onClose={(e) => e.target === dialogRef.current && onClose()}
+      // El aviso de cierre llega un instante después: si ya se abrió otro proyecto, corresponde al anterior y se ignora.
+      onClose={(e) => e.target === dialogRef.current && !dialogRef.current.open && onClose()}
       onClick={(e) => e.target === dialogRef.current && onClose()}
       aria-labelledby="project-modal-title"
       className={

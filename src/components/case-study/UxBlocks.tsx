@@ -313,6 +313,54 @@ export function Evolution({ block, media }: { block: Of<'evolution'>; media: Med
   )
 }
 
+// Antes y después: las dos capturas a la par (apiladas en el celular) y, debajo, la decisión explicada en cuatro pasos.
+export function Comparison({ block, media }: { block: Of<'comparison'>; media: MediaMap }) {
+  const { lang, t } = useI18n()
+  const items = visibleMedia([block.before, block.after], media)
+  if (items.length < 2) return null
+  const stages = [
+    { year: '2023', name: block.beforeLabel[lang] },
+    { year: '2026', name: block.afterLabel[lang] },
+  ]
+  const reasons = [
+    { label: t('case.problem'), text: block.problem[lang] },
+    { label: t('case.decision'), text: block.decision[lang] },
+    { label: t('case.rationale'), text: block.rationale[lang] },
+    { label: t('case.benefit'), text: block.benefit[lang] },
+  ]
+
+  return (
+    <div>
+      <Reveal>
+        <p className={`${eyebrow} text-teal-deep`}>{block.label[lang]}</p>
+        <h3 className={blockTitle}>{block.title[lang]}</h3>
+      </Reveal>
+      <Reveal delay={80} className="mt-7 grid gap-8 md:grid-cols-2 md:gap-6 lg:gap-8">
+        {items.map((item, i) => (
+          <div key={item.id}>
+            <p className="mb-3 flex items-baseline gap-2.5 text-sm text-muted">
+              <span className="font-serif text-2xl leading-none text-rose-deep italic">{stages[i].year}</span>
+              {stages[i].name}
+            </p>
+            <CaseMedia item={item} group={items} sizes="(min-width: 768px) 45vw, 100vw" />
+            {item.description && <p className="mt-2.5 text-xs text-muted">{item.description}</p>}
+          </div>
+        ))}
+      </Reveal>
+      <Reveal delay={140}>
+        <dl className="mt-8 grid gap-6 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {reasons.map((reason) => (
+            <div key={reason.label}>
+              <dt className="font-serif text-teal-deep italic">{reason.label}</dt>
+              <dd className="mt-1.5 text-sm text-pretty">{reason.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+  )
+}
+
 // Un recorrido en pantallas numeradas, con la decisión de UX/UI que lo explica.
 export function Flow({ block, media }: { block: Of<'flow'>; media: MediaMap }) {
   const { lang, t } = useI18n()

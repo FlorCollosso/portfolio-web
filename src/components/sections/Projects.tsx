@@ -87,8 +87,9 @@ function FeaturedProject({ project, index, onOpen }: { project: Project; index: 
           <span className="h-px flex-1 bg-line" aria-hidden="true" />
           <span>{project.year}</span>
         </p>
-        <p className="mt-6 text-xs font-semibold tracking-[0.16em] text-teal-deep uppercase">{t(`category.${project.category}`)}</p>
+        <p className="mt-6 text-xs font-semibold tracking-[0.16em] text-teal-deep uppercase">{project.kicker ?? t(`category.${project.category}`)}</p>
         <h3 className="mt-2 font-serif text-4xl leading-none font-normal tracking-[-0.02em] sm:text-5xl">{project.title}</h3>
+        {project.client && <p className="mt-3 text-sm font-medium">{project.client}</p>}
         <p className="mt-5 text-lg text-muted text-pretty">{project.summary}</p>
         <p className="mt-5 text-sm">
           <span className="font-serif text-teal-deep italic">{t('projects.myRole')}</span>

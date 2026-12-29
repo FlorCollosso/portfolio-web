@@ -2033,6 +2033,25 @@ dialog[data-closing]::backdrop {
   --color-rose-deep: #ff8f85;
 }
 
+/* Sistema de Tickets: el celeste institucional (#37BBED), el azul de los botones y el naranja, oscurecidos para leerse sobre papel */
+[data-case-theme='tickets'] {
+  --color-teal: #a9dff5;
+  --color-teal-soft: #e2f3fa;
+  --color-teal-deep: #0b6488;
+  --color-rose: #107fab;
+  --color-rose-soft: #fceedd;
+  --color-rose-deep: #a84a00;
+  --color-on-accent: #ffffff;
+}
+
+:root[data-theme='dark'] [data-case-theme='tickets'] {
+  --color-teal: #1d4a5e;
+  --color-teal-soft: #12303d;
+  --color-teal-deep: #6fcdf3;
+  --color-rose-soft: #3a2412;
+  --color-rose-deep: #ffae66;
+}
+
 /* Gotas de Oasis: el verde oasis (#546145), el marfil y el ámbar (#D98C42) de las cajas */
 [data-case-theme='oasis'] {
   --color-teal: #bcc5ae;

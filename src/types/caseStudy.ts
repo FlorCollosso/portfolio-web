@@ -23,6 +23,8 @@ export interface CaseMediaItem {
   description?: Localized
   /** Video opcional dentro de la carpeta del proyecto, p. ej. "frontend/tour.mp4". La imagen funciona como póster. */
   video?: string
+  /** Captura con mucho detalle: ampliada en el celular ocupa todo el alto y se recorre hacia los costados */
+  pan?: boolean
 }
 
 export type GallerySpan = 'full' | 'wide' | 'side' | 'half' | 'third' | 'small'
@@ -189,6 +191,20 @@ export type CaseBlock =
       stages: Localized[]
       rows: { name: Localized; media: string[] }[]
     }
+  /** La misma pantalla en dos etapas, con el problema, la decisión, su porqué y lo que se espera mejorar */
+  | {
+      type: 'comparison'
+      before: string
+      after: string
+      beforeLabel: Localized
+      afterLabel: Localized
+      label: Localized
+      title: Localized
+      problem: Localized
+      decision: Localized
+      rationale: Localized
+      benefit: Localized
+    }
   /** Grupo de pantallas de un mismo recorrido, numeradas, con la decisión detrás */
   | {
       type: 'flow'
@@ -232,7 +248,7 @@ export interface CaseSection {
 export interface CaseStudyData {
   projectId: string
   /** Universo visual propio: recolorea acentos y fondos solo dentro del caso (ver index.css) */
-  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting' | 'unc' | 'pokedex' | 'oasis' | 'raisse'
+  theme?: 'rodanteros' | 'spark' | 'andes' | 'ocha' | 'fpfix' | 'bloom' | 'crafting' | 'unc' | 'pokedex' | 'oasis' | 'raisse' | 'tickets'
   /** Proyecto secundario: mini caso de pocas secciones, sin índice y con menos aire (ver CaseStudy) */
   compact?: boolean
   /** Carpeta en /public que contiene las imágenes del caso */

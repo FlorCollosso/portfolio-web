@@ -61,6 +61,26 @@ export const portfolioData: PortfolioData = {
       featured: true,
     },
     {
+      id: 'sistema-tickets',
+      title: 'Sistema de Tickets',
+      category: 'ux',
+      kicker: 'Diseño UX/UI · Software de gestión',
+      client: 'Ministerio de Desarrollo Social · Argentina',
+      year: '2023',
+      summary:
+        'Sistema interno para registrar, asignar y seguir pedidos de soporte informático, con pantallas propias para cada rol. En 2026 retomé el diseño para completar el prototipo.',
+      role: 'Diseño UX/UI dentro de un equipo de desarrollo',
+      tags: ['Adobe XD', 'Illustrator'],
+      image: {
+        base: '/images/projects/sistema-tickets/portada/tarjeta',
+        alt: 'Tablero del Sistema de Tickets, con encabezado celeste y contadores de color, y por delante los paneles de Asignación e Historial de un ticket',
+      },
+      accent: 'teal',
+      // Sin demo pública por ahora: al publicarla, sumar links.prototype
+      links: {},
+      featured: true,
+    },
+    {
       id: 'rodanteros',
       title: 'Rodanteros',
       category: 'ux',

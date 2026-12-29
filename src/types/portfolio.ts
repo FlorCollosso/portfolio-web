@@ -44,6 +44,10 @@ export interface Project {
   id: string
   title: string
   category: ProjectCategory
+  /** Reemplaza el nombre de la categoría en la tarjeta destacada, para ser más preciso */
+  kicker?: string
+  /** Organización para la que se hizo el proyecto; se muestra debajo del título en la tarjeta destacada */
+  client?: string
   year?: string
   summary: string
   role: string

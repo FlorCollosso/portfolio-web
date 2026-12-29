@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { FiBox, FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
+import { FiBox, FiChevronDown, FiCode, FiExternalLink, FiFigma, FiFileText, FiX } from 'react-icons/fi'
 import { track } from '../../analytics/track'
 import { useI18n } from '../../i18n/useI18n'
 import type { CaseSection, CaseStudyData } from '../../types/caseStudy'
@@ -112,18 +112,18 @@ function CaseBar({ title, sections, scrollRootRef, onClose }: { title: string; s
   }
 
   return (
-    <div className={`flex h-16 shrink-0 items-center gap-4 border-b border-line bg-card/92 backdrop-blur-md ${gutter}`}>
-      {/* Con índice, el menú empuja el cierre al borde; sin índice (casos compactos), el cierre se empuja solo */}
-      <button type="button" onClick={onClose} className={`order-last ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-ink/15 bg-card transition-colors hover:border-ink ${sections.length > 0 ? 'lg:ml-0' : ''}`}>
+    <div className={`flex h-16 shrink-0 items-center gap-2 border-b sm:gap-4 border-line bg-card/92 backdrop-blur-md ${gutter}`}>
+      {/* Con índice, el menú o el desplegable se ubican a la derecha, junto al cierre; sin índice (casos compactos), el cierre se empuja solo */}
+      <button type="button" onClick={onClose} className={`order-last grid size-11 shrink-0 place-items-center rounded-full border border-ink/15 bg-card transition-colors hover:border-ink ${sections.length > 0 ? '' : 'ml-auto'}`}>
         <FiX aria-hidden="true" className="size-5" />
         <span className="sr-only">{t('modal.close')}</span>
       </button>
-      <p className={`font-serif text-xl tracking-tight ${sections.length > 0 ? 'shrink-0' : 'min-w-0 truncate'}`} aria-hidden="true">{title}</p>
+      <p className={`min-w-0 truncate font-serif tracking-tight ${sections.length > 0 ? 'text-lg sm:text-xl' : 'text-xl'}`} aria-hidden="true">{title}</p>
 
       {/* Los casos compactos se leen de corrido: sin índice */}
       {sections.length > 0 && (
         <>
-          <nav aria-label={t('case.sections')} className="ml-auto hidden lg:block">
+          <nav aria-label={t('case.sections')} className="ml-auto hidden shrink-0 lg:block">
             <ul className="flex items-center gap-1 xl:gap-2">
               {sections.map((s) => {
                 const id = sectionDomId(s.id)
@@ -143,12 +143,12 @@ function CaseBar({ title, sections, scrollRootRef, onClose }: { title: string; s
             </ul>
           </nav>
 
-          <label className="ml-auto min-w-0 lg:hidden">
+          <label className="relative ml-auto w-24 shrink-0 min-[390px]:w-32 sm:w-44 lg:hidden">
             <span className="sr-only">{t('case.jump')}</span>
             <select
               value={active}
               onChange={(e) => e.target.value && goTo(e.target.value)}
-              className="h-11 max-w-36 rounded-full border border-ink/15 bg-card px-3 text-sm sm:max-w-48"
+              className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border border-ink/15 bg-card pr-8 pl-3.5 text-sm text-ellipsis transition-colors hover:border-ink sm:pr-10 sm:pl-4"
             >
               <option value="">{t('case.index')}</option>
               {sections.map((s) => (
@@ -157,6 +157,7 @@ function CaseBar({ title, sections, scrollRootRef, onClose }: { title: string; s
                 </option>
               ))}
             </select>
+            <FiChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3.5 size-4 sm:right-4 -translate-y-1/2" />
           </label>
         </>
       )}

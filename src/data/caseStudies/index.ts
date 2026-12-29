@@ -9,12 +9,14 @@ import { ochaCaseStudy } from './ocha'
 import { pokedexCaseStudy } from './pokedex'
 import { raisseCaseStudy } from './raisse'
 import { rodanterosCaseStudy } from './rodanteros'
+import { sistemaTicketsCaseStudy } from './sistemaTickets'
 import { sparkCaseStudy } from './spark'
 import { standUncCaseStudy } from './standUnc'
 
 // Proyectos con caso de estudio ampliado. Los demás siguen usando el modal simple.
 const caseStudies: Record<string, CaseStudyData> = {
   [mrObrasCaseStudy.projectId]: mrObrasCaseStudy,
+  [sistemaTicketsCaseStudy.projectId]: sistemaTicketsCaseStudy,
   [rodanterosCaseStudy.projectId]: rodanterosCaseStudy,
   [sparkCaseStudy.projectId]: sparkCaseStudy,
   [losAndesCaseStudy.projectId]: losAndesCaseStudy,

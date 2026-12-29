@@ -5,7 +5,7 @@ import { portfolioData as es } from './portfolioData'
 // (ids, links, images, tags, brand names) and only overrides the text, matched by id.
 // To edit a translation, change it here; to add a project, add it to portfolioData.ts and give it an entry below.
 
-type ProjectText = Pick<Project, 'summary' | 'role'> & Partial<Pick<Project, 'title' | 'year' | 'challenge' | 'process' | 'highlights' | 'tags'>> & { alt?: string }
+type ProjectText = Pick<Project, 'summary' | 'role'> & Partial<Pick<Project, 'title' | 'year' | 'challenge' | 'process' | 'highlights' | 'tags' | 'kicker'>> & { alt?: string }
 type TimelineText = Partial<Pick<TimelineItem, 'title' | 'organization' | 'period' | 'bullets'>>
 
 const projects: Record<string, ProjectText> = {
@@ -22,6 +22,14 @@ const projects: Record<string, ProjectText> = {
     ],
     highlights: ['Titles and meta descriptions written with search engines in mind', 'Alt text on every image', 'Responsive design, mobile first'],
     alt: 'Laptop on a brick wall at a steel-framing construction site, showing the MR Obras homepage',
+  },
+  'sistema-tickets': {
+    title: 'Ticket Management System',
+    kicker: 'UX/UI Design · Enterprise Software',
+    summary:
+      'An internal system for logging, assigning and tracking IT support requests, with screens tailored to each role. In 2026 I returned to the design to complete the prototype.',
+    role: 'UX/UI design within a development team',
+    alt: 'Ticket system dashboard, with a sky-blue header and colored counters, and in front of it the Assignment and History panels of a ticket',
   },
   rodanteros: {
     summary: 'An app for people traveling in motorhomes, vans and campers: plan routes, discover places and connect with other travelers.',

@@ -8,7 +8,7 @@ import { Reveal } from '../ui/Reveal'
 import { CaseMedia } from './CaseMedia'
 import { TypeSpecimen } from './TypeSpecimen'
 import { GridOverlay, Magazine } from './EditorialBlocks'
-import { Evolution, Flow, Insights, Methods, Naming, Personas, Priorities, TaskFlow, Testing, Tree, Userflow } from './UxBlocks'
+import { Comparison, Evolution, Flow, Insights, Methods, Naming, Personas, Priorities, TaskFlow, Testing, Tree, Userflow } from './UxBlocks'
 import { visibleMedia, type MediaMap } from './mediaResolver'
 
 interface BlockProps {
@@ -63,6 +63,8 @@ export function CaseBlock({ block, media, project }: BlockProps) {
       return <Userflow block={block} media={media} />
     case 'evolution':
       return <Evolution block={block} media={media} />
+    case 'comparison':
+      return <Comparison block={block} media={media} />
     case 'flow':
       return <Flow block={block} media={media} />
     case 'testing':

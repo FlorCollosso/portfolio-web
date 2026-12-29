@@ -71,6 +71,8 @@ function blockIds(block: CaseBlock): string[] {
       return block.items.map((i) => i.photo)
     case 'evolution':
       return block.rows.flatMap((r) => r.media)
+    case 'comparison':
+      return [block.before, block.after]
     case 'flow':
       return block.screens.map((s) => s.id)
     case 'magazine':
